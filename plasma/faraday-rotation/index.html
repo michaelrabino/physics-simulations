@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>סיבוב פאראדיי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab bench — a dark "scope" display beside an instrument panel, then three diagnostic plots, then the physics notes. */
+:root{
+  --bg:#eceff2; --surface:#f8f9fa; --ink:#14202b; --muted:#5a6a77; --line:#cdd6dd;
+  --copper:#b05f26; --electron:#0e86ad; --ok:#2c7a4f; --warn:#b4431a;
+  --scope:#0a131b; --scope-ink:#c9d6e0;
+  --f-display:"Frank Ruhl Libre", "David", Georgia, serif;
+  --f-body:"IBM Plex Sans Hebrew", "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1419; --surface:#131d24; --ink:#e2e9ee; --muted:#8c9daa; --line:#24323c;
+  --copper:#d98a4e; --electron:#52c4e8; --ok:#5cc08a; --warn:#f08a5d; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1419; --surface:#131d24; --ink:#e2e9ee; --muted:#8c9daa; --line:#24323c;
+  --copper:#d98a4e; --electron:#52c4e8; --ok:#5cc08a; --warn:#f08a5d; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:28px}
+header{display:grid;gap:8px;max-width:72ch}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;color:var(--copper);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0;text-wrap:balance}
+h3{font-size:14px;font-weight:600;margin:0}
+p{margin:0}
+.lede{color:var(--muted);font-size:16px}
+.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.scope{position:relative;background:var(--scope);border-radius:10px;overflow:hidden;aspect-ratio:16/10.5;max-width:100%;
+  box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.5)}
+.scope canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.scope canvas:active{cursor:grabbing}
+.hud{position:absolute;inset:12px 14px auto 14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:var(--scope-ink);font-size:12.5px}
+.hint{position:absolute;bottom:10px;inset-inline:14px;color:#7f93a3;font-size:12px;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-weight:600;font-size:12.5px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5cc08a;display:block}
+.pill[data-s="escaped"] i{background:#f08a5d}
+.pill[data-s="paused"] i{background:#9fb2c1}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:16px}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500}
+.ctl label .num{color:var(--copper);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--copper);margin:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:13.5px;font-weight:500;padding:8px 10px;border-radius:7px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--copper)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+button.primary{grid-column:1/-1;background:var(--copper);border-color:var(--copper);color:#fff}
+.checks{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.checks input{accent-color:var(--copper)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-top:1px solid var(--line);padding-top:14px}
+.readout div{display:grid;gap:0}
+.readout span:first-child{font-size:12px;color:var(--muted)}
+.readout .num{font-size:15px}
+.note{font-size:12.5px;color:var(--muted)}
+
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.plots{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;min-width:0}
+.plot canvas{width:100%;aspect-ratio:1.7/1;display:block;max-width:100%}
+.plot p{font-size:12.5px;color:var(--muted)}
+
+.physics{display:grid;gap:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols > div{display:grid;gap:6px;align-content:start;min-width:0}
+.eq{font-family:var(--f-mono);font-size:14px;color:var(--copper);direction:ltr;text-align:right;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;padding:6px 10px;overflow-x:auto}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--copper)}
+
+
+:root{--ion:#c0392b;--violet:#6d4fc2}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--ion:#f0776a;--violet:#a68cf0}}
+:root[data-theme="dark"]{--ion:#f0776a;--violet:#a68cf0}
+.plots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.plots.two{grid-template-columns:minmax(0,1fr)}}
+.plot canvas.tall{aspect-ratio:1.25/1}
+.plot canvas.sq{aspect-ratio:1/1}
+select{font:inherit;font-size:13.5px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.seg button{padding:6px 4px;font-size:12.5px}
+.seg button[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:#fff}
+.btns.one button{grid-column:1/-1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.scope.wide{aspect-ratio:16/8}
+.scope.square{aspect-ratio:1/1;max-height:640px;margin-inline:auto;width:100%}
+.verdict{font-size:13px;font-weight:600;padding:6px 10px;border-radius:7px;border:1px solid var(--line)}
+.verdict[data-ok="1"]{color:var(--ok);border-color:var(--ok)}
+.verdict[data-ok="0"]{color:var(--warn);border-color:var(--warn)}
+@media (max-width:600px){
+  .scope,.scope.wide{aspect-ratio:1/1.05}
+  .hint{display:none}
+  .hud .pill{font-size:11.5px;padding:2px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="he">
+<header>
+    <div class="eyebrow">יחידה 4 · סעיפים 4.16–4.17.2 · גלים לאורך B₀</div>
+    <h1>סיבוב פאראדיי</h1>
+    <p class="lede">גל מקוטב קווית נכנס לפלזמה לאורך השדה המגנטי. בתוך הפלזמה הוא מתפרק לשני גלים מקוטבים מעגלית, R ו־L, שנעים במהירויות פאזה שונות. ההפרש ביניהם מסובב את מישור הקיטוב. הגדילו את השדה המגנטי או את הצפיפות וראו בכמה מעלות הקיטוב מסתובב עד היציאה.</p>
+  </header>
+
+  <section class="lab" aria-label="סימולציה">
+    <div class="scope wide">
+      <canvas id="scope" aria-label="וקטור השדה החשמלי לאורך כיוון ההתקדמות, לפני הפלזמה, בתוכה ואחריה"></canvas>
+      <div class="hud">
+        <span class="pill" id="status" data-s="trapped"><i></i><span id="statusText">שני הגלים מתפשטים</span></span>
+        <span class="mono" id="hudRot">θ = 0°</span>
+      </div>
+      <div class="hint">החיצים: השדה החשמלי לאורך z · האזור הכתום: הפלזמה · בעיגולים: הקיטוב בכניסה וביציאה</div>
+    </div>
+
+    <aside class="panel" aria-label="בקרה">
+      <div class="ctl">
+        <label for="X">צפיפות ω_p² / ω² <span class="num" id="XV"></span></label>
+        <input type="range" id="X" min="0" max="0.9" step="0.01" value="0.3">
+      </div>
+      <div class="ctl">
+        <label for="Y">שדה מגנטי ω_c / ω <span class="num" id="YV"></span></label>
+        <input type="range" id="Y" min="0" max="0.9" step="0.01" value="0.15">
+      </div>
+      <div class="ctl">
+        <label for="Ls">עובי הפלזמה L / λ₀ <span class="num" id="LsV"></span></label>
+        <input type="range" id="Ls" min="1" max="12" step="0.1" value="5">
+      </div>
+      <div class="ctl">
+        <label for="speed">מהירות סימולציה <span class="num" id="speedV"></span></label>
+        <input type="range" id="speed" min="0" max="2" step="0.05" value="0.6">
+      </div>
+      <div class="btns one"><button id="pause">השהיה</button></div>
+      <div class="readout">
+        <div><span>n_R</span><span class="num" id="rNR">–</span></div>
+        <div><span>n_L</span><span class="num" id="rNL">–</span></div>
+        <div><span>זווית הסיבוב ביציאה</span><span class="num" id="rTh">–</span></div>
+        <div><span>קירוב: π X Y L/λ₀</span><span class="num" id="rAp">–</span></div>
+      </div>
+      <p class="note" id="predict"></p>
+    </aside>
+  </section>
+
+  <section class="plots" aria-label="גרפים">
+    <div class="plot">
+      <h3>זווית הקיטוב לאורך הפלזמה</h3>
+      <canvas id="pT"></canvas>
+      <p>הזווית גדלה ליניארית עם המרחק: θ(z) = (k_L − k_R) z / 2. כשגל R נקטע (n_R² &lt; 0), נשאר רק L והקיטוב הופך למעגלי.</p>
+    </div>
+    <div class="plot">
+      <h3>מקדמי השבירה של R ו־L</h3>
+      <canvas id="pN"></canvas>
+      <p>‏n² כפונקציה של ω_c/ω בצפיפות הנוכחית. גל R מגיע לקיטעון בתנאי ω_p²/ω² = 1 − ω_c/ω, וגל L בתנאי ω_p²/ω² = 1 + ω_c/ω.</p>
+    </div>
+    <div class="plot">
+      <h3>הסיבוב פרופורציוני ל־λ²</h3>
+      <canvas id="pW"></canvas>
+      <p>אותה פלזמה, תדירויות שונות. בתדירות גבוהה θ ∝ λ². כך מודדים את השדה המגנטי בין הכוכבים: מודדים את הסיבוב בכמה אורכי גל רדיו.</p>
+    </div>
+  </section>
+
+  <section class="physics">
+    <h2>הפיזיקה בקצרה</h2>
+    <div class="cols">
+      <div>
+        <h3>גלי R ו־L</h3>
+        <div class="eq">n_R² = 1 − (ω_p²/ω²) / (1 − ω_c/ω)</div>
+        <div class="eq">n_L² = 1 − (ω_p²/ω²) / (1 + ω_c/ω)</div>
+        <p>גל R מסתובב באותו כיוון כמו האלקטרונים סביב B, ולכן הוא חש תהודה כש־ω = ω_c. גל L מסתובב בכיוון ההפוך.</p>
+      </div>
+      <div>
+        <h3>פירוק קיטוב קווי</h3>
+        <div class="eq">x̂ = ½(x̂ − iŷ) + ½(x̂ + iŷ)</div>
+        <p>כל קיטוב קווי הוא סכום של שני קיטובים מעגליים שווים. אחרי מרחק z יש ביניהם הפרש פאזה (k_L − k_R)z, והסכום הוא שוב קווי, אבל מסובב בחצי מההפרש.</p>
+      </div>
+      <div>
+        <h3>קירוב תדירות גבוהה</h3>
+        <div class="eq">θ ≈ (ω_p² ω_c / 2cω²) · L</div>
+        <p>כש־ω ≫ ω_p, ω_c, הזווית פרופורציונית לצפיפות כפול השדה המגנטי לאורך המסלול. זו הדרך למדוד את המכפלה n·B בטוקמק או בגלקסיה.</p>
+      </div>
+    </div>
+    <p class="note">המודל: פלזמה קרה ואחידה, יונים נחים, התפשטות בדיוק לאורך B₀. כל רכיב מעגלי מתקדם בפאזה k₀n·dz, ורכיב שנקטע דועך מעריכית. ההחזרות בשפות הפלזמה אינן נכללות. הזווית שבקירוב מחושבת בסדר הראשון ב־X ו־Y.</p>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TK={};
+function readTok(){const cs=getComputedStyle(document.documentElement);for(const k of ["ink","muted","line","copper","electron","ion","violet","ok","warn","surface","bg","scope","scope-ink","f-mono","f-body"])TK[k]=cs.getPropertyValue("--"+k).trim();}
+readTok();
+const REDRAW=[];
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readTok();REDRAW.forEach(f=>f());});
+function fit(cv){
+  const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  const W=Math.max(1,Math.round(r.width*d)),H=Math.max(1,Math.round(r.height*d));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);ctx.direction="ltr";
+  return {ctx,w:r.width,h:r.height};
+}
+function niceTicks(a,b,n){n=n||5;const span=b-a;if(!(span>0))return[a];const s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),r=s0/mag;const st=(r<1.5?1:r<3?2:r<7?5:10)*mag;const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)out.push(Math.abs(v)<st*1e-9?0:v);return out;}
+function fmtTick(v){const a=Math.abs(v);if(a===0)return"0";if(a>=1e4||a<1e-3)return v.toExponential(0).replace("e+","e");return String(+v.toPrecision(3));}
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function fmtLog(v){const e=Math.round(Math.log10(v));if(e===0)return"1";if(e===1)return"10";return"10"+String(e).split("").map(ch=>SUP[ch]).join("");}
+function logTicks(a,b){const out=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)out.push(Math.pow(10,e));return out;}
+function fmt(v,p){if(!isFinite(v))return"—";p=p||3;const a=Math.abs(v);if(a!==0&&(a>=1e4||a<1e-3)){const [m,e]=v.toExponential(p-1).split("e");return m+"×10"+String(+e).split("").map(ch=>SUP[ch]).join("");}return v.toFixed(Math.max(0,p-1-Math.floor(Math.log10(a||1))));}
+/* Generic 2-D plot. o: {xr,yr,xl,yl,logx,logy,series:[{x,y,color,width,dash}],points:[{x,y,color,r}],legend:[{label,color,dash}],under(c,X,Y),over(c,X,Y)} */
+function plot(cv,o){
+  const {ctx:c,w,h}=fit(cv);
+  const m=Object.assign({l:48,r:12,t:12,b:36},o.m||{});
+  c.clearRect(0,0,w,h);
+  const [x0,x1]=o.xr,[y0,y1]=o.yr;
+  const lx=v=>o.logx?Math.log10(v):v,ly=v=>o.logy?Math.log10(v):v;
+  const X=v=>m.l+(lx(v)-lx(x0))/(lx(x1)-lx(x0))*(w-m.l-m.r);
+  const Y=v=>h-m.b-(ly(v)-ly(y0))/(ly(y1)-ly(y0))*(h-m.t-m.b);
+  c.font="11px "+TK["f-mono"];c.lineWidth=1;
+  const xt=o.logx?logTicks(x0,x1):niceTicks(x0,x1,o.nx||5),yt=o.logy?logTicks(y0,y1):niceTicks(y0,y1,o.ny||4);
+  c.strokeStyle=TK.line;c.fillStyle=TK.muted;c.textAlign="center";c.textBaseline="top";
+  for(const t of xt){const x=X(t);c.beginPath();c.moveTo(x,m.t);c.lineTo(x,h-m.b);c.stroke();c.fillText(o.logx?fmtLog(t):fmtTick(t),x,h-m.b+4);}
+  c.textAlign="right";c.textBaseline="middle";
+  for(const t of yt){const y=Y(t);c.beginPath();c.moveTo(m.l,y);c.lineTo(w-m.r,y);c.stroke();c.fillText(o.logy?fmtLog(t):fmtTick(t),m.l-5,y);}
+  c.strokeStyle=TK.muted;c.strokeRect(m.l+.5,m.t+.5,w-m.l-m.r-1,h-m.t-m.b-1);
+  if(!o.logy&&y0<0&&y1>0){c.beginPath();c.moveTo(m.l,Y(0));c.lineTo(w-m.r,Y(0));c.stroke();}
+  c.fillStyle=TK.muted;c.textAlign="center";c.textBaseline="bottom";c.fillText(o.xl||"",(m.l+w-m.r)/2,h-1);
+  c.save();c.translate(11,(m.t+h-m.b)/2);c.rotate(-Math.PI/2);c.textBaseline="middle";c.fillText(o.yl||"",0,0);c.restore();
+  c.save();c.beginPath();c.rect(m.l,m.t,w-m.l-m.r,h-m.t-m.b);c.clip();
+  if(o.under)o.under(c,X,Y);
+  for(const s of o.series||[]){
+    c.strokeStyle=s.color;c.lineWidth=s.width||1.7;c.setLineDash(s.dash||[]);c.beginPath();let pen=false;
+    for(let i=0;i<s.x.length;i++){const xv=s.x[i],yv=s.y[i];if(!isFinite(yv)||(o.logy&&yv<=0)){pen=false;continue;}const px=X(xv),py=clamp(Y(yv),-1e4,1e4);if(pen)c.lineTo(px,py);else c.moveTo(px,py);pen=true;}
+    c.stroke();
+  }
+  c.setLineDash([]);
+  for(const p of o.points||[]){c.fillStyle=p.color;c.beginPath();c.arc(X(p.x),Y(p.y),p.r||4,0,7);c.fill();}
+  if(o.over)o.over(c,X,Y);
+  c.restore();
+  if(o.legend){c.font="11px "+TK["f-body"];c.textBaseline="middle";c.textAlign="left";let lx2=m.l+8,ly2=m.t+10;if(o.legendRight){let mw=0;for(const L of o.legend)mw=Math.max(mw,c.measureText(L.label).width);lx2=w-m.r-30-mw;}if(o.legendBottom)ly2=h-m.b-10-15*(o.legend.length-1);
+    for(const L of o.legend){c.strokeStyle=L.color;c.lineWidth=2;c.setLineDash(L.dash||[]);c.beginPath();c.moveTo(lx2,ly2);c.lineTo(lx2+16,ly2);c.stroke();c.setLineDash([]);c.fillStyle=TK.ink;const heb=/[\u0590-\u05FF]/.test(L.label);c.direction=heb?"rtl":"ltr";c.textAlign=heb?"right":"left";const tw=c.measureText(L.label).width;c.fillText(L.label,heb?lx2+22+tw:lx2+22,ly2);c.direction="ltr";c.textAlign="left";ly2+=15;}}
+  return {X,Y,m,w,h,c};
+}
+/* Slider binding: element id, formatter for the value label (#idV), callback */
+function bind(id,f,cb){const el=$(id),out=$(id+"V");const up=()=>{if(out)out.textContent=f(+el.value);if(cb)cb(+el.value);};el.addEventListener("input",up);up();return()=>+el.value;}
+/* Animation loop with pause button, space key and reduced-motion default */
+function makeLoop(step,render,pauseId){
+  const L={paused:false,dirty:true};
+  function frame(){if(!L.paused){step();L.dirty=true;}if(L.dirty){render();L.dirty=false;}requestAnimationFrame(frame);}
+  L.toggle=()=>{L.paused=!L.paused;if(pauseId)$(pauseId).textContent=L.paused?"המשך":"השהיה";};
+  if(pauseId)$(pauseId).addEventListener("click",L.toggle);
+  addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();L.toggle();}});
+  addEventListener("resize",()=>{L.dirty=true;});
+  REDRAW.push(()=>{L.dirty=true;});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)L.toggle();
+  requestAnimationFrame(frame);return L;
+}
+/* deterministic RNG + Gaussian */
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function gauss(R){let u=0;while(u===0)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R());}
+/* Boris push in 2-D x-y plane with B along z (scalar Bz), E in-plane. state {x,y,vx,vy}, qm, dt */
+function borisZ(p,qm,Ex,Ey,Bz,dt){
+  const h=qm*dt/2;let vx=p.vx+h*Ex,vy=p.vy+h*Ey;const t=h*Bz,s=2*t/(1+t*t);
+  const vpx=vx+vy*t,vpy=vy-vx*t;vx+=vpy*s;vy-=vpx*s;
+  p.vx=vx+h*Ex;p.vy=vy+h*Ey;p.x+=p.vx*dt;p.y+=p.vy*dt;
+}
+function arrow(c,x0,y0,x1,y1,col,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<1)return;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();const hs=Math.min(9,L*.5);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-hs*Math.cos(a-.4),y1-hs*Math.sin(a-.4));c.lineTo(x1-hs*Math.cos(a+.4),y1-hs*Math.sin(a+.4));c.closePath();c.fill();}
+function scopeText(c,txt,x,y,align,col){c.font="12px "+TK["f-mono"];c.fillStyle=col||"rgba(170,190,205,.75)";c.textAlign=align||"left";c.textBaseline="middle";c.fillText(txt,x,y);}
+
+let X=.3,Y=.15,Ls=5,spd=.6,tt=0;
+const n2=(x,y,s)=>1-x/(1+s*y); // s=-1: R, s=+1: L
+function info(){
+  const nR2=n2(X,Y,-1),nL2=n2(X,Y,1);
+  $("rNR").textContent=nR2>=0?Math.sqrt(nR2).toFixed(4):"מדומה";
+  $("rNL").textContent=nL2>=0?Math.sqrt(nL2).toFixed(4):"מדומה";
+  const ok=nR2>0&&nL2>0;
+  const th=ok?Math.PI*(Math.sqrt(nL2)-Math.sqrt(nR2))*Ls:NaN;
+  $("rTh").textContent=ok?(th*180/Math.PI).toFixed(1)+"°":"—";
+  $("rAp").textContent=(Math.PI*X*Y*Ls*180/Math.PI).toFixed(1)+"°";
+  $("hudRot").textContent=ok?"θ = "+(th*180/Math.PI).toFixed(1)+"°":"θ לא מוגדר";
+  $("status").dataset.s=ok?"trapped":"escaped";
+  $("statusText").textContent=nR2<=0&&nL2<=0?"שני הגלים נקטעים":(nR2<=0?"גל R נקטע: נשאר רק L":"שני הגלים מתפשטים");
+  $("predict").textContent=nR2<=0?"בצפיפות הזו גל R אינו מתפשט. השדה בתוך הפלזמה הופך לקיטוב מעגלי (L) עם מחצית מהמשרעת.":(Y===0?"בלי שדה מגנטי n_R = n_L ואין סיבוב.":"n_L > n_R, ולכן גל L מאחר אחרי R והקיטוב מסתובב.");
+}
+for(const [id,f] of [["X",v=>v.toFixed(2)],["Y",v=>v.toFixed(2)],["Ls",v=>v.toFixed(1)]])bind(id,f,()=>{X=+$("X").value;Y=+$("Y").value;Ls=+$("Ls").value;info();if(window.loop)loop.dirty=true;});
+bind("speed",v=>v.toFixed(2)+"×",v=>{spd=v;});
+info();
+// field at position z (in vacuum wavelengths), plasma from z0 to z0+Ls
+function field(z,z0){
+  const k0=2*Math.PI,ph=t=>t;let aR=.5,aL=.5,pR,pL;
+  const nR2=n2(X,Y,-1),nL2=n2(X,Y,1);
+  const seg=(n2v,amp)=>{let p,a=amp;const d1=clamp(z-z0,0,Ls),d2=Math.max(0,z-z0-Ls);const pre=Math.min(z,z0);
+    if(n2v>=0)p=k0*(pre+Math.sqrt(n2v)*d1+d2);else{p=k0*(pre+d2);a*=Math.exp(-k0*Math.sqrt(-n2v)*d1);}return[p,a];};
+  [pR,aR]=seg(nR2,.5);[pL,aL]=seg(nL2,.5);
+  const w=2*Math.PI*tt;
+  return[aR*Math.cos(pR-w)+aL*Math.cos(pL-w),aR*Math.sin(pR-w)-aL*Math.sin(pL-w)];
+}
+function step(){tt+=.008*spd;}
+function drawScope(){
+  const {ctx:c,w,h}=fit($("scope"));c.fillStyle=TK.scope;c.fillRect(0,0,w,h);
+  const tall=h/w>.8,Z=Ls+4,z0=1.5,mx=w*(tall?.12:.04),sx=(w*(tall?.97:.78)-mx)/Z,cy=h*(tall?.4:.5),A=h*(tall?.2:.3);
+  const P=(z,ex,ey)=>[mx+z*sx-ey*A*.55,cy-ex*A+ey*A*.32];
+  // plasma slab
+  c.fillStyle="rgba(217,138,78,.14)";const a1=P(z0,0,0),a2=P(z0+Ls,0,0);c.fillRect(a1[0]-A*.3,cy-A*1.15,a2[0]-a1[0]+A*.3,A*2.3);
+  c.strokeStyle="rgba(217,138,78,.5)";c.beginPath();c.moveTo(a1[0],cy-A*1.15);c.lineTo(a1[0],cy+A*1.15);c.moveTo(a2[0],cy-A*1.15);c.lineTo(a2[0],cy+A*1.15);c.stroke();
+  // axis
+  c.strokeStyle="rgba(201,214,224,.4)";c.lineWidth=1;c.beginPath();c.moveTo(P(0,0,0)[0],cy);c.lineTo(P(Z,0,0)[0],cy);c.stroke();
+  arrow(c,P(Z,0,0)[0]-30,cy+A*1.05,P(Z,0,0)[0]+8,cy+A*1.05,"rgba(201,214,224,.7)",1.5);scopeText(c,"B₀ , k",P(Z,0,0)[0]-34,cy+A*1.05,"right");
+  const N=Math.round(Z*24);let tip=[];
+  for(let i=0;i<=N;i++){const z=i/N*Z,[ex,ey]=field(z,z0),b=P(z,0,0),e=P(z,ex,ey);
+    c.strokeStyle=z>z0&&z<z0+Ls?"rgba(246,211,101,.55)":"rgba(82,196,232,.5)";c.lineWidth=1.2;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(e[0],e[1]);c.stroke();tip.push(e);}
+  c.strokeStyle="#f6d365";c.lineWidth=1.8;c.beginPath();tip.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+  // insets: polarization at entry and exit
+  const ins=(cx,cy2,ang,lab,circ)=>{const r=34;c.strokeStyle="rgba(201,214,224,.35)";c.lineWidth=1;c.beginPath();c.arc(cx,cy2,r,0,7);c.stroke();
+    if(circ){c.strokeStyle="#f6d365";c.lineWidth=2;c.beginPath();c.arc(cx,cy2,r*.5,0,7);c.stroke();}
+    else{c.strokeStyle="#f6d365";c.lineWidth=2.4;c.beginPath();c.moveTo(cx-r*Math.sin(ang),cy2-r*Math.cos(ang));c.lineTo(cx+r*Math.sin(ang),cy2+r*Math.cos(ang));c.stroke();}
+    scopeText(c,lab,cx,cy2+r+12,"center");};
+  const nR2=n2(X,Y,-1),nL2=n2(X,Y,1),ok=nR2>0&&nL2>0,th=ok?Math.PI*(Math.sqrt(nL2)-Math.sqrt(nR2))*Ls:0;
+  const ix=w*.9;if(tall){ins(w*.3,h*.8,0,"כניסה",false);ins(w*.7,h*.8,th,ok?"יציאה "+(th*180/Math.PI).toFixed(0)+"°":"יציאה",!ok&&(nR2<=0)!==(nL2<=0));return;}ins(ix,h*.3,0,"כניסה",false);ins(ix,h*.7,th,ok?"יציאה "+(th*180/Math.PI).toFixed(0)+"°":"יציאה",!ok&&(nR2<=0)!==(nL2<=0));
+}
+function drawPlots(){
+  const nR2=n2(X,Y,-1),nL2=n2(X,Y,1),zs=[],ts=[];
+  for(let i=0;i<=100;i++){const z=i/100*Ls;zs.push(z);ts.push(nR2>0&&nL2>0?180*(Math.sqrt(nL2)-Math.sqrt(nR2))*z:NaN);}
+  const tmax=Math.max(20,...ts.filter(isFinite))*1.1;
+  plot($("pT"),{xr:[0,Ls],yr:[0,tmax],xl:"z / λ₀",yl:"θ (מעלות)",series:[{x:zs,y:zs.map(z=>180*X*Y*z),color:TK.muted,dash:[5,4],width:1},{x:zs,y:ts,color:TK.copper,width:2.4}],
+    legend:[{label:"מדויק",color:TK.copper},{label:"קירוב תדירות גבוהה",color:TK.muted,dash:[5,4]}]});
+  const ys=[],r=[],l=[];for(let i=0;i<=200;i++){const y=i/200*.95;ys.push(y);r.push(n2(X,y,-1));l.push(n2(X,y,1));}
+  plot($("pN"),{xr:[0,.95],yr:[-1,1.1],xl:"ω_c / ω",yl:"n²",series:[{x:[0,.95],y:[0,0],color:TK.muted,width:1},{x:ys,y:r,color:TK.electron,width:2.2},{x:ys,y:l,color:TK.ion,width:2.2}],
+    points:[{x:Y,y:nR2,color:TK.electron,r:5},{x:Y,y:nL2,color:TK.ion,r:5}],legend:[{label:"R",color:TK.electron},{label:"L",color:TK.ion}],legendBottom:true});
+  // fixed plasma, vary wavelength: X ∝ λ², Y ∝ λ
+  const ls=[],th=[],ap=[];for(let i=1;i<=200;i++){const q=i/200*1.6;const x=X*q*q,y=Y*q;const a=n2(x,y,-1),b=n2(x,y,1);ls.push(q*q);th.push(a>0&&b>0?180*(Math.sqrt(b)-Math.sqrt(a))*Ls/q:NaN);ap.push(180*X*Y*Ls*q*q);}
+  const fin=th.filter(isFinite);
+  plot($("pW"),{xr:[0,2.56],yr:[0,Math.max(10,...fin)*1.1],xl:"(λ/λ₀)²",yl:"θ (מעלות)",series:[{x:ls,y:ap,color:TK.muted,dash:[5,4],width:1},{x:ls,y:th,color:TK.copper,width:2.4}],points:[{x:1,y:fin.length&&isFinite(th[124])?th[124]:0,color:TK.ink,r:4}]});
+}
+var loop=makeLoop(step,()=>{drawScope();drawPlots();},"pause");
+</script>
+</body>
+</html>

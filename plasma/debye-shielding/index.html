@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>סיכוך דביי סביב מטען בוחן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab bench — a dark "scope" display beside an instrument panel, then three diagnostic plots, then the physics notes. */
+:root{
+  --bg:#eceff2; --surface:#f8f9fa; --ink:#14202b; --muted:#5a6a77; --line:#cdd6dd;
+  --copper:#b05f26; --electron:#0e86ad; --ok:#2c7a4f; --warn:#b4431a;
+  --scope:#0a131b; --scope-ink:#c9d6e0;
+  --f-display:"Frank Ruhl Libre", "David", Georgia, serif;
+  --f-body:"IBM Plex Sans Hebrew", "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1419; --surface:#131d24; --ink:#e2e9ee; --muted:#8c9daa; --line:#24323c;
+  --copper:#d98a4e; --electron:#52c4e8; --ok:#5cc08a; --warn:#f08a5d; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1419; --surface:#131d24; --ink:#e2e9ee; --muted:#8c9daa; --line:#24323c;
+  --copper:#d98a4e; --electron:#52c4e8; --ok:#5cc08a; --warn:#f08a5d; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:28px}
+header{display:grid;gap:8px;max-width:72ch}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;color:var(--copper);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0;text-wrap:balance}
+h3{font-size:14px;font-weight:600;margin:0}
+p{margin:0}
+.lede{color:var(--muted);font-size:16px}
+.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.scope{position:relative;background:var(--scope);border-radius:10px;overflow:hidden;aspect-ratio:16/10.5;max-width:100%;
+  box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.5)}
+.scope canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.scope canvas:active{cursor:grabbing}
+.hud{position:absolute;inset:12px 14px auto 14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:var(--scope-ink);font-size:12.5px}
+.hint{position:absolute;bottom:10px;inset-inline:14px;color:#7f93a3;font-size:12px;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-weight:600;font-size:12.5px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5cc08a;display:block}
+.pill[data-s="escaped"] i{background:#f08a5d}
+.pill[data-s="paused"] i{background:#9fb2c1}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:16px}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500}
+.ctl label .num{color:var(--copper);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--copper);margin:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:13.5px;font-weight:500;padding:8px 10px;border-radius:7px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--copper)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+button.primary{grid-column:1/-1;background:var(--copper);border-color:var(--copper);color:#fff}
+.checks{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.checks input{accent-color:var(--copper)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-top:1px solid var(--line);padding-top:14px}
+.readout div{display:grid;gap:0}
+.readout span:first-child{font-size:12px;color:var(--muted)}
+.readout .num{font-size:15px}
+.note{font-size:12.5px;color:var(--muted)}
+
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.plots{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;min-width:0}
+.plot canvas{width:100%;aspect-ratio:1.7/1;display:block;max-width:100%}
+.plot p{font-size:12.5px;color:var(--muted)}
+
+.physics{display:grid;gap:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols > div{display:grid;gap:6px;align-content:start;min-width:0}
+.eq{font-family:var(--f-mono);font-size:14px;color:var(--copper);direction:ltr;text-align:right;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;padding:6px 10px;overflow-x:auto}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--copper)}
+
+
+:root{--ion:#c0392b;--violet:#6d4fc2}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--ion:#f0776a;--violet:#a68cf0}}
+:root[data-theme="dark"]{--ion:#f0776a;--violet:#a68cf0}
+.plots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.plots.two{grid-template-columns:minmax(0,1fr)}}
+.plot canvas.tall{aspect-ratio:1.25/1}
+.plot canvas.sq{aspect-ratio:1/1}
+select{font:inherit;font-size:13.5px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.seg button{padding:6px 4px;font-size:12.5px}
+.seg button[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:#fff}
+.btns.one button{grid-column:1/-1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.scope.wide{aspect-ratio:16/8}
+.scope.square{aspect-ratio:1/1;max-height:640px;margin-inline:auto;width:100%}
+.verdict{font-size:13px;font-weight:600;padding:6px 10px;border-radius:7px;border:1px solid var(--line)}
+.verdict[data-ok="1"]{color:var(--ok);border-color:var(--ok)}
+.verdict[data-ok="0"]{color:var(--warn);border-color:var(--warn)}
+@media (max-width:600px){
+  .scope,.scope.wide{aspect-ratio:1/1.05}
+  .hint{display:none}
+  .hud .pill{font-size:11.5px;padding:2px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="he">
+<header>
+    <div class="eyebrow">יחידה 1 · סעיף 1.4 · סיכוך דביי</div>
+    <h1>סיכוך דביי סביב מטען בוחן</h1>
+    <p class="lede">מטען בוחן חיובי מוכנס לפלזמה. האלקטרונים נמשכים אליו, אבל התנועה התרמית מונעת מהם להיצמד, ונוצר סביבו ענן שמבטל את השדה במרחק של כמה אורכי דביי. שנו את הצפיפות ואת הטמפרטורה וראו איך משתנה עובי הענן.</p>
+  </header>
+
+  <section class="lab" aria-label="סימולציה">
+    <div class="scope">
+      <canvas id="scope" aria-label="חתך דו־ממדי של הפלזמה סביב מטען הבוחן"></canvas>
+      <div class="hud">
+        <span class="pill" id="status" data-s="trapped"><i></i><span id="statusText">שיווי משקל תרמי</span></span>
+        <span class="mono" id="hudL">λ_D = –</span>
+      </div>
+      <div class="hint">נקודות תכולות: אלקטרונים · נקודות כתומות: יונים (רקע אחיד) · רווח להשהיה</div>
+    </div>
+
+    <aside class="panel" aria-label="בקרה">
+      <div class="ctl">
+        <label for="logn">צפיפות n <span class="num" id="lognV"></span></label>
+        <input type="range" id="logn" min="15" max="18" step="0.05" value="16">
+      </div>
+      <div class="ctl">
+        <label for="logT">טמפרטורת האלקטרונים KTₑ <span class="num" id="logTV"></span></label>
+        <input type="range" id="logT" min="0" max="2" step="0.02" value="1">
+      </div>
+      <div class="ctl">
+        <label for="amp">עוצמת מטען הבוחן eφ(λ_D)/KTₑ <span class="num" id="ampV"></span></label>
+        <input type="range" id="amp" min="0.1" max="2" step="0.05" value="0.6">
+      </div>
+      <div class="ctl">
+        <label>סימן מטען הבוחן</label>
+        <div class="seg" id="sign"><button aria-pressed="true" data-v="1">חיובי +</button><button aria-pressed="false" data-v="-1">שלילי −</button></div>
+      </div>
+      <div class="btns">
+        <button id="restart">ערבוב מחדש</button>
+        <button id="pause">השהיה</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="showRings" checked> מעגלי λ_D</label>
+        <label><input type="checkbox" id="showIons" checked> יונים</label>
+      </div>
+      <div class="readout">
+        <div><span>אורך דביי λ_D</span><span class="num" id="rL">–</span></div>
+        <div><span>N_D = (4π/3) n λ_D³</span><span class="num" id="rN">–</span></div>
+        <div><span>גודל החלון L / λ_D</span><span class="num" id="rBox">–</span></div>
+        <div><span>מרחק ממוצע בין חלקיקים</span><span class="num" id="rA">–</span></div>
+      </div>
+      <p class="verdict" id="verdict" data-ok="1"></p>
+    </aside>
+  </section>
+
+  <section class="plots" aria-label="גרפים">
+    <div class="plot">
+      <h3>הפוטנציאל: דביי מול קולון</h3>
+      <canvas id="pPhi"></canvas>
+      <p>‏eφ/KTₑ כפונקציה של r/λ_D בסולם לוגריתמי. במרחק גדול מ־λ_D הפוטנציאל המסוכך דועך מעריכית, והקולוני דועך רק כמו 1/r.</p>
+    </div>
+    <div class="plot">
+      <h3>צפיפות האלקטרונים סביב המטען</h3>
+      <canvas id="pN"></canvas>
+      <p>הנקודות הן ספירה מהסימולציה, ממוצעת לאורך זמן. הקו הוא התפלגות בולצמן n = n₀ exp(eφ/KTₑ) עם פוטנציאל דביי.</p>
+    </div>
+    <div class="plot">
+      <h3>המטען האפקטיבי שנראה מבחוץ</h3>
+      <canvas id="pQ"></canvas>
+      <p>המטען הכולל בתוך כדור ברדיוס r (מטען הבוחן ועוד הענן), כשבר מ־q. במרחק 3λ_D נשארים פחות מ־20% ממנו.</p>
+    </div>
+  </section>
+
+  <section class="physics">
+    <h2>הפיזיקה בקצרה</h2>
+    <div class="cols">
+      <div>
+        <h3>משוואת פואסון עם בולצמן</h3>
+        <div class="eq">ε₀∇²φ = e n₀ [exp(eφ/KTₑ) − 1]</div>
+        <p>היונים כבדים ונשארים אחידים, והאלקטרונים מתפלגים לפי בולצמן. כש־eφ ≪ KTₑ אפשר לפתח את האקספוננט לסדר ראשון.</p>
+      </div>
+      <div>
+        <h3>הפתרון המסוכך</h3>
+        <div class="eq">φ(r) = (q / 4πε₀r) · exp(−r/λ_D)</div>
+        <div class="eq">λ_D = √(ε₀KTₑ / n e²)</div>
+        <p>טמפרטורה גבוהה מגדילה את λ_D, כי לאלקטרונים קל יותר להתרחק מהמטען. צפיפות גבוהה מקטינה אותו, כי יש יותר אלקטרונים זמינים לסיכוך.</p>
+      </div>
+      <div>
+        <h3>מתי זו פלזמה?</h3>
+        <div class="eq">λ_D ≪ L ,  N_D ≫ 1</div>
+        <p>הסיכוך פועל רק אם המערכת גדולה בהרבה מ־λ_D ואם בכדור דביי יש מספיק חלקיקים כדי שתיאור סטטיסטי יהיה תקף. אלה שני הקריטריונים הראשונים של סעיף 1.6.</p>
+      </div>
+    </div>
+    <p class="note">המודל: חתך דו־ממדי ברוחב 2 מ״מ. האלקטרונים מתערבבים באלגוריתם מטרופוליס כך שהתפלגותם שואפת ל־exp(eφ/KTₑ), כאשר φ הוא פוטנציאל דביי (הקירוב הליניארי). כל נקודה מייצגת מספר גדול של אלקטרונים. כשעוצמת המטען גדולה מ־1 בערך, הקירוב הליניארי כבר אינו מדויק ליד המטען.</p>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TK={};
+function readTok(){const cs=getComputedStyle(document.documentElement);for(const k of ["ink","muted","line","copper","electron","ion","violet","ok","warn","surface","bg","scope","scope-ink","f-mono","f-body"])TK[k]=cs.getPropertyValue("--"+k).trim();}
+readTok();
+const REDRAW=[];
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readTok();REDRAW.forEach(f=>f());});
+function fit(cv){
+  const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  const W=Math.max(1,Math.round(r.width*d)),H=Math.max(1,Math.round(r.height*d));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);ctx.direction="ltr";
+  return {ctx,w:r.width,h:r.height};
+}
+function niceTicks(a,b,n){n=n||5;const span=b-a;if(!(span>0))return[a];const s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),r=s0/mag;const st=(r<1.5?1:r<3?2:r<7?5:10)*mag;const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)out.push(Math.abs(v)<st*1e-9?0:v);return out;}
+function fmtTick(v){const a=Math.abs(v);if(a===0)return"0";if(a>=1e4||a<1e-3)return v.toExponential(0).replace("e+","e");return String(+v.toPrecision(3));}
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function fmtLog(v){const e=Math.round(Math.log10(v));if(e===0)return"1";if(e===1)return"10";return"10"+String(e).split("").map(ch=>SUP[ch]).join("");}
+function logTicks(a,b){const out=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)out.push(Math.pow(10,e));return out;}
+function fmt(v,p){if(!isFinite(v))return"—";p=p||3;const a=Math.abs(v);if(a!==0&&(a>=1e4||a<1e-3)){const [m,e]=v.toExponential(p-1).split("e");return m+"×10"+String(+e).split("").map(ch=>SUP[ch]).join("");}return v.toFixed(Math.max(0,p-1-Math.floor(Math.log10(a||1))));}
+/* Generic 2-D plot. o: {xr,yr,xl,yl,logx,logy,series:[{x,y,color,width,dash}],points:[{x,y,color,r}],legend:[{label,color,dash}],under(c,X,Y),over(c,X,Y)} */
+function plot(cv,o){
+  const {ctx:c,w,h}=fit(cv);
+  const m=Object.assign({l:48,r:12,t:12,b:36},o.m||{});
+  c.clearRect(0,0,w,h);
+  const [x0,x1]=o.xr,[y0,y1]=o.yr;
+  const lx=v=>o.logx?Math.log10(v):v,ly=v=>o.logy?Math.log10(v):v;
+  const X=v=>m.l+(lx(v)-lx(x0))/(lx(x1)-lx(x0))*(w-m.l-m.r);
+  const Y=v=>h-m.b-(ly(v)-ly(y0))/(ly(y1)-ly(y0))*(h-m.t-m.b);
+  c.font="11px "+TK["f-mono"];c.lineWidth=1;
+  const xt=o.logx?logTicks(x0,x1):niceTicks(x0,x1,o.nx||5),yt=o.logy?logTicks(y0,y1):niceTicks(y0,y1,o.ny||4);
+  c.strokeStyle=TK.line;c.fillStyle=TK.muted;c.textAlign="center";c.textBaseline="top";
+  for(const t of xt){const x=X(t);c.beginPath();c.moveTo(x,m.t);c.lineTo(x,h-m.b);c.stroke();c.fillText(o.logx?fmtLog(t):fmtTick(t),x,h-m.b+4);}
+  c.textAlign="right";c.textBaseline="middle";
+  for(const t of yt){const y=Y(t);c.beginPath();c.moveTo(m.l,y);c.lineTo(w-m.r,y);c.stroke();c.fillText(o.logy?fmtLog(t):fmtTick(t),m.l-5,y);}
+  c.strokeStyle=TK.muted;c.strokeRect(m.l+.5,m.t+.5,w-m.l-m.r-1,h-m.t-m.b-1);
+  if(!o.logy&&y0<0&&y1>0){c.beginPath();c.moveTo(m.l,Y(0));c.lineTo(w-m.r,Y(0));c.stroke();}
+  c.fillStyle=TK.muted;c.textAlign="center";c.textBaseline="bottom";c.fillText(o.xl||"",(m.l+w-m.r)/2,h-1);
+  c.save();c.translate(11,(m.t+h-m.b)/2);c.rotate(-Math.PI/2);c.textBaseline="middle";c.fillText(o.yl||"",0,0);c.restore();
+  c.save();c.beginPath();c.rect(m.l,m.t,w-m.l-m.r,h-m.t-m.b);c.clip();
+  if(o.under)o.under(c,X,Y);
+  for(const s of o.series||[]){
+    c.strokeStyle=s.color;c.lineWidth=s.width||1.7;c.setLineDash(s.dash||[]);c.beginPath();let pen=false;
+    for(let i=0;i<s.x.length;i++){const xv=s.x[i],yv=s.y[i];if(!isFinite(yv)||(o.logy&&yv<=0)){pen=false;continue;}const px=X(xv),py=clamp(Y(yv),-1e4,1e4);if(pen)c.lineTo(px,py);else c.moveTo(px,py);pen=true;}
+    c.stroke();
+  }
+  c.setLineDash([]);
+  for(const p of o.points||[]){c.fillStyle=p.color;c.beginPath();c.arc(X(p.x),Y(p.y),p.r||4,0,7);c.fill();}
+  if(o.over)o.over(c,X,Y);
+  c.restore();
+  if(o.legend){c.font="11px "+TK["f-body"];c.textBaseline="middle";c.textAlign="left";let lx2=m.l+8,ly2=m.t+10;if(o.legendRight){let mw=0;for(const L of o.legend)mw=Math.max(mw,c.measureText(L.label).width);lx2=w-m.r-30-mw;}if(o.legendBottom)ly2=h-m.b-10-15*(o.legend.length-1);
+    for(const L of o.legend){c.strokeStyle=L.color;c.lineWidth=2;c.setLineDash(L.dash||[]);c.beginPath();c.moveTo(lx2,ly2);c.lineTo(lx2+16,ly2);c.stroke();c.setLineDash([]);c.fillStyle=TK.ink;const heb=/[\u0590-\u05FF]/.test(L.label);c.direction=heb?"rtl":"ltr";c.textAlign=heb?"right":"left";const tw=c.measureText(L.label).width;c.fillText(L.label,heb?lx2+22+tw:lx2+22,ly2);c.direction="ltr";c.textAlign="left";ly2+=15;}}
+  return {X,Y,m,w,h,c};
+}
+/* Slider binding: element id, formatter for the value label (#idV), callback */
+function bind(id,f,cb){const el=$(id),out=$(id+"V");const up=()=>{if(out)out.textContent=f(+el.value);if(cb)cb(+el.value);};el.addEventListener("input",up);up();return()=>+el.value;}
+/* Animation loop with pause button, space key and reduced-motion default */
+function makeLoop(step,render,pauseId){
+  const L={paused:false,dirty:true};
+  function frame(){if(!L.paused){step();L.dirty=true;}if(L.dirty){render();L.dirty=false;}requestAnimationFrame(frame);}
+  L.toggle=()=>{L.paused=!L.paused;if(pauseId)$(pauseId).textContent=L.paused?"המשך":"השהיה";};
+  if(pauseId)$(pauseId).addEventListener("click",L.toggle);
+  addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();L.toggle();}});
+  addEventListener("resize",()=>{L.dirty=true;});
+  REDRAW.push(()=>{L.dirty=true;});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)L.toggle();
+  requestAnimationFrame(frame);return L;
+}
+/* deterministic RNG + Gaussian */
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function gauss(R){let u=0;while(u===0)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R());}
+/* Boris push in 2-D x-y plane with B along z (scalar Bz), E in-plane. state {x,y,vx,vy}, qm, dt */
+function borisZ(p,qm,Ex,Ey,Bz,dt){
+  const h=qm*dt/2;let vx=p.vx+h*Ex,vy=p.vy+h*Ey;const t=h*Bz,s=2*t/(1+t*t);
+  const vpx=vx+vy*t,vpy=vy-vx*t;vx+=vpy*s;vy-=vpx*s;
+  p.vx=vx+h*Ex;p.vy=vy+h*Ey;p.x+=p.vx*dt;p.y+=p.vy*dt;
+}
+function arrow(c,x0,y0,x1,y1,col,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<1)return;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();const hs=Math.min(9,L*.5);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-hs*Math.cos(a-.4),y1-hs*Math.sin(a-.4));c.lineTo(x1-hs*Math.cos(a+.4),y1-hs*Math.sin(a+.4));c.closePath();c.fill();}
+function scopeText(c,txt,x,y,align,col){c.font="12px "+TK["f-mono"];c.fillStyle=col||"rgba(170,190,205,.75)";c.textAlign=align||"left";c.textBaseline="middle";c.fillText(txt,x,y);}
+
+const BOX=1e-3; // half-width of the window [m]
+const NE=1500, NI=700;
+let lam=1,A=.6,sgn=1;
+const R=rng(7);
+let ex=new Float32Array(NE),ey=new Float32Array(NE),ix=new Float32Array(NI),iy=new Float32Array(NI);
+const NB=40,hist=new Float64Array(NB);let hcount=0,Z=1;
+function norm(){let z=0;const G=120;for(let i=0;i<G;i++)for(let j=0;j<G;j++){const x=((i+.5)/G*2-1)*BOX,y=((j+.5)/G*2-1)*BOX;z+=Math.exp(phiHat(Math.hypot(x,y)));}Z=z/(G*G);}
+function phiHat(r){const u=Math.max(r/lam,.04);return clamp(sgn*A*Math.exp(1-u)/u,-3,3);}
+function scatterE(){const wmax=Math.exp(3);for(let i=0;i<NE;i++){let x,y;do{x=(2*R()-1)*BOX;y=(2*R()-1)*BOX;}while(R()*wmax>Math.exp(phiHat(Math.hypot(x,y))));ex[i]=x;ey[i]=y;}}
+function scatter(){const wmax=Math.exp(3);for(let i=0;i<NE;i++){let x,y;do{x=(2*R()-1)*BOX;y=(2*R()-1)*BOX;}while(R()*wmax>Math.exp(phiHat(Math.hypot(x,y))));ex[i]=x;ey[i]=y;}for(let i=0;i<NI;i++){ix[i]=(2*R()-1)*BOX;iy[i]=(2*R()-1)*BOX;}hist.fill(0);hcount=0;}
+function update(){
+  const n=Math.pow(10,+$("logn").value),T=Math.pow(10,+$("logT").value);
+  lam=7430*Math.sqrt(T/n);A=+$("amp").value;
+  const ND=4/3*Math.PI*n*lam**3;
+  $("rL").textContent=lam<1e-3?fmt(lam*1e6,3)+" µm":fmt(lam*1e3,3)+" mm";
+  $("hudL").textContent="λ_D = "+$("rL").textContent;
+  $("rN").textContent=fmt(ND,3);
+  $("rBox").textContent=fmt(2*BOX/lam,3);
+  const a=Math.pow(n,-1/3);$("rA").textContent=a<1e-3?fmt(a*1e6,3)+" µm":fmt(a*1e3,3)+" mm";
+  const ok=ND>10&&2*BOX/lam>3;
+  $("verdict").dataset.ok=ok?"1":"0";
+  $("verdict").textContent=ND<=10?"N_D קטן: אין מספיק חלקיקים לסיכוך סטטיסטי":(2*BOX/lam<=3?"λ_D דומה לגודל החלון: הסיכוך אינו מספיק כאן":"שני הקריטריונים מתקיימים: λ_D ≪ L ו־N_D ≫ 1");
+  norm();scatterE();hist.fill(0);hcount=0;
+}
+bind("logn",v=>fmt(Math.pow(10,v),2)+" m⁻³",update);
+bind("logT",v=>fmt(Math.pow(10,v),3)+" eV",update);
+bind("amp",v=>v.toFixed(2),update);
+for(const b of $("sign").querySelectorAll("button"))b.addEventListener("click",()=>{for(const o of $("sign").querySelectorAll("button"))o.setAttribute("aria-pressed",o===b);sgn=+b.dataset.v;norm();scatterE();$("statusText").textContent=sgn>0?"ענן אלקטרונים":"שקע באלקטרונים";hist.fill(0);hcount=0;});
+$("restart").addEventListener("click",scatter);
+for(const id of ["showRings","showIons"])$(id).addEventListener("change",()=>loop.dirty=true);
+update();scatter();
+
+function step(){
+  const s=.06*BOX;
+  for(let k=0;k<3;k++)for(let i=0;i<NE;i++){
+    let nx=ex[i]+(R()-.5)*s,ny=ey[i]+(R()-.5)*s;
+    if(nx>BOX)nx-=2*BOX;if(nx<-BOX)nx+=2*BOX;if(ny>BOX)ny-=2*BOX;if(ny<-BOX)ny+=2*BOX;
+    const d=phiHat(Math.hypot(nx,ny))-phiHat(Math.hypot(ex[i],ey[i]));
+    if(d>=0||R()<Math.exp(d)){ex[i]=nx;ey[i]=ny;}
+  }
+  const rmax=Math.min(5*lam,BOX);
+  for(let i=0;i<NE;i++){const r=Math.hypot(ex[i],ey[i]);if(r<rmax)hist[Math.floor(r/rmax*NB)]++;}
+  hcount++;
+}
+function drawScope(){
+  const cv=$("scope"),{ctx:c,w,h}=fit(cv);
+  c.fillStyle=TK.scope;c.fillRect(0,0,w,h);
+  const S=h*.92,ox=w/2,oy=h/2,k=S/(2*BOX);
+  c.strokeStyle="rgba(201,214,224,.18)";c.strokeRect(ox-S/2,oy-S/2,S,S);
+  // potential glow
+  const rg=c.createRadialGradient(ox,oy,0,ox,oy,Math.max(4,3*lam*k));
+  const col=sgn>0?"240,138,93":"82,196,232";
+  rg.addColorStop(0,`rgba(${col},${.35*Math.min(1,A)})`);rg.addColorStop(1,`rgba(${col},0)`);
+  c.fillStyle=rg;c.fillRect(ox-S/2,oy-S/2,S,S);
+  c.save();c.beginPath();c.rect(ox-S/2,oy-S/2,S,S);c.clip();
+  if($("showIons").checked){c.fillStyle="rgba(217,138,78,.55)";for(let i=0;i<NI;i++)c.fillRect(ox+ix[i]*k-1,oy+iy[i]*k-1,2,2);}
+  c.fillStyle="#52c4e8";for(let i=0;i<NE;i++){c.beginPath();c.arc(ox+ex[i]*k,oy+ey[i]*k,1.6,0,7);c.fill();}
+  if($("showRings").checked){c.setLineDash([5,5]);c.lineWidth=1.2;for(const m of [1,2,3]){c.strokeStyle=`rgba(201,214,224,${.7-.18*m})`;c.beginPath();c.arc(ox,oy,m*lam*k,0,7);c.stroke();}c.setLineDash([]);
+    if(lam*k>14)scopeText(c,"λ_D",ox+lam*k*.72+4,oy-lam*k*.72,"left");}
+  c.restore();
+  c.fillStyle=sgn>0?"#f08a5d":"#52c4e8";c.beginPath();c.arc(ox,oy,7,0,7);c.fill();
+  c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.moveTo(ox-4,oy);c.lineTo(ox+4,oy);if(sgn>0){c.moveTo(ox,oy-4);c.lineTo(ox,oy+4);}c.stroke();
+  // scale bar 0.5 mm
+  const bx=ox-S/2+14,by=oy+S/2-16;c.strokeStyle="#c9d6e0";c.lineWidth=2;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+.5e-3*k,by);c.stroke();
+  scopeText(c,"0.5 mm",bx,by-10,"left");
+}
+function drawPlots(){
+  const xs=[],yd=[],yc=[];for(let i=1;i<=200;i++){const u=i/40;xs.push(u);yd.push(A*Math.exp(1-u)/u);yc.push(A*Math.E/u);}
+  plot($("pPhi"),{xr:[0,5],yr:[1e-3,30],logy:true,xl:"r / λ_D",yl:"|eφ| / KTₑ",
+    series:[{x:xs,y:yc,color:TK.muted,dash:[5,4]},{x:xs,y:yd,color:TK.copper,width:2.2}],
+    legend:[{label:"דביי (מסוכך)",color:TK.copper},{label:"קולון",color:TK.muted,dash:[5,4]}]});
+  const rmax=Math.min(5*lam,BOX),dr=rmax/NB,dens=NE/(4*BOX*BOX)/Z;
+  const px=[],pts=[];
+  if(hcount>0)for(let b=0;b<NB;b++){const r0=b*dr,r1=r0+dr,area=Math.PI*(r1*r1-r0*r0);const v=hist[b]/hcount/area/dens;pts.push({x:(r0+r1)/2/lam,y:v,color:TK.electron,r:3});}
+  const tx=[],ty=[];for(let i=1;i<=200;i++){const u=i/200*rmax/lam;tx.push(u);ty.push(Math.exp(phiHat(u*lam)));}
+  const ymax=sgn>0?Math.min(22,Math.max(2,Math.exp(phiHat(.25*lam))*1.1)):1.4;
+  plot($("pN"),{xr:[0,rmax/lam],yr:[0,ymax],xl:"r / λ_D",yl:"nₑ / n₀",
+    series:[{x:[0,rmax/lam],y:[1,1],color:TK.muted,dash:[3,4],width:1},{x:tx,y:ty,color:TK.copper,width:2}],points:pts});
+  const qx=[],qy=[],qc=[];for(let i=0;i<=200;i++){const u=i/40;qx.push(u);qy.push((1+u)*Math.exp(-u));qc.push(1);}
+  plot($("pQ"),{xr:[0,5],yr:[0,1.05],xl:"r / λ_D",yl:"Q_eff / q",
+    series:[{x:qx,y:qc,color:TK.muted,dash:[5,4]},{x:qx,y:qy,color:TK.copper,width:2.2}],
+    legendRight:true,legend:[{label:"עם סיכוך",color:TK.copper},{label:"בלי סיכוך",color:TK.muted,dash:[5,4]}],m:{t:40}});
+}
+const loop=makeLoop(step,()=>{drawScope();drawPlots();},"pause");
+</script>
+</body>
+</html>
