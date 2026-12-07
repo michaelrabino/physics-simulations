@@ -1,0 +1,1179 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>באיזה עיקרון להשתמש?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@1,400;1,500&display=swap">
+</head><body>
+<style>
+/* Layout: a single problem sheet on faint graph paper, with a "decision guide" index card beside it (stacked on phones). RTL throughout. */
+:root{
+  --paper:#F3F6F9;
+  --sheet:#FFFFFF;
+  --ink:#16233A;
+  --ink-soft:#4C5A70;
+  --rule:#D9E1EA;
+  --grid:rgba(40,80,140,.055);
+  --accent:#2447B8;
+  --c-newton:#2F5BD3;
+  --c-kin:#0C8577;
+  --c-energy:#B87A00;
+  --c-mom:#B23C6B;
+  --c-ang:#6A49B8;
+  --good:#1E7F48;
+  --good-bg:#E6F4EC;
+  --ok:#9A6A00;
+  --ok-bg:#FBF2DC;
+  --bad:#B8402B;
+  --bad-bg:#FBE9E5;
+  --chip-bg:#EDF1F6;
+  --fig-bg:#F7F9FC;
+  --fig-body:#DCE5F2;
+  --fig-alt:#EFE3C6;
+  --water:#CBE1F0;
+  --font-display:"Frank Ruhl Libre","David Libre",Georgia,serif;
+  --font-body:"IBM Plex Sans Hebrew","Assistant","Segoe UI",Arial,sans-serif;
+  --font-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1622; --sheet:#162133; --ink:#E6ECF5; --ink-soft:#A3B0C4; --rule:#2A384E; --grid:rgba(140,180,240,.05);
+    --accent:#8DA8FF; --c-newton:#7C9BFF; --c-kin:#3FC4B2; --c-energy:#E5AD3A; --c-mom:#EC7AA6; --c-ang:#AE93F0;
+    --good:#5FD08F; --good-bg:#16352A; --ok:#E8BE5C; --ok-bg:#3A2F14; --bad:#F08A76; --bad-bg:#3D1F1A; --chip-bg:#1E2B40; --fig-bg:#121C2B; --fig-body:#2C3D5A; --fig-alt:#4A3F27; --water:#1C3B54;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1622; --sheet:#162133; --ink:#E6ECF5; --ink-soft:#A3B0C4; --rule:#2A384E; --grid:rgba(140,180,240,.05);
+  --accent:#8DA8FF; --c-newton:#7C9BFF; --c-kin:#3FC4B2; --c-energy:#E5AD3A; --c-mom:#EC7AA6; --c-ang:#AE93F0;
+  --good:#5FD08F; --good-bg:#16352A; --ok:#E8BE5C; --ok-bg:#3A2F14; --bad:#F08A76; --bad-bg:#3D1F1A; --chip-bg:#1E2B40; --fig-bg:#121C2B; --fig-body:#2C3D5A; --fig-alt:#4A3F27; --water:#1C3B54;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px; line-height:1.65;
+  direction:rtl;
+}
+.wrap{
+  max-width:1120px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:28px 56px;
+}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.brand h1{font-family:var(--font-display);font-weight:900;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.brand p{margin:6px 0 0;color:var(--ink-soft);max-width:60ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--rule);background:var(--sheet);color:var(--ink);
+  padding:8px 14px;border-radius:8px;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--sheet)}
+.jump{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+.jump select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;min-height:40px;max-width:min(260px,60vw);cursor:pointer}
+.jump select:hover{border-color:var(--accent)}
+.jump select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+@media (min-width:920px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
+
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,3.4vw,32px);min-width:0;box-shadow:0 1px 0 var(--rule)}
+
+.progress{display:flex;gap:3px;margin-bottom:18px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.progress span.cur{background:var(--ink-soft)}
+.progress span.r-best{background:var(--good)}
+.progress span.r-ok{background:var(--ok)}
+.progress span.r-bad{background:var(--bad)}
+
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--ink-soft);font-size:.85rem;letter-spacing:.02em}
+.tag{background:var(--chip-bg);padding:2px 10px;border-radius:999px;font-weight:600;color:var(--ink-soft)}
+.score{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:600}
+
+h2.sc-title{font-family:var(--font-display);font-weight:700;font-size:1.55rem;line-height:1.25;margin:10px 0 8px;text-wrap:balance}
+.scen{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 24px;align-items:start;margin:0 0 18px}
+@media (min-width:700px){.scen{grid-template-columns:minmax(0,1fr) minmax(0,300px)}}
+.sc-text{font-size:1.06rem;margin:0;max-width:66ch;min-width:0}
+.fig{margin:0;background:var(--fig-bg);border:1px solid var(--rule);border-radius:10px;padding:8px;max-width:380px;width:100%;justify-self:center}
+.fig-svg{display:block;width:100%;height:auto;direction:ltr}
+.fig-svg .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig-svg .str{stroke:var(--ink);stroke-width:1.5}
+.fig-svg .thin{stroke:var(--ink-soft);stroke-width:1.3;fill:none}
+.fig-svg .thin2{stroke:var(--ink-soft);stroke-width:1.6;fill:none;marker-end:url(#ahk)}
+.fig-svg .hatch{stroke:var(--ink-soft);stroke-width:1}
+.fig-svg .dash{stroke:var(--ink-soft);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.fig-svg .ghost{stroke:var(--ink-soft);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.fig-svg .dim{stroke:var(--ink-soft);stroke-width:1.2;marker-start:url(#ahk);marker-end:url(#ahk)}
+.fig-svg .axis{stroke:var(--ink-soft);stroke-width:1.4;marker-end:url(#ahk)}
+.fig-svg .curve{stroke:var(--accent);stroke-width:2.2;fill:none}
+.fig-svg .body{fill:var(--fig-body);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.fig-svg .body2{fill:var(--fig-alt);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.fig-svg .road{fill:var(--fig-alt)}
+.fig-svg .water{fill:var(--water)}
+.fig-svg .earth{fill:var(--water);stroke:var(--ink);stroke-width:1.6}
+.fig-svg .coin{fill:var(--c-energy);stroke:var(--ink);stroke-width:1.2}
+.fig-svg .solid{fill:var(--ink)}
+.fig-svg .vec{stroke:var(--accent);stroke-width:2.4;marker-end:url(#ah)}
+.fig-svg .rot{stroke:var(--ink-soft);stroke-width:1.8;fill:none;marker-end:url(#ahk)}
+.fig-svg .ah{fill:var(--accent)}
+.fig-svg .ahk{fill:var(--ink-soft)}
+.fig-svg text{font-family:var(--font-math);font-style:italic;font-size:16px;fill:var(--ink)}
+.fig-svg text.v{fill:var(--accent)}
+.fig-svg .sub{font-size:11px}
+.fig-svg .arcv{stroke:var(--accent);stroke-width:2.4;fill:none;marker-end:url(#ah)}
+.fig-svg .area{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2}
+.fig-svg .drop{stroke:var(--c-newton);stroke-width:1.4;stroke-linecap:round;opacity:.6}
+.m{font-family:var(--font-math);font-style:italic;font-size:1.08em;white-space:nowrap;unicode-bidi:isolate}
+.m sub{font-size:.7em}
+
+.done-parts{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.done-part{font-size:.9rem;color:var(--ink-soft);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.done-part b{color:var(--ink)}
+
+.prompt{border-top:1px dashed var(--rule);padding-top:16px;margin-bottom:14px}
+.part-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.prompt p{margin:4px 0 0;font-size:1.12rem;font-weight:600;max-width:62ch}
+
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{
+  --c:var(--ink-soft);
+  font:inherit;color:inherit;text-align:start;cursor:pointer;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;
+  background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:11px 14px;
+  border-inline-start:6px solid var(--c);
+  transition:border-color .15s, background .15s, transform .1s;
+}
+.opt:hover:not([disabled]){border-color:var(--c);transform:translateY(-1px)}
+.opt[disabled]{cursor:default}
+.opt .k{font-variant-numeric:tabular-nums;font-size:.78rem;font-weight:700;color:var(--ink-soft);border:1px solid var(--rule);border-radius:5px;width:22px;height:22px;display:grid;place-items:center}
+.opt .nm{font-weight:700;font-size:1rem;line-height:1.3}
+.opt .sb{display:block;font-weight:400;font-size:.84rem;color:var(--ink-soft);line-height:1.4}
+.opt .mk{font-size:.8rem;font-weight:700;white-space:nowrap}
+.opt.is-best{background:var(--good-bg);border-color:var(--good)}
+.opt.is-best .mk{color:var(--good)}
+.opt.is-ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.is-ok .mk{color:var(--ok)}
+.opt.is-bad{background:var(--bad-bg);border-color:var(--bad)}
+.opt.is-bad .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+
+.c-motion{--c:var(--c-newton)} .c-energy{--c:var(--c-energy)} .c-mom{--c:var(--c-mom)} .c-ang{--c:var(--c-ang)}
+
+.fb{margin-top:16px;border-radius:12px;padding:16px 18px;border:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.fb.best{background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.fb.ok{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.fb.bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.fb .verdict{font-family:var(--font-display);font-weight:700;font-size:1.25rem;margin:0}
+.fb.best .verdict{color:var(--good)} .fb.ok .verdict{color:var(--ok)} .fb.bad .verdict{color:var(--bad)}
+.fb p{margin:0;max-width:68ch}
+.fb .lbl{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink-soft);display:block;margin-bottom:2px}
+.fb .rec{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:10px}
+.pill{display:inline-block;font-weight:700;font-size:.9rem;padding:1px 10px;border-radius:999px;background:var(--sheet);border:1.5px solid var(--c);color:var(--c)}
+.nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hint-keys{font-size:.8rem;color:var(--ink-soft);margin-top:14px}
+kbd{font-family:var(--font-body);font-size:.78rem;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sheet)}
+
+/* summary */
+.sum h2{font-family:var(--font-display);font-weight:900;font-size:2rem;margin:0 0 4px}
+.big{font-family:var(--font-display);font-weight:900;font-size:clamp(3rem,9vw,4.5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.big small{font-size:.4em;color:var(--ink-soft);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:.92rem}
+@media (max-width:480px){.bar-row{grid-template-columns:110px minmax(0,1fr) 56px}}
+.bar{height:12px;border-radius:6px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.bar-row .v{font-variant-numeric:tabular-nums;color:var(--ink-soft);text-align:end}
+.review{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.review li{font-size:.92rem;border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.review li b{display:block}
+
+/* guide card */
+.guide{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 8px;min-width:0}
+@media (min-width:920px){.guide{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.guide summary{cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";font-family:var(--font-body);color:var(--ink-soft);font-size:1.2rem}
+.guide[open] summary::after{content:"−"}
+.guide ol{margin:12px 0 10px;padding-inline-start:20px;display:flex;flex-direction:column;gap:12px;font-size:.92rem}
+.guide li::marker{font-weight:700;color:var(--accent)}
+.guide li b{display:block}
+.guide .legend{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--rule);padding:12px 0 10px;font-size:.86rem}
+.guide .legend span{display:flex;gap:8px;align-items:center}
+.guide .legend i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>באיזה עיקרון להשתמש?</h1>
+      <p>תרגול בחירת גישה לבעיות במכניקה. קוראים את התרחיש, בוחרים את העיקרון שהכי מתאים לשאלה, ומקבלים הסבר. לא צריך לפתור עד הסוף.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="shuffleBtn" type="button">סדר אקראי</button>
+      <label class="jump" for="jumpSel"><span>מעבר לתרחיש</span><select id="jumpSel"></select></label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="sheet" id="sheet" aria-live="polite"></main>
+
+    <details class="guide" id="guide" open>
+      <summary>שאלות לשאול את עצמך</summary>
+      <ol>
+        <li><b>מה בדיוק שואלים?</b>זמן, תאוצה או כוח (מתיחות, נורמלי, חיכוך): משוואת תנועה. מהירות במקום מסוים: כנראה אנרגיה.</li>
+        <li><b>יש התנגשות, פיצוץ או זריקה קצרה?</b>בזמן קצר הכוחות החיצוניים זניחים, ולכן התנע נשמר. אנרגיה נשמרת רק בהתנגשות אלסטית.</li>
+        <li><b>יש ציר סיבוב?</b>אם המומנט החיצוני סביבו אפס, התנע הזוויתי נשמר, גם כשהתנע הקווי לא (הציר מפעיל כוח).</li>
+        <li><b>הכוחות משתנים לאורך הדרך?</b>אם התאוצה נתונה, גם כפונקציה של זמן, מקום או מהירות, או שקל למצוא אותה מהכוחות, משוואת התנועה היא הדרך. אם הכוחות משתנים לאורך הדרך (קפיץ, כבידה, קשת) ושואלים על מהירות, אנרגיה או חוק שימור בדרך כלל קצרים יותר.</li>
+        <li><b>יש כמה שלבים?</b>מפרקים. כל שלב מקבל את העיקרון שלו, והמהירות בסוף שלב אחד היא נקודת ההתחלה של הבא.</li>
+      </ol>
+      <div class="legend" aria-label="מקרא צבעים">
+        <span class="c-motion"><i></i>משוואת תנועה</span>
+        <span class="c-energy"><i></i>אנרגיה</span>
+        <span class="c-mom"><i></i>שימור תנע</span>
+        <span class="c-ang"><i></i>שימור תנע זוויתי</span>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+const OPTS = {
+  motion:{nm:'משוואת תנועה', sb:'חוק שני ← תאוצה ← מהירות ומקום'},
+  energy:{nm:'אנרגיה', sb:'שימור אנרגיה או משפט עבודה–אנרגיה'},
+  mom:{nm:'שימור תנע', sb:'אין כוח חיצוני שקול (או שהוא זניח)'},
+  ang:{nm:'שימור תנע זוויתי', sb:'אין מומנט חיצוני שקול סביב הציר'}
+};
+const ORDER = ['motion','energy','mom','ang'];
+const GENERIC = {
+  motion:'משוואת התנועה תמיד נכונה, אבל כאן היא לא הדרך הישירה: הכוחות לא ידועים או משתנים לאורך הדרך, ועיקרון שימור מגיע לתשובה בלי לפתור את התנועה כולה.',
+  energy:'אנרגיה לא תעזור כאן: או שיש איבוד אנרגיה שלא ידוע מראש, או שהשאלה על זמן או על כוח, שלא מופיעים במאזן האנרגיה.',
+  mom:'תנע נשמר רק כשהשקול של הכוחות החיצוניים אפס, או זניח בזמן קצר. כאן פועל כוח חיצוני שמשנה את התנע.',
+  ang:'תנע זוויתי נשמר רק כשהמומנט החיצוני סביב הציר אפס. כאן אין ציר מתאים, או שיש מומנט חיצוני.'
+};
+
+const S = [
+{t:'קופסה על מדרון חלק',
+ x:'קופסה משוחררת ממנוחה בראש מדרון חלק (ללא חיכוך) בגובה $h$ ובזווית $θ$ לאופק.',
+ p:[
+  {q:'מה מהירות הקופסה בתחתית המדרון?', best:'energy', ok:{motion:'גם זה עובד: חוק שני נותן $a = g sinθ$, ואז משוואות התנועה לאורך מדרון שאורכו $h/sinθ$. זה ארוך יותר ומסתיר שהתשובה לא תלויה בזווית.'},
+   why:'השאלה מקשרת בין מהירות למקום, בלי זמן. הכוח הנורמלי ניצב לתנועה ולא עושה עבודה, ולכן האנרגיה המכנית נשמרת: $mgh = ½mv²$, כלומר $v = √(2gh)$, בלי תלות בזווית.',
+   w:{mom:'על הקופסה פועלים כובד ונורמלי, והשקול שלהם לא אפס. התנע שלה משתנה לאורך כל הדרך.'}},
+  {q:'כמה זמן לוקח לקופסה להגיע לתחתית?', best:'motion',
+   why:'שאלה על זמן דורשת תאוצה. חוק שני בכיוון המדרון נותן $a = g sinθ$, ואז $L = ½at²$ עם $L = h/sinθ$.',
+   w:{energy:'אנרגיה מקשרת מהירות למקום, אבל אין בה זמן. ממנה לבדה אי אפשר לדעת כמה זמן נמשכה התנועה.'}}
+ ]},
+{t:'מטוטלת בליסטית',
+ x:'כדור בעל מסה $m$ ומהירות $v$ נורה אל גוש עץ בעל מסה $M$ התלוי על חוט, ונתקע בו. הגוש והכדור מתנדנדים יחד ועולים לגובה מרבי $H$.',
+ p:[
+  {q:'מה מהירות הגוש מיד אחרי שהכדור נתקע בו?', best:'mom',
+   why:'ההתנגשות קצרה מאוד, והכוחות החיצוניים (כובד ומתיחות) לא מספיקים לשנות את התנע הכולל בזמן כה קצר. התנע האופקי נשמר: $mv = (m+M)V$.',
+   w:{energy:'זו התנגשות פלסטית: הכדור נתקע, וחלק גדול מהאנרגיה הקינטית הופך לחום ולעיוות. אנרגיה קינטית לא נשמרת בשלב הזה.', motion:'הכוח בין הכדור לגוש בזמן ההתנגשות לא ידוע ומשתנה מאוד בזמן. אי אפשר לעבוד איתו ישירות.'}},
+  {q:'לאיזה גובה $H$ יעלו הגוש והכדור?', best:'energy',
+   why:'אחרי ההתנגשות אין עוד איבודים: המתיחות ניצבת לתנועה ולא עושה עבודה. $½(m+M)V² = (m+M)gH$.',
+   w:{mom:'בזמן העלייה הכובד והמתיחות משנים את התנע. התנע נשמר רק בהתנגשות הקצרה עצמה.', motion:'על קשת מעגל התאוצה משתנה בגודל ובכיוון, ומשוואת התנועה לא פשוטה. אנרגיה תלויה רק בגובה ועוקפת את כל זה.'}}
+ ]},
+{t:'מחליקה מקרבת ידיים',
+ x:'מחליקה מסתובבת על הקרח במהירות זוויתית $ω_1$ כשידיה פרושות. היא מקרבת את ידיה לגוף, ומומנט ההתמד שלה קטן מ-$I_1$ ל-$I_2$.',
+ p:[
+  {q:'מה המהירות הזוויתית החדשה שלה?', best:'ang',
+   why:'הקרח כמעט ללא חיכוך, והכובד והנורמלי פועלים לאורך ציר הסיבוב. אין מומנט חיצוני, ולכן התנע הזוויתי נשמר: $I_1ω_1 = I_2ω_2$.',
+   w:{energy:'האנרגיה הקינטית דווקא גדלה: המחליקה עושה עבודה בשרירים כשהיא מושכת את הידיים פנימה. אנרגיה מכנית לא נשמרת.', mom:'מרכז המסה של המחליקה לא זז, אז התנע הקווי שלה אפס לפני ואחרי. זה לא אומר כלום על הסיבוב.'}}
+ ]},
+{t:'שתי עגלות נצמדות',
+ x:'עגלה בעלת מסה $m_1$ נעה במהירות $v_1$ על מסילה אופקית ופוגעת בעגלה עומדת בעלת מסה $m_2$. העגלות נצמדות זו לזו.',
+ p:[
+  {q:'מה המהירות המשותפת אחרי ההתנגשות?', best:'mom',
+   why:'אין כוח חיצוני אופקי שקול על מערכת שתי העגלות, ולכן התנע נשמר: $m_1v_1 = (m_1+m_2)V$.',
+   w:{energy:'העגלות נצמדות, כלומר ההתנגשות פלסטית ואנרגיה קינטית הולכת לאיבוד. אפשר לחשב בדיעבד כמה אבדה, אבל לא להשתמש בשימור.', motion:'כוח המגע בין העגלות לא ידוע ומשתנה בזמן. שימור תנע עוקף את הצורך לדעת אותו.'}}
+ ]},
+{t:'זריקה משופעת',
+ x:'כדור נזרק מהקרקע במהירות $v_0$ בזווית $θ$ מעל האופק. מזניחים את התנגדות האוויר.',
+ p:[
+  {q:'מה הטווח האופקי של הכדור?', best:'motion',
+   why:'התאוצה קבועה וידועה, אז מפרקים לרכיבים: זמן הטיסה מהתנועה האנכית, והטווח מהתנועה האופקית במהירות קבועה.',
+   w:{energy:'אנרגיה היא סקלר: היא לא מבחינה בין תנועה אופקית לאנכית ולא נותנת זמן. ממנה לבדה אי אפשר לקבל טווח.', mom:'הכובד משנה את הרכיב האנכי של התנע. הרכיב האופקי אכן נשמר, אבל זה בדיוק מה שהקינמטיקה כבר אומרת: מהירות אופקית קבועה.'}},
+  {q:'מה גודל המהירות כשהכדור בגובה $h$ מעל נקודת הזריקה?', best:'energy', ok:{motion:'גם זה עובד: מוצאים את הרכיב האנכי בגובה $h$ ומחברים בריבוע לרכיב האופקי. זה ארוך יותר.'},
+   why:'שואלים על גודל המהירות במקום מסוים, בלי זמן ובלי כיוון. $½mv_0² = ½mv² + mgh$, ואפילו לא צריך את הזווית.'}
+ ]},
+{t:'תאוצה שתלויה בזמן',
+ x:'חלקיק נע לאורך ציר $x$, ותאוצתו נתונה כפונקציה של הזמן: $a(t) = bt$. ברגע $t = 0$ הוא נמצא במנוחה בראשית.',
+ p:[
+  {q:'היכן נמצא החלקיק ברגע $T$?', best:'motion',
+   why:'התאוצה נתונה כפונקציה של הזמן, ושואלים על מקום בזמן מסוים. מבצעים אינטגרציה פעמיים עם תנאי ההתחלה: $v(t) = bt²/2$, ואז $x(T) = bT³/6$.',
+   w:{energy:'אנרגיה לא נותנת מקום כפונקציה של זמן. בנוסף, הכוח כאן תלוי בזמן ואין לו אנרגיה פוטנציאלית.'}}
+ ]},
+{t:'סירה עם מנוע כבוי',
+ x:'סירה נעה במהירות $v_0$ ומכבה את המנוע. מרגע זה היא מאטה בתאוצה $a = −kv$, שתלויה במהירות.',
+ p:[
+  {q:'איזה מרחק תעבור הסירה עד שתיעצר?', best:'motion',
+   why:'התאוצה נתונה כפונקציה של המהירות, ושואלים על מרחק. כותבים $a = v·dv/dx = −kv$, כלומר $dv/dx = −k$, ומקבלים $d = v_0/k$. מעניין שהסירה עוצרת במרחק סופי, אף שהיא לא עוצרת בזמן סופי.',
+   w:{energy:'כדי לחשב את העבודה של כוח ההתנגדות צריך לדעת את המהירות לאורך הדרך, וזה בדיוק מה שהקינמטיקה נותנת.', mom:'המים מפעילים על הסירה כוח חיצוני שעוצר אותה. התנע שלה יורד לאפס.'}}
+ ]},
+{t:'גוש נבלם בחיכוך',
+ x:'גוש מחליק על משטח אופקי עם מקדם חיכוך קינטי $μ_k$. מהירותו ההתחלתית $v_0$.',
+ p:[
+  {q:'איזה מרחק יעבור הגוש עד שייעצר?', best:'energy', ok:{motion:'גם זה עובד: חוק שני נותן $a = −μ_k g$, ואז $v² = v_0² + 2ad$. אותה תוצאה.'},
+   why:'האנרגיה המכנית לא נשמרת, אבל משפט עבודה–אנרגיה עדיין תקף: עבודת החיכוך שווה לשינוי באנרגיה הקינטית. $μ_k mg d = ½mv_0²$, ולכן $d = v_0²/(2μ_k g)$.',
+   w:{mom:'החיכוך הוא כוח חיצוני שעוצר את הגוש. התנע שלו יורד לאפס.'}}
+ ]},
+{t:'מכונת אטווד',
+ x:'שתי מסות $m_1 > m_2$ תלויות משני צדי חוט שעובר על גלגלת קלה וחלקה.',
+ p:[
+  {q:'מה התאוצה של המסות ומה המתיחות בחוט?', best:'motion',
+   why:'שואלים על כוח. כותבים חוק שני לכל מסה בנפרד: $m_1g − T = m_1a$ ו-$T − m_2g = m_2a$. שתי משוואות, שני נעלמים.',
+   w:{energy:'אנרגיה יכולה לתת את המהירות אחרי מרחק מסוים. אבל המתיחות לא מופיעה במאזן האנרגיה של המערכת, ובשבילה חייבים חוק שני לכל מסה.', mom:'הכובד והגלגלת פועלים על המערכת מבחוץ, והתנע הכולל שלה משתנה.'}}
+ ]},
+{t:'מכונית בעקומה',
+ x:'מכונית נוסעת בעקומה אופקית שרדיוסה $R$. מקדם החיכוך הסטטי בין הצמיגים לכביש הוא $μ_s$.',
+ p:[
+  {q:'מה המהירות המרבית שבה המכונית לא מחליקה?', best:'motion',
+   why:'זו שאלה על כוחות. החיכוך הסטטי הוא הכוח היחיד שמספק את הכוח הצנטריפטלי: $μ_s mg = mv²/R$.',
+   w:{energy:'גודל המהירות קבוע, אז האנרגיה הקינטית לא משתנה. המגבלה היא על הכוח, ואנרגיה לא אומרת עליו דבר.', ang:'השאלה היא אם יש מספיק כוח כדי לעקם את המסלול. תנע זוויתי לא עונה על זה.'}}
+ ]},
+{t:'משגר קפיץ',
+ x:'קפיץ בעל קבוע $k$ דחוס במרחק $x$ ומחזיק כדור בעל מסה $m$ על משטח אופקי חלק. הקפיץ משתחרר.',
+ p:[
+  {q:'באיזו מהירות הכדור עוזב את הקפיץ?', best:'energy', ok:{motion:'זה עובד: חוק שני נותן $a(x) = −kx/m$, ואז אינטגרציה של $v·dv = a·dx$. אבל זו בדיוק הגזירה של שימור האנרגיה, אז עדיף להשתמש בו ישירות.'},
+   why:'כוח הקפיץ משתנה עם הדחיסה, אבל האנרגיה הפוטנציאלית שלו ידועה: $½kx² = ½mv²$.',
+   w:{mom:'הקפיץ מחובר לקיר ומפעיל על הכדור כוח חיצוני. התנע של הכדור גדל מאפס.'}}
+ ]},
+{t:'אסטרונאוטית זורקת מפתח',
+ x:'אסטרונאוטית בעלת מסה $M$ מרחפת במנוחה בחלל, וזורקת מפתח ברגים בעל מסה $m$ במהירות $v$.',
+ p:[
+  {q:'באיזו מהירות היא תנוע אחרי הזריקה?', best:'mom',
+   why:'על מערכת האסטרונאוטית והמפתח לא פועל כוח חיצוני, והתנע הכולל היה אפס: $0 = mv − MV$.',
+   w:{energy:'האסטרונאוטית מוסיפה אנרגיה קינטית מהשרירים שלה. האנרגיה הקינטית גדלה מאפס, כך שאין כאן שימור.', motion:'הכוח שהיא מפעילה על המפתח לא ידוע. אפשר להיעזר בחוק השלישי, אבל זה בדיוק שימור תנע במסווה.'}}
+ ]},
+{t:'לוויין במסלול אליפטי',
+ x:'לוויין נע במסלול אליפטי סביב כדור הארץ. בנקודה הקרובה ביותר, במרחק $r_1$ ממרכז כדור הארץ, מהירותו $v_1$.',
+ p:[
+  {q:'מה מהירותו בנקודה הרחוקה ביותר, במרחק $r_2$?', best:'ang', ok:{energy:'גם זה עובד, עם $U = −GMm/r$. אבל צריך לדעת את $GM$, ותנע זוויתי נותן את התשובה בשורה אחת.'},
+   why:'כוח הכבידה מכוון תמיד למרכז כדור הארץ, אז המומנט שלו סביב המרכז אפס והתנע הזוויתי נשמר. בנקודות הקיצון המהירות ניצבת לרדיוס: $v_1r_1 = v_2r_2$.',
+   w:{mom:'כוח הכבידה משנה את התנע של הלוויין כל הזמן. זה בדיוק מה שמעקם את המסלול.', motion:'הכוח משתנה בגודל ובכיוון לאורך האליפסה. פתרון ישיר עם חוק שני מסובך מאוד.'}}
+ ]},
+{t:'מוט נופל סביב ציר',
+ x:'מוט אחיד באורך $L$ ובמסה $m$ מחובר לציר בקצהו האחד. מחזיקים אותו אופקי ומשחררים ממנוחה.',
+ p:[
+  {q:'מה המהירות הזוויתית של המוט כשהוא עובר במצב האנכי?', best:'energy', ok:{motion:'זה עובד: $τ = Iα$ נותן $α(θ)$, ואז $ω·dω = α·dθ$. אבל זו בדיוק הגזירה של שימור האנרגיה, והיא ארוכה יותר.'},
+   why:'הציר לא עושה עבודה, כי נקודת הפעולה שלו לא זזה. לכן האנרגיה נשמרת. מרכז המסה יורד $L/2$: $mgL/2 = ½Iω²$ עם $I = ⅓mL²$.',
+   w:{ang:'הכובד יוצר מומנט סביב הציר. זה בדיוק מה שמסובב את המוט, ולכן התנע הזוויתי משתנה.'}}
+ ]},
+{t:'קליע פוגע במוט על ציר',
+ x:'מוט אחיד באורך $L$ מונח על שולחן אופקי חלק ומחובר במרכזו לציר קבוע. קליע בעל מסה $m$ ומהירות $v$ פוגע בקצה המוט בניצב אליו ונתקע בו.',
+ p:[
+  {q:'מה המהירות הזוויתית של המוט מיד אחרי הפגיעה?', best:'ang',
+   why:'בזמן הפגיעה הציר מפעיל כוח על המוט, אבל המומנט של הכוח הזה סביב הציר אפס. לכן התנע הזוויתי סביב הציר נשמר: $mv·L/2 = (I + m(L/2)²)ω$.',
+   w:{mom:'זו המלכודת. הציר מפעיל על המוט כוח חיצוני בזמן הפגיעה, ולכן התנע הקווי לא נשמר. מה שנשמר הוא התנע הזוויתי סביב הציר.', energy:'הקליע נתקע במוט. ההתנגשות פלסטית ואנרגיה קינטית הולכת לאיבוד.'}}
+ ]},
+{t:'מטבע על פטיפון',
+ x:'מטבע מונח על פטיפון במרחק $r$ מהמרכז. מהירות הסיבוב של הפטיפון עולה לאט. מקדם החיכוך הסטטי הוא $μ_s$.',
+ p:[
+  {q:'באיזו מהירות זוויתית יתחיל המטבע להחליק?', best:'motion',
+   why:'החיכוך הסטטי מספק את הכוח הצנטריפטלי. המטבע מחליק כשהכוח הדרוש עולה על החיכוך המרבי: $mω²r = μ_s mg$.',
+   w:{ang:'התנע הזוויתי של המטבע לא נשמר, כי הפטיפון מאיץ אותו. וגם אילו היה נשמר, השאלה היא על גבול של כוח.', energy:'הפטיפון מוסיף למטבע אנרגיה כל הזמן, ובכל מקרה השאלה היא על כוח החיכוך המרבי.'}}
+ ]},
+{t:'התנגשות אלסטית',
+ x:'כדור בעל מסה $m_1$ ומהירות $v_1$ פוגע בכדור עומד בעל מסה $m_2$ בהתנגשות חד־ממדית אלסטית. מחפשים את שתי המהירויות הסופיות, כלומר צריך שתי משוואות.',
+ p:[
+  {q:'איזה עיקרון נותן משוואה שתקפה בכל התנגשות, אלסטית או לא?', best:'mom',
+   why:'בזמן ההתנגשות אין כוח חיצוני שקול על שני הכדורים, ולכן התנע נשמר תמיד: $m_1v_1 = m_1v_1′ + m_2v_2′$.',
+   w:{energy:'אנרגיה קינטית נשמרת רק בהתנגשות אלסטית. זו המשוואה השנייה, לא זו שתקפה תמיד.'}},
+  {q:'ומה מיוחד בהתנגשות אלסטית, שנותן את המשוואה השנייה?', best:'energy',
+   why:'בהגדרה, בהתנגשות אלסטית האנרגיה הקינטית נשמרת: $½m_1v_1² = ½m_1v_1′² + ½m_2v_2′²$.',
+   w:{mom:'את שימור התנע כבר כתבנו. הוא נותן משוואה אחת בלבד, וצריך עוד אחת.'}}
+ ]},
+{t:'מתיחות במטוטלת',
+ x:'מסה $m$ תלויה על חוט באורך $L$. משחררים אותה ממנוחה כשהחוט אופקי.',
+ p:[
+  {q:'מה מהירות המסה בנקודה הנמוכה ביותר?', best:'energy',
+   why:'המתיחות ניצבת לתנועה ולא עושה עבודה, אז האנרגיה נשמרת: $mgL = ½mv²$.',
+   w:{mom:'הכובד והמתיחות משנים את התנע לאורך הדרך.', motion:'על קשת מעגל התאוצה משתנה בגודל ובכיוון, ומשוואת התנועה לא פשוטה. אנרגיה תלויה רק בגובה ועוקפת את כל זה.'}},
+  {q:'מה המתיחות בחוט באותה נקודה?', best:'motion',
+   why:'זו שאלה על כוח. חוק שני בכיוון הרדיאלי: $T − mg = mv²/L$. עם $v² = 2gL$ מהחלק הקודם מקבלים $T = 3mg$.',
+   w:{energy:'המתיחות לא עושה עבודה, ולכן היא בכלל לא מופיעה במאזן האנרגיה. בשבילה צריך חוק שני בכיוון הרדיאלי.'}}
+ ]},
+{t:'עגלה בלולאה',
+ x:'עגלה מחליקה ללא חיכוך במורד מסילה שממשיכה ללולאה אנכית ברדיוס $R$.',
+ p:[
+  {q:'מה התנאי על המהירות בראש הלולאה, כדי שהעגלה לא תתנתק מהמסילה?', best:'motion',
+   why:'בראש הלולאה: $N + mg = mv²/R$. העגלה נשארת על המסילה כל עוד $N ≥ 0$, ולכן $v² ≥ gR$.',
+   w:{energy:'אנרגיה תקשר בין הגובה למהירות, אבל התנאי לא להתנתק הוא תנאי על הכוח הנורמלי. אותו נותן רק חוק שני.'}},
+  {q:'מאיזה גובה מינימלי צריך לשחרר את העגלה?', best:'energy',
+   why:'אין חיכוך והנורמלי לא עושה עבודה: $mgh = mg·2R + ½m·gR$, ולכן $h = 2.5R$.',
+   w:{motion:'צורת המסילה לפני הלולאה לא נתונה, אז אי אפשר לכתוב משוואת תנועה לאורכה. את חוק שני כבר ניצלנו לתנאי בראש הלולאה. אנרגיה תלויה רק בהפרש הגבהים, בלי קשר לצורת המסילה.'}}
+ ]},
+{t:'עגלה פתוחה בגשם',
+ x:'עגלה פתוחה בעלת מסה $M$ נעה במהירות $v_0$ על מסילה אופקית חלקה. גשם יורד אנכית ומצטבר בעגלה.',
+ p:[
+  {q:'מה מהירות העגלה אחרי שהצטברה בה מסה $m$ של מים?', best:'mom',
+   why:'בכיוון האופקי לא פועל כוח חיצוני על מערכת העגלה והמים, והטיפות נופלות בלי מהירות אופקית. לכן רכיב התנע האופקי נשמר: $Mv_0 = (M+m)v$. בכיוון האנכי התנע לא נשמר, כי המסילה עוצרת את הטיפות, אבל זה לא משנה לשאלה.',
+   w:{energy:'הטיפות נעצרות ביחס לעגלה, כלומר זו התנגשות פלסטית, ואנרגיה קינטית הולכת לאיבוד.', motion:'הכוח האופקי בין העגלה לטיפות לא ידוע ומשתנה. שימור תנע עוקף את הצורך לדעת אותו.'}}
+ ]},
+{t:'פגז מתפוצץ בשיא',
+ x:'פגז מגיע לשיא המסלול שלו בגובה $H$, שם מהירותו אופקית וגודלה $v$. בשיא הוא מתפוצץ לשני חלקים שווים. חלק אחד נעצר מיד אחרי הפיצוץ ונופל אנכית.',
+ p:[
+  {q:'מה מהירות החלק השני מיד אחרי הפיצוץ?', best:'mom',
+   why:'הפיצוץ קצר מאוד, והכובד לא מספיק לשנות את התנע בזמן כה קצר. כוחות הפיצוץ פנימיים, ולכן התנע נשמר: $mv = (m/2)·0 + (m/2)v′$, כלומר $v′ = 2v$.',
+   w:{energy:'הפיצוץ משחרר אנרגיה כימית. האנרגיה הקינטית גדלה, ולכן אין כאן שימור.', motion:'כוחות הפיצוץ לא ידועים. שימור תנע עוקף את הצורך לדעת אותם.'}},
+  {q:'באיזה מרחק אופקי מנקודת הפיצוץ ינחת החלק השני?', best:'motion',
+   why:'אחרי הפיצוץ זו זריקה אופקית מגובה $H$ במהירות ידועה. זמן הנפילה $t = √(2H/g)$, והמרחק הוא המהירות האופקית כפול הזמן.',
+   w:{energy:'אנרגיה נותנת את גודל המהירות בנחיתה, אבל לא זמן ולא מרחק אופקי.', mom:'אחרי הפיצוץ הכובד משנה את הרכיב האנכי של התנע. הרכיב האופקי אכן קבוע, אבל זה בדיוק מה שאומרת הקינמטיקה של זריקה אופקית.'}}
+ ]},
+{t:'אבן מראש צוק',
+ x:'אבן נזרקת מראש צוק בגובה $H$ מעל פני הים, במהירות $v_0$ ובזווית $θ$ מעל האופק. מזניחים את התנגדות האוויר.',
+ p:[
+  {q:'באיזו מהירות, בגודל, תפגע האבן במים?', best:'energy', ok:{motion:'זה עובד: הרכיב האופקי קבוע, והאנכי מתקבל מ-$v_y² = v_0²sin²θ + 2gH$. רק בסוף מתברר שהזווית לא משנה.'},
+   why:'שואלים על גודל המהירות בגובה מסוים, בלי זמן ובלי כיוון. $½mv_0² + mgH = ½mv²$, ולכן $v = √(v_0² + 2gH)$, בלי תלות בזווית.',
+   w:{mom:'הכובד משנה את התנע של האבן לאורך כל הדרך.'}},
+  {q:'כמה זמן האבן נמצאת באוויר?', best:'motion',
+   why:'שואלים על זמן, והתאוצה ידועה. בכיוון האנכי: $−H = v_0sinθ·t − ½gt²$, משוואה ריבועית ב-$t$.',
+   w:{energy:'אנרגיה מקשרת מהירות לגובה, אבל אין בה זמן.'}}
+ ]},
+{t:'שני גושים בחוט',
+ x:'שני גושים, $m_1$ ו-$m_2$, מחוברים בחוט ומונחים על משטח אופקי חלק. כוח אופקי $F$ מושך את $m_2$, והוא גורר אחריו את $m_1$.',
+ p:[
+  {q:'מה המתיחות בחוט?', best:'motion',
+   why:'כל המערכת מאיצה ב-$a = F/(m_1+m_2)$. חוק שני על $m_1$ לבדו נותן $T = m_1a = m_1F/(m_1+m_2)$.',
+   w:{energy:'המתיחות היא כוח פנימי במערכת. כדי למצוא אותה צריך לבודד גוש אחד ולכתוב עליו חוק שני.', mom:'$F$ הוא כוח חיצוני, והתנע של המערכת גדל כל הזמן.'}}
+ ]},
+{t:'מאזניים במעלית',
+ x:'אדם בעל מסה $m$ עומד על מאזני אמבטיה בתוך מעלית. המעלית מאיצה כלפי מעלה בתאוצה $a$.',
+ p:[
+  {q:'מה הערך שהמאזניים מראים?', best:'motion',
+   why:'המאזניים מודדים את הכוח הנורמלי. חוק שני כלפי מעלה: $N − mg = ma$, ולכן $N = m(g+a)$.',
+   w:{energy:'שואלים על כוח ברגע מסוים. אנרגיה לא נותנת כוחות.', mom:'הנורמלי והכובד לא מתקזזים, והתנע של האדם משתנה.'}}
+ ]},
+{t:'צנחן במהירות סופית',
+ x:'צנחן בעל מסה $m$ נופל באוויר. כוח התנגדות האוויר עליו הוא $bv²$, כלומר גדל עם המהירות.',
+ p:[
+  {q:'מה המהירות הסופית שאליה הוא מתקרב?', best:'motion',
+   why:'במהירות הסופית התאוצה אפס, ולכן הכוחות מאוזנים: $mg = bv_t²$, כלומר $v_t = √(mg/b)$.',
+   w:{energy:'האוויר מפזר אנרגיה כל הזמן, ומהירות סופית היא בכלל תנאי על כוחות.', mom:'הכובד וההתנגדות הם כוחות חיצוניים. התנע משתנה עד שהם מתאזנים.'}}
+ ]},
+{t:'מקום כפונקציה של הזמן',
+ x:'חלקיק בעל מסה $m$ נע לאורך ציר $x$, ומקומו נתון ב-$x(t) = ct³ − bt$, כאשר $b$ ו-$c$ חיוביים.',
+ p:[
+  {q:'באיזה רגע החלקיק נעצר לרגע?', best:'motion',
+   why:'גוזרים: $v(t) = 3ct² − b$. מציבים $v = 0$ ומקבלים $t = √(b/3c)$.',
+   w:{energy:'אנרגיה לא נותנת זמן. וממילא התנועה כבר נתונה במלואה, וכל מה שצריך הוא לגזור.'}},
+  {q:'מה הכוח השקול על החלקיק ברגע $t$?', best:'motion',
+   why:'גוזרים פעמיים: $a(t) = 6ct$. חוק שני נותן $F = ma = 6mct$.',
+   w:{energy:'אנרגיה לא נותנת כוח ברגע מסוים.', mom:'הכוח השקול לא אפס, ולכן התנע לא נשמר. בעצם $F = dp/dt$, וזה חוק שני.'}}
+ ]},
+{t:'כוכב מתכווץ',
+ x:'כוכב ברדיוס $R$ מסתובב סביב צירו בזמן מחזור $T$. בסוף חייו הוא קורס לכוכב נויטרונים ברדיוס $r$, בלי לאבד מסה. מניחים שהכוכב כדור אחיד לפני ואחרי.',
+ p:[
+  {q:'מה זמן המחזור החדש?', best:'ang',
+   why:'כוחות הכבידה בקריסה פנימיים ואינם יוצרים מומנט חיצוני, ולכן התנע הזוויתי נשמר: $⅖MR²·(2π/T) = ⅖Mr²·(2π/T′)$, כלומר $T′ = T·r²/R²$.',
+   w:{energy:'בקריסה משתחררת אנרגיית כבידה עצומה, וחלק גדול ממנה הופך לקרינה ולחום. אנרגיה מכנית לא נשמרת.', mom:'מרכז המסה של הכוכב לא זז, אז התנע הקווי שלו אפס תמיד. זה לא אומר כלום על הסיבוב.'}}
+ ]},
+{t:'שחיין חוצה נהר',
+ x:'נהר ברוחב $d$ זורם במהירות $u$. שחיין שוחה במהירות $v > u$ ביחס למים, ורוצה להגיע לנקודה שנמצאת בדיוק ממולו בגדה השנייה.',
+ p:[
+  {q:'באיזו זווית ביחס לגדה עליו לשחות, וכמה זמן תימשך החצייה?', best:'motion',
+   why:'זו שאלה על חיבור מהירויות. המהירות ביחס לגדה היא הסכום הווקטורי של מהירות השחיין ביחס למים ומהירות הזרם. כדי לא להיסחף, הרכיב נגד הזרם צריך לבטל אותו: $v cosα = u$, כאשר $α$ היא הזווית לגדה. זמן החצייה הוא $t = d/(v sinα)$.',
+   w:{energy:'אנרגיה היא סקלר. היא לא יודעת דבר על כיוונים.', mom:'אין כאן התנגשות או מערכת מבודדת. השאלה היא על הרכבת מהירויות.'}}
+ ]},
+{t:'גליל מתגלגל במדרון',
+ x:'גליל מלא בעל מסה $M$ ורדיוס $R$ מתגלגל ללא החלקה במורד מדרון בגובה $h$ ובזווית $θ$. הוא מתחיל ממנוחה.',
+ p:[
+  {q:'מה מהירות מרכז הגליל בתחתית המדרון?', best:'energy', ok:{motion:'זה עובד: חוק שני למרכז המסה ו-$τ = Iα$ סביבו נותנים $a = ⅔g sinθ$, ואז משוואות התנועה לאורך המדרון. ארוך יותר.'},
+   why:'בגלגול ללא החלקה נקודת המגע עומדת ברגע נתון, ולכן החיכוך הסטטי לא עושה עבודה. האנרגיה נשמרת: $Mgh = ½Mv² + ½·½MR²·(v/R)²$, ולכן $v = √(4gh/3)$.',
+   w:{ang:'הכובד והחיכוך יוצרים מומנט, והתנע הזוויתי של הגליל גדל ככל שהוא מאיץ.', mom:'הכובד והנורמלי לא מתקזזים, והתנע של הגליל משתנה.'}},
+  {q:'מה כוח החיכוך שפועל על הגליל?', best:'motion',
+   why:'זו שאלה על כוח. סביב מרכז המסה: $fR = ½MR²·(a/R)$. בכיוון המדרון: $Mg sinθ − f = Ma$. מקבלים $f = ⅓Mg sinθ$.',
+   w:{energy:'החיכוך הסטטי לא עושה עבודה, ולכן הוא בכלל לא מופיע במאזן האנרגיה.'}}
+ ]},
+{t:'גלגלת עם מסה תלויה',
+ x:'חוט מלופף על גלגלת בעלת מומנט התמד $I$ ורדיוס $R$, שמסתובבת על ציר קבוע וחלק. בקצה החוט תלויה מסה $m$, שמשתחררת ממנוחה.',
+ p:[
+  {q:'מה מהירות המסה אחרי שירדה גובה $h$?', best:'energy', ok:{motion:'זה עובד: חוק שני למסה ו-$τ = Iα$ לגלגלת נותנים את התאוצה, ואז קינמטיקה. ארוך יותר.'},
+   why:'הציר חלק והחוט לא מחליק על הגלגלת, ולכן אין איבודים: $mgh = ½mv² + ½I(v/R)²$.',
+   w:{mom:'הכובד והציר מפעילים כוחות חיצוניים. התנע של המערכת משתנה.', ang:'הכובד על המסה יוצר מומנט סביב הציר. זה מה שמסובב את הגלגלת, ולכן התנע הזוויתי גדל.'}},
+  {q:'מה המתיחות בחוט?', best:'motion',
+   why:'למסה: $mg − T = ma$. לגלגלת: $TR = Iα = Ia/R$. משתי המשוואות: $T = mg·I/(I + mR²)$.',
+   w:{energy:'במאזן האנרגיה של כל המערכת המתיחות לא מופיעה, כי היא כוח פנימי. בשבילה צריך חוק שני לכל גוף בנפרד.'}}
+ ]},
+{t:'ילדה קופצת על קרוסלה',
+ x:'קרוסלה בעלת מומנט התמד $I$ ורדיוס $R$ עומדת במנוחה ויכולה להסתובב סביב ציר קבוע וחלק במרכזה. ילדה בעלת מסה $m$ רצה במהירות $v$ בכיוון שמשיק לשפה, וקופצת על השפה.',
+ p:[
+  {q:'מה המהירות הזוויתית של הקרוסלה עם הילדה?', best:'ang',
+   why:'הציר מפעיל כוח בזמן הקפיצה, אבל המומנט שלו סביב הציר אפס. לכן התנע הזוויתי סביב הציר נשמר: $mvR = (I + mR²)ω$.',
+   w:{mom:'זו המלכודת. הציר מפעיל על הקרוסלה כוח חיצוני בזמן הקפיצה, ולכן התנע הקווי לא נשמר.', energy:'הילדה נעצרת ביחס לקרוסלה. זו התנגשות פלסטית, ואנרגיה קינטית הולכת לאיבוד.'}}
+ ]},
+{t:'מטוטלת קונית',
+ x:'מסה $m$ תלויה על חוט באורך $L$ ומסתובבת במעגל אופקי, כך שהחוט יוצר זווית קבועה $θ$ עם האנך.',
+ p:[
+  {q:'מה מהירות המסה?', best:'motion',
+   why:'הרכיב האנכי של המתיחות מאזן את הכובד: $T cosθ = mg$. הרכיב האופקי מספק את הכוח הצנטריפטלי: $T sinθ = mv²/(L sinθ)$. מחלקים ומקבלים $v² = gL sinθ tanθ$.',
+   w:{energy:'האנרגיה קבועה לאורך כל התנועה. היא לא אומרת איזו מהירות מתאימה לזווית $θ$.', ang:'התנע הזוויתי סביב הציר האנכי אכן נשמר, אבל הוא לא קושר בין המהירות לזווית. את הקשר הזה נותנים הכוחות.'}}
+ ]},
+{t:'חוט דרך חור בשולחן',
+ x:'מסה $m$ מסתובבת על שולחן אופקי חלק, קשורה לחוט שעובר דרך חור במרכז השולחן. ברדיוס $r_1$ מהירותה $v_1$. מושכים את החוט לאט מלמטה, עד שהרדיוס קטן ל-$r_2$.',
+ p:[
+  {q:'מה המהירות החדשה של המסה?', best:'ang',
+   why:'המתיחות מכוונת תמיד לחור, ולכן המומנט שלה סביב החור אפס. התנע הזוויתי נשמר: $mv_1r_1 = mv_2r_2$.',
+   w:{energy:'מי שמושך את החוט עושה עבודה על המסה, והאנרגיה הקינטית שלה גדלה.', mom:'המתיחות היא כוח חיצוני שמשנה את כיוון התנע כל הזמן.', motion:'המתיחות משתנה בזמן המשיכה, ופתרון ישיר עם חוק שני מסובך. שימור תנע זוויתי עוקף את זה.'}}
+ ]},
+{t:'מהירות מילוט',
+ x:'טיל משוגר אנכית מפני כדור הארץ, שמסתו $M$ ורדיוסו $R$. מזניחים את האטמוספרה ואת סיבוב כדור הארץ.',
+ p:[
+  {q:'מה מהירות השיגור המינימלית שבה הטיל לא יחזור לעולם?', best:'energy', ok:{motion:'זה עובד: חוק הכבידה נותן $a(r) = −GM/r²$, ואז אינטגרציה של $v·dv = a·dr$. אבל זו בדיוק הגזירה של שימור האנרגיה.'},
+   why:'הכבידה כוח משמר, עם $U = −GMm/r$. מהירות מינימלית פירושה שהטיל מגיע לאינסוף במהירות אפס: $½mv² − GMm/R = 0$, ולכן $v = √(2GM/R)$.',
+   w:{mom:'הכבידה היא כוח חיצוני שמאט את הטיל.', ang:'הטיל נע לאורך קו רדיאלי, ולכן התנע הזוויתי שלו אפס כל הזמן. זה לא אומר דבר על המהירות.'}}
+ ]},
+{t:'מסה על קפיץ אנכי',
+ x:'מסה $m$ מחוברת לקצה התחתון של קפיץ אנכי בעל קבוע $k$, שאינו מתוח. משחררים את המסה ממנוחה.',
+ p:[
+  {q:'מה ההתארכות המרבית של הקפיץ?', best:'energy', ok:{motion:'זה עובד רק אם פותרים את משוואת התנועה עד הסוף, למשל באינטגרציה של $v·dv = a·dx$ עם $a(x) = g − kx/m$, וזו בדיוק הגזירה של שימור האנרגיה. מלכודת נפוצה: איזון הכוחות $mg = kd$ נותן את נקודת שיווי המשקל, $mg/k$, ולא את ההתארכות המרבית. בנקודה הנמוכה ביותר המהירות אפס, אבל התאוצה לא.'},
+   why:'בנקודה הנמוכה ביותר המהירות שוב אפס. הכובד והקפיץ משמרים: $mgd = ½kd²$, ולכן $d = 2mg/k$, פי שניים מההתארכות בשיווי משקל.',
+   w:{mom:'הכובד והקפיץ מפעילים כוחות חיצוניים, והתנע של המסה משתנה.'}}
+ ]},
+{t:'מתנד הרמוני',
+ x:'מסה $m$ על משטח אופקי חלק מחוברת לקפיץ בעל קבוע $k$. מושכים אותה למרחק $A$ משיווי המשקל ומשחררים.',
+ p:[
+  {q:'מה המהירות המרבית של המסה?', best:'energy', ok:{motion:'זה עובד, אם יודעים ש-$x(t) = A cosωt$: גוזרים ומקבלים $Aω$. אבל את $ω$ צריך קודם לקבל ממשוואת התנועה.'},
+   why:'המהירות מרבית בנקודת שיווי המשקל, שבה כל האנרגיה קינטית: $½kA² = ½mv_{max}²$.',
+   w:{mom:'הקפיץ מחובר לקיר ומפעיל כוח חיצוני. התנע של המסה מחליף כיוון.'}},
+  {q:'כמה זמן לוקח למסה להגיע מהקצה לנקודת שיווי המשקל?', best:'motion',
+   why:'חוק שני נותן את משוואת התנועה $ma = −kx$, שפתרונה תנודה הרמונית עם $ω = √(k/m)$. מהקצה לשיווי המשקל עובר רבע מחזור: $t = (π/2)√(m/k)$.',
+   w:{energy:'אנרגיה נותנת את המהירות בכל מקום, אבל לא זמן. בשבילו צריך את משוואת התנועה.'}}
+ ]},
+{t:'התנגשות ביליארד',
+ x:'כדור ביליארד נע במהירות $v$ ופוגע בכדור זהה שעומד במקומו. אחרי ההתנגשות הכדור הראשון נע במהירות $v_1$ בזווית $α$ לכיוון המקורי.',
+ p:[
+  {q:'מה המהירות של הכדור השני, בגודל ובכיוון?', best:'mom',
+   why:'בזמן ההתנגשות אין כוח חיצוני אופקי, ולכן התנע נשמר כווקטור. זה נותן משוואה לכל רכיב: $v = v_1cosα + v_2cosβ$ ו-$0 = v_1sinα − v_2sinβ$.',
+   w:{energy:'גם אם ההתנגשות אלסטית, אנרגיה היא סקלר ונותנת משוואה אחת בלבד. היא לא יכולה לקבוע כיוון.', motion:'הכוח בזמן ההתנגשות לא ידוע. שימור תנע עוקף את הצורך לדעת אותו.'}}
+ ]},
+{t:'מגלשה ניידת',
+ x:'גוש קטן בעל מסה $m$ מחליק ממנוחה במורד מגלשה מעוקלת מגובה $h$. המגלשה, בעלת מסה $M$, מונחת על שולחן חלק ויכולה לנוע. בתחתית המגלשה המשטח אופקי, ואין חיכוך בשום מקום. מחפשים את המהירויות של הגוש ושל המגלשה ברגע שהגוש מגיע לתחתית, כלומר צריך שתי משוואות.',
+ p:[
+  {q:'איזה עיקרון נותן משוואה שמערבת רק את הרכיבים האופקיים של המהירויות?', best:'mom',
+   why:'על מערכת הגוש והמגלשה לא פועל כוח חיצוני אופקי: הכובד והנורמלי מהשולחן אנכיים. לכן רכיב התנע האופקי נשמר: $0 = mv − MV$.',
+   w:{energy:'אנרגיה מערבת את גודלי המהירויות ואת הגובה, לא רק רכיבים אופקיים. היא תיתן את המשוואה השנייה.', motion:'הכוח הנורמלי בין הגוש למגלשה משתנה בגודל ובכיוון לאורך המשטח המעוקל. פתרון ישיר עם חוק שני קשה מאוד.'}},
+  {q:'ואיזה עיקרון נותן את המשוואה השנייה, שמערבת את הגובה $h$?', best:'energy',
+   why:'אין חיכוך בשום מקום. הנורמלי בין הגוש למגלשה עושה עבודה על כל אחד מהם, אבל שתי העבודות מתקזזות. לכן האנרגיה המכנית של המערכת נשמרת: $mgh = ½mv² + ½MV²$.',
+   w:{mom:'את שימור התנע האופקי כבר כתבנו. הוא נותן משוואה אחת בלבד, וצריך עוד אחת.', motion:'הכוח הנורמלי משתנה לאורך המשטח המעוקל. פתרון ישיר עם חוק שני קשה מאוד.'}}
+ ]},
+{t:'כדור טניס פוגע במחבט',
+ x:'כדור טניס בעל מסה $m$ מגיע למחבט במהירות $v_1$ ומוחזר בכיוון ההפוך. נתון גרף של הכוח שהמחבט מפעיל על הכדור כפונקציה של הזמן, והשטח מתחת לגרף הוא $J$.',
+ p:[
+  {q:'מה מהירות הכדור אחרי הפגיעה?', best:'motion',
+   why:'חוק שני בצורה אינטגרלית: השטח מתחת לגרף הכוח, כלומר המתקף, שווה לשינוי בתנע: $J = mv_2 − (−mv_1)$, ולכן $v_2 = J/m − v_1$.',
+   w:{mom:'זו המלכודת. התנע של הכדור לא נשמר, כי המחבט מפעיל עליו כוח חיצוני גדול. מה שנכון הוא שהשינוי בתנע שווה למתקף, וזה חוק שני.', energy:'לא יודעים כמה אנרגיה הלכה לאיבוד בעיוות הכדור ומיתרי המחבט.'}}
+ ]},
+{t:'אדם על סירה',
+ x:'אדם בעל מסה $m$ עומד בקצה אחד של סירה בעלת מסה $M$ ואורך $L$. הסירה במנוחה על מים שקטים, ומזניחים את התנגדות המים. האדם הולך לקצה השני של הסירה.',
+ p:[
+  {q:'כמה זזה הסירה ביחס למים?', best:'mom',
+   why:'בכיוון האופקי לא פועל כוח חיצוני על מערכת האדם והסירה, והתנע הכולל אפס. לכן מרכז המסה של המערכת לא זז. אם הסירה זזה $D$ אחורה, האדם זז $L − D$ קדימה ביחס למים: $m(L − D) = MD$, ולכן $D = mL/(m+M)$.',
+   w:{energy:'האדם מוסיף אנרגיה מהשרירים כשהוא מתחיל ללכת ומאבד אותה כשהוא נעצר. אין כאן מאזן אנרגיה שימושי.', motion:'כוח החיכוך בין רגלי האדם לסירה לא ידוע ומשתנה בזמן. שימור תנע עוקף את הצורך לדעת אותו.'}}
+ ]},
+{t:'רקטה בחלל',
+ x:'רקטה בחלל, רחוק מכל כוכב, פולטת גזים לאחור במהירות $u$ ביחס אליה. המסה ההתחלתית שלה $M_0$, והיא מתחילה ממנוחה.',
+ p:[
+  {q:'מה מהירות הרקטה כשהמסה שלה ירדה ל-$M$?', best:'mom', ok:{motion:'זה עובד, אם יודעים שכוח הדחף הוא $u·|dM/dt|$. אבל את הביטוי הזה מקבלים בדיוק משימור תנע, ובלעדיו קל לטעות כשהמסה משתנה.'},
+   why:'על מערכת הרקטה והגזים לא פועל כוח חיצוני, ולכן התנע נשמר בכל פרק זמן קצר: $M·dv = −u·dM$. אינטגרציה נותנת $v = u·ln(M_0/M)$.',
+   w:{energy:'הדלק הבוער משחרר אנרגיה כימית, וחלק ממנה הולך לגזים. אין כאן שימור של אנרגיה מכנית.'}}
+ ]},
+{t:'קליע וגוש על שולחן',
+ x:'קליע בעל מסה $m$ ומהירות $v$ נורה אופקית אל גוש עץ בעל מסה $M$ שמונח על שולחן, ונתקע בו. מקדם החיכוך הקינטי בין הגוש לשולחן הוא $μ_k$.',
+ p:[
+  {q:'מה מהירות הגוש מיד אחרי שהקליע נתקע בו?', best:'mom',
+   why:'ההתנגשות קצרה מאוד. כוח החיכוך סופי ולא מספיק לשנות את התנע בזמן כה קצר, ולכן התנע נשמר: $mv = (m+M)V$.',
+   w:{energy:'הקליע נתקע, כלומר ההתנגשות פלסטית ורוב האנרגיה הקינטית הופכת לחום.', motion:'הכוח בין הקליע לגוש בזמן החדירה לא ידוע. שימור תנע עוקף אותו.'}},
+  {q:'איזה מרחק יחליק הגוש עד שייעצר?', best:'energy', ok:{motion:'גם זה עובד: חוק שני נותן $a = −μ_k g$, ואז $V² = 2μ_k g d$. אותה תוצאה.'},
+   why:'עבודת החיכוך שווה לאנרגיה הקינטית שהייתה לגוש אחרי ההתנגשות: $μ_k(m+M)g·d = ½(m+M)V²$.',
+   w:{mom:'אחרי ההתנגשות החיכוך הוא כוח חיצוני שעוצר את הגוש. התנע נשמר רק בהתנגשות הקצרה עצמה.'}}
+ ]},
+{t:'שני גושים וקפיץ ביניהם',
+ x:'שני גושים, $m_1$ ו-$m_2$, מונחים על שולחן חלק, ובין שניהם קפיץ דחוס שאגר אנרגיה $E$. חוט מחזיק אותם יחד. שורפים את החוט, והגושים נהדפים לצדדים. מחפשים את שתי המהירויות, כלומר צריך שתי משוואות.',
+ p:[
+  {q:'איזה עיקרון נותן את היחס בין המהירויות?', best:'mom',
+   why:'הקפיץ מפעיל כוחות פנימיים בלבד, והתנע ההתחלתי אפס: $m_1v_1 = m_2v_2$.',
+   w:{energy:'אנרגיה נותנת את המשוואה השנייה. היא לא נותנת יחס פשוט בין המהירויות.', motion:'כוח הקפיץ משתנה בזמן ההתפשטות. פתרון ישיר של משוואות התנועה של שני הגושים ארוך מאוד.'}},
+  {q:'ואיזה עיקרון נותן את המשוואה השנייה?', best:'energy',
+   why:'אין חיכוך, וכל האנרגיה של הקפיץ הופכת לאנרגיה קינטית: $E = ½m_1v_1² + ½m_2v_2²$.',
+   w:{mom:'את שימור התנע כבר כתבנו. הוא נותן משוואה אחת בלבד, וצריך עוד אחת.', motion:'כוח הקפיץ משתנה בזמן ההתפשטות. פתרון ישיר של משוואות התנועה של שני הגושים ארוך מאוד.'}}
+ ]},
+{t:'כדור מקפץ',
+ x:'כדור בעל מסה $m$ נופל ממנוחה מגובה $H$ על רצפה, וקופץ חזרה לגובה $h < H$. זמן המגע עם הרצפה הוא $Δt$.',
+ p:[
+  {q:'איזה חלק מהאנרגיה הקינטית של הכדור אבד בפגיעה?', best:'energy', ok:{motion:'זה עובד: מחשבים את המהירויות לפני הפגיעה ואחריה מנפילה חופשית, ואז את האנרגיות הקינטיות. ארוך יותר.'},
+   why:'האנרגיה הקינטית מיד לפני הפגיעה שווה ל-$mgH$, ומיד אחריה ל-$mgh$. החלק שאבד: $(H − h)/H$.',
+   w:{mom:'הרצפה מפעילה על הכדור כוח חיצוני גדול, ותנע הכדור מתהפך.'}},
+  {q:'מה הכוח הממוצע שהרצפה מפעילה על הכדור בזמן המגע?', best:'motion',
+   why:'חוק שני בצורה אינטגרלית: השינוי בתנע שווה למתקף. המהירויות הן $√(2gH)$ כלפי מטה ו-$√(2gh)$ כלפי מעלה: $(N − mg)Δt = m(√(2gH) + √(2gh))$. בדרך כלל $mg$ זניח לעומת $N$.',
+   w:{mom:'התנע של הכדור לא נשמר, כי הרצפה הופכת את כיוונו. השינוי בתנע שווה למתקף, וזה חוק שני.', energy:'אנרגיה לא נותנת כוח ממוצע בזמן. וחוץ מזה, חלק מהאנרגיה אבד בפגיעה.'}}
+ ]},
+{t:'גוש על כיפה',
+ x:'גוש קטן מונח בראש כיפה חצי כדורית חלקה ברדיוס $R$. דוחפים אותו קלות, והוא מתחיל להחליק במורד הכיפה. הזווית $θ$ נמדדת מהאנך.',
+ p:[
+  {q:'מה מהירות הגוש כשהוא בזווית $θ$?', best:'energy',
+   why:'הנורמלי ניצב לתנועה ולא עושה עבודה. הגוש ירד $R(1 − cosθ)$, ולכן $v² = 2gR(1 − cosθ)$.',
+   w:{motion:'הגוש נע על קשת, והכוח בכיוון התנועה משתנה עם הזווית. משוואת התנועה המשיקית מסובכת, ואנרגיה עוקפת אותה.', mom:'הכובד והנורמלי משנים את התנע של הגוש לאורך כל הדרך.'}},
+  {q:'באיזו זווית הגוש יתנתק מהכיפה?', best:'motion',
+   why:'הגוש מתנתק כשהנורמלי מתאפס. חוק שני בכיוון הרדיאלי: $mg cosθ − N = mv²/R$. עם $N = 0$ והמהירות מהחלק הקודם מקבלים $cosθ = ⅔$.',
+   w:{energy:'את האנרגיה כבר ניצלנו למהירות. התנאי להינתקות הוא תנאי על הכוח הנורמלי, ואנרגיה לא מכילה אותו.'}}
+ ]},
+{t:'מכונית מאיצה',
+ x:'מכונית בעלת מסה $m$ מתחילה ממנוחה על כביש אופקי. המנוע מספק הספק קבוע $P$. מזניחים חיכוך והתנגדות אוויר.',
+ p:[
+  {q:'כמה זמן לוקח למכונית להגיע למהירות $v$?', best:'energy', ok:{motion:'זה עובד: הכוח הוא $F = P/v$, ואז $m·dv/dt = P/v$ ואינטגרציה. אבל זו בדיוק הגזירה של משפט עבודה–אנרגיה.'},
+   why:'ההספק הוא קצב העבודה. העבודה שהמנוע עושה בזמן $t$ היא $Pt$, והיא שווה לאנרגיה הקינטית: $Pt = ½mv²$, ולכן $t = mv²/(2P)$. כאן דווקא אנרגיה נותנת זמן.',
+   w:{mom:'הכביש דוחף את המכונית דרך החיכוך עם הגלגלים, וזה כוח חיצוני. התנע גדל.'}}
+ ]},
+{t:'סולם נשען על קיר',
+ x:'סולם אחיד באורך $L$ ובמסה $m$ נשען על קיר חלק בזווית $θ$ לרצפה. בין הסולם לרצפה יש חיכוך סטטי.',
+ p:[
+  {q:'מה מקדם החיכוך המינימלי שבו הסולם לא מחליק?', best:'motion',
+   why:'הסולם בשיווי משקל, כלומר חוק שני עם תאוצה אפס, גם לכוחות וגם למומנטים. הנורמלי מהרצפה $N = mg$, והחיכוך שווה לנורמלי מהקיר $N_w$. מומנטים סביב בסיס הסולם: $N_w L sinθ = mg(L/2)cosθ$. התנאי $f ≤ μN$ נותן $μ ≥ 1/(2tanθ)$.',
+   w:{energy:'שום דבר לא זז, ואין עבודה ואין שינוי באנרגיה. השאלה היא על כוחות.', ang:'הסולם לא מסתובב, ולכן התנע הזוויתי שלו אפס וקבוע. מה שמועיל זה שסכום המומנטים אפס, וזה חלק ממשוואות התנועה.', mom:'הסולם לא זז, ולכן התנע שלו אפס וקבוע. מה שמועיל זה שסכום הכוחות אפס, וזה חלק ממשוואות התנועה.'}}
+ ]},
+{t:'כדור באולינג',
+ x:'כדור באולינג ברדיוס $R$ נזרק על המסלול כך שהוא מחליק במהירות $v_0$ בלי להסתובב. החיכוך עם המסלול מאט אותו ומסובב אותו, עד שהוא מתחיל להתגלגל ללא החלקה.',
+ p:[
+  {q:'מה מהירות הכדור כשהוא מתחיל להתגלגל ללא החלקה?', best:'ang', ok:{motion:'זה עובד: חוק שני נותן תאוצה קווית $−μg$, ומומנט החיכוך נותן תאוצה זוויתית. דורשים $v = ωR$ ומוצאים את הרגע. ארוך יותר, וגם צריך את $μ$, שבסוף לא משפיע על התשובה.'},
+   why:'בוחרים ציר שעובר בנקודת המגע עם המסלול. החיכוך פועל לאורך המסלול ועובר בציר הזה, והמומנטים של הכובד והנורמלי מתקזזים. לכן אין מומנט חיצוני, והתנע הזוויתי סביב הנקודה הזו נשמר: $mv_0R = mvR + ⅖mR²·(v/R)$, ולכן $v = 5v_0/7$.',
+   w:{energy:'בזמן ההחלקה החיכוך הקינטי מפזר אנרגיה לחום. אנרגיה מכנית לא נשמרת.', mom:'החיכוך הוא כוח חיצוני שמאט את הכדור, ולכן התנע הקווי לא נשמר.'}}
+ ]},
+{t:'שתי דיסקות',
+ x:'דיסקה בעלת מומנט התמד $I_1$ מסתובבת במהירות זוויתית $ω_0$ על ציר אנכי חלק. מפילים עליה, על אותו ציר, דיסקה שנייה בעלת מומנט התמד $I_2$ שאינה מסתובבת. אחרי זמן קצר החיכוך ביניהן גורם להן להסתובב יחד.',
+ p:[
+  {q:'מה המהירות הזוויתית המשותפת?', best:'ang',
+   why:'החיכוך בין הדיסקות פנימי, והציר חלק, ולכן אין מומנט חיצוני: $I_1ω_0 = (I_1+I_2)ω$.',
+   w:{energy:'החיכוך בין הדיסקות מפזר אנרגיה, כמו בהתנגשות פלסטית. אנרגיה קינטית לא נשמרת.', motion:'מומנט החיכוך בין הדיסקות לא ידוע. שימור תנע זוויתי עוקף את הצורך לדעת אותו.', mom:'מרכזי המסה לא זזים, אז התנע הקווי אפס תמיד. זה לא אומר דבר על הסיבוב.'}}
+ ]},
+{t:'כיסא מסתובב וגלגל',
+ x:'אדם עומד על משטח מסתובב שנמצא במנוחה, ומחזיק מעל ראשו גלגל אופניים שמסתובב סביב ציר אנכי, עם תנע זוויתי $L$ כלפי מעלה. האדם הופך את הגלגל, כך שהתנע הזוויתי שלו מכוון עכשיו כלפי מטה. מומנט ההתמד של האדם והמשטח הוא $I$.',
+ p:[
+  {q:'באיזו מהירות זוויתית יסתובבו האדם והמשטח?', best:'ang',
+   why:'המשטח מסתובב על ציר אנכי חלק, ולכן אין מומנט חיצוני בכיוון האנכי. הרכיב האנכי של התנע הזוויתי נשמר: $L = −L + Iω$, ולכן $ω = 2L/I$.',
+   w:{energy:'האדם עושה עבודה כשהוא הופך את הגלגל. האנרגיה הקינטית של המערכת גדלה.', motion:'המומנטים שהאדם מפעיל על הגלגל לא ידועים. שימור תנע זוויתי עוקף את הצורך לדעת אותם.', mom:'אף גוף לא זז ממקומו, והתנע הקווי אפס תמיד. זה לא אומר דבר על הסיבוב.'}}
+ ]},
+{t:'מוט מתנדנד',
+ x:'מוט אחיד באורך $L$ ובמסה $m$ תלוי מקצהו העליון על ציר חלק, ומתנדנד בזוויות קטנות.',
+ p:[
+  {q:'מה זמן המחזור של התנודות?', best:'motion',
+   why:'משוואת התנועה הסיבובית סביב הציר: $Iα = −mg(L/2)sinθ$, עם $I = ⅓mL²$. בזוויות קטנות $sinθ ≈ θ$, וזו משוואת מתנד הרמוני עם $ω² = 3g/(2L)$. זמן המחזור $T = 2π√(2L/3g)$.',
+   w:{energy:'אנרגיה נשמרת ונותנת את המהירות הזוויתית בכל זווית, אבל לא זמן. כדי לקבל את זמן המחזור צריך את משוואת התנועה.', ang:'הכובד יוצר מומנט סביב הציר, ולכן התנע הזוויתי של המוט משתנה כל הזמן.', mom:'הציר והכובד מפעילים כוחות חיצוניים, והתנע של המוט משתנה כל הזמן.'}}
+ ]},
+{t:'לוויין עובר מסלול',
+ x:'לוויין בעל מסה $m$ נע במסלול מעגלי ברדיוס $r_1$ סביב כדור הארץ, שמסתו $M$. רוצים להעביר אותו למסלול מעגלי ברדיוס גדול יותר, $r_2$.',
+ p:[
+  {q:'מה מהירות הלוויין במסלול מעגלי ברדיוס $r$?', best:'motion',
+   why:'הכבידה מספקת את הכוח הצנטריפטלי: $GMm/r² = mv²/r$, ולכן $v = √(GM/r)$.',
+   w:{energy:'אנרגיה לבדה לא קובעת את המהירות במסלול. התנאי למסלול מעגלי הוא תנאי על הכוח.', ang:'התנע הזוויתי נשמר לאורך המסלול, אבל הוא לא קובע את המהירות. את התנאי למסלול מעגלי נותן חוק שני.'}},
+  {q:'כמה עבודה צריך מנוע הלוויין לעשות בסך הכול?', best:'energy',
+   why:'האנרגיה הכוללת במסלול מעגלי היא $½mv² − GMm/r = −GMm/(2r)$. העבודה הדרושה היא ההפרש בין שני המסלולים: $W = (GMm/2)(1/r_1 − 1/r_2)$.',
+   w:{motion:'המעבר בין המסלולים מורכב, והכוחות של המנוע לא ידועים. משפט עבודה–אנרגיה דורש רק את המצב ההתחלתי והסופי.', ang:'המנוע מפעיל על הלוויין מומנט סביב מרכז כדור הארץ, ולכן התנע הזוויתי לא נשמר בזמן המעבר.'}}
+ ]},
+{t:'כוח שתלוי במקום',
+ x:'גוף בעל מסה $m$ מתחיל ממנוחה ונע לאורך ציר $x$. פועל עליו כוח שתלוי במקום, ונתון גרף של $F(x)$. השטח מתחת לגרף בין $0$ ל-$x_1$ הוא $A$.',
+ p:[
+  {q:'מה מהירות הגוף כשהוא מגיע ל-$x_1$?', best:'energy', ok:{motion:'זה עובד: $a(x) = F(x)/m$, ואז אינטגרציה של $v·dv = a·dx$. אבל זו בדיוק הגזירה של משפט עבודה–אנרגיה.'},
+   why:'השטח מתחת לגרף כוח–מקום הוא העבודה. ממשפט עבודה–אנרגיה: $A = ½mv²$, ולכן $v = √(2A/m)$.',
+   w:{mom:'הכוח משנה את התנע. השטח מתחת לגרף כוח–זמן היה נותן את שינוי התנע, אבל כאן הגרף הוא לפי מקום.'}}
+ ]},
+{t:'חוט מתלפף סביב עמוד',
+ x:'דיסקית על משטח קרח חלק קשורה לחוט, שקצהו השני קשור לעמוד עבה ברדיוס $a$. בהתחלה החלק החופשי של החוט באורך $L_0$, והדיסקית נעה במהירות $v_0$ בניצב לחוט. תוך כדי התנועה החוט מתלפף סביב העמוד ומתקצר.',
+ p:[
+  {q:'מה מהירות הדיסקית כשאורך החלק החופשי של החוט ירד ל-$L$?', best:'energy',
+   why:'המתיחות ניצבת תמיד למהירות של הדיסקית, ולכן לא עושה עבודה. האנרגיה הקינטית נשמרת, והמהירות נשארת $v_0$.',
+   w:{ang:'זו המלכודת. החוט לא מכוון למרכז העמוד אלא משיק לו, ולכן למתיחות יש מומנט סביב מרכז העמוד. התנע הזוויתי לא נשמר.', mom:'המתיחות היא כוח חיצוני שמשנה את כיוון התנע כל הזמן.', motion:'המסלול ספירלי והמתיחות משתנה. פתרון ישיר של משוואות התנועה מסובך מאוד.'}}
+ ]},
+{t:'התנגשות בצומת',
+ x:'מכונית בעלת מסה $m_1$ נוסעת מזרחה במהירות $v_1$, ומשאית בעלת מסה $m_2$ נוסעת צפונה במהירות $v_2$. הן מתנגשות בצומת ונתקעות זו בזו. מקדם החיכוך הקינטי בין הצמיגים לכביש הוא $μ_k$.',
+ p:[
+  {q:'מה הגודל והכיוון של המהירות המשותפת מיד אחרי ההתנגשות?', best:'mom',
+   why:'ההתנגשות קצרה מאוד, והחיכוך עם הכביש לא מספיק לשנות את התנע בזמן הזה. התנע נשמר כווקטור: $m_1v_1$ מזרחה ו-$m_2v_2$ צפונה. מכאן $V = √((m_1v_1)² + (m_2v_2)²)/(m_1+m_2)$, וכיוון התנועה מקיים $tanφ = m_2v_2/(m_1v_1)$.',
+   w:{energy:'הרכבים נתקעים זה בזה, כלומר ההתנגשות פלסטית ואנרגיה קינטית הולכת לאיבוד. וממילא אנרגיה לא נותנת כיוון.', motion:'כוחות המגע בזמן ההתנגשות לא ידועים. שימור תנע עוקף את הצורך לדעת אותם.'}},
+  {q:'איזה מרחק יחליקו הרכבים עד שייעצרו?', best:'energy', ok:{motion:'גם זה עובד: חוק שני נותן $a = −μ_k g$, ואז $V² = 2μ_k g d$. אותה תוצאה.'},
+   why:'עבודת החיכוך שווה לאנרגיה הקינטית אחרי ההתנגשות: $μ_k g d = ½V²$.',
+   w:{mom:'אחרי ההתנגשות החיכוך הוא כוח חיצוני שעוצר את הרכבים. התנע נשמר רק בהתנגשות עצמה.'}}
+ ]},
+{t:'כוכב כפול',
+ x:'שני כוכבים, בעלי מסות $m_1$ ו-$m_2$, סובבים זה סביב זה במסלולים מעגליים. מרכז המסה של המערכת במנוחה.',
+ p:[
+  {q:'מה היחס בין מהירויות הכוכבים?', best:'mom',
+   why:'הכוחות היחידים הם כוחות הכבידה ההדדיים, שהם כוחות פנימיים. התנע הכולל נשמר, והוא אפס כי מרכז המסה במנוחה: $m_1v_1 = m_2v_2$. הכוכב הכבד נע לאט יותר.',
+   w:{motion:'אפשר לכתוב חוק שני לכל כוכב, אבל אז צריך את המרחק ביניהם ואת זמן המחזור. שימור תנע נותן את היחס מיד.', energy:'אנרגיה נותנת משוואה על ריבועי המהירויות, לא יחס ביניהן.', ang:'התנע הזוויתי אכן נשמר, אבל הוא נותן קשר שמערב גם את הרדיוסים. היחס הפשוט נובע מכך שהתנע הקווי הכולל אפס.'}}
+ ]},
+{t:'חבילה על מסוע',
+ x:'מסוע נע במהירות קבועה $u$. מניחים עליו חבילה במנוחה. מקדם החיכוך הקינטי בין החבילה למסוע הוא $μ_k$.',
+ p:[
+  {q:'כמה זמן עובר עד שהחבילה נעה יחד עם המסוע?', best:'motion',
+   why:'זו שאלה על זמן. החיכוך מאיץ את החבילה בתאוצה $a = μ_k g$ עד שמהירותה $u$, ולכן $t = u/(μ_k g)$.',
+   w:{energy:'אנרגיה לא נותנת זמן. וחוץ מזה, המסוע עושה עבודה וחלק ממנה הופך לחום, כך שמאזן האנרגיה לא פשוט.', mom:'החיכוך מהמסוע הוא כוח חיצוני על החבילה, והתנע שלה גדל.'}}
+ ]},
+{t:'חיפושית על דיסקה',
+ x:'דיסקה אופקית בעלת מומנט התמד $I$ ורדיוס $R$ יכולה להסתובב בחופשיות סביב ציר אנכי חלק במרכזה. בהתחלה הכול במנוחה. חיפושית בעלת מסה $m$ על שפת הדיסקה מתחילה ללכת לאורך השפה.',
+ p:[
+  {q:'באיזו זווית מסתובבת הדיסקה עד שהחיפושית חוזרת לאותה נקודה על הדיסקה?', best:'ang',
+   why:'אין מומנט חיצוני סביב הציר, והתנע הזוויתי ההתחלתי אפס. לכן הדיסקה מסתובבת בכיוון ההפוך לחיפושית, ובכל רגע $mR²ω_1 = Iω_2$, כאשר $ω_1$ של החיפושית ו-$ω_2$ של הדיסקה. גם הזוויות ביחס לקרקע מקיימות את אותו יחס. החיפושית משלימה סיבוב ביחס לדיסקה כשסכום שתי הזוויות $2π$, ולכן $θ = 2π·mR²/(I + mR²)$.',
+   w:{energy:'החיפושית מוסיפה אנרגיה מהשרירים. אין כאן מאזן אנרגיה שימושי.', motion:'כוח החיכוך בין רגלי החיפושית לדיסקה לא ידוע. שימור תנע זוויתי עוקף את הצורך לדעת אותו.', mom:'הציר מפעיל כוח על הדיסקה, ולכן התנע הקווי לא נשמר.'}}
+ ]},
+{t:'מסלול עם קטע מחוספס',
+ x:'גוש משתחרר ממנוחה בגובה $h$ על מסלול חלק בצורת עמק. בתחתית העמק יש קטע אופקי באורך $d$ עם מקדם חיכוך קינטי $μ_k$. שאר המסלול חלק, והגוש עובר בקטע המחוספס הלוך ושוב.',
+ p:[
+  {q:'מה הדרך הכוללת שהגוש יעבור בקטע המחוספס עד שייעצר?', best:'energy',
+   why:'כל האנרגיה הפוטנציאלית ההתחלתית הולכת בסוף לעבודת החיכוך, בלי קשר לצורת המסלול ולמספר המעברים: $mgh = μ_k mg·s$, ולכן $s = h/μ_k$.',
+   w:{motion:'צורת החלקים החלקים של המסלול לא נתונה, והגוש עובר הלוך ושוב פעמים רבות. מעקב אחרי התנועה כמעט בלתי אפשרי.', mom:'הכובד, הנורמלי והחיכוך משנים את התנע כל הזמן.'}}
+ ]},
+{t:'מוט חופשי על קרח',
+ x:'מוט אחיד באורך $L$ ובמסה $M$ מונח על משטח קרח חלק, חופשי לגמרי ובלי ציר. דיסקית בעלת מסה $m$ ומהירות $v$ פוגעת בקצה המוט בניצב אליו ונדבקת אליו.',
+ p:[
+  {q:'מה מהירות מרכז המסה של המערכת אחרי הפגיעה?', best:'mom',
+   why:'אין ציר ואין חיכוך, ולכן לא פועל כוח חיצוני אופקי. התנע נשמר: $mv = (m+M)V$.',
+   w:{ang:'התנע הזוויתי אכן נשמר כאן, אבל הוא מתאר את הסיבוב. את התנועה של מרכז המסה נותן התנע הקווי.', energy:'הדיסקית נדבקת למוט, כלומר ההתנגשות פלסטית ואנרגיה קינטית הולכת לאיבוד.', motion:'הכוח בזמן הפגיעה לא ידוע. שימור תנע עוקף את הצורך לדעת אותו.'}},
+  {q:'מה המהירות הזוויתית של המערכת אחרי הפגיעה?', best:'ang',
+   why:'אין מומנט חיצוני, ולכן התנע הזוויתי נשמר סביב כל נקודה קבועה. נוח לבחור את הנקודה שבה נמצא מרכז המסה המשותף ברגע הפגיעה, במרחק $d = (L/2)·m/(m+M)$ ממרכז המוט. לפני הפגיעה: $mv(L/2 − d)$. אחרי הפגיעה: $I_{cm}ω$, כאשר $I_{cm} = ML²/12 + Md² + m(L/2 − d)²$. בניגוד למוט שמחובר לציר, כאן נשמרים גם התנע הקווי וגם התנע הזוויתי.',
+   w:{mom:'התנע הקווי נשמר, אבל הוא נותן רק את תנועת מרכז המסה. את הסיבוב נותן התנע הזוויתי.', energy:'ההתנגשות פלסטית, ואנרגיה קינטית הולכת לאיבוד.', motion:'הכוח בזמן הפגיעה לא ידוע. שימור תנע זוויתי עוקף את הצורך לדעת אותו.'}}
+ ]}
+];
+
+/* ---------- diagrams ---------- */
+function svg(inner,h){h=h||190;
+  return '<svg viewBox="0 0 320 '+h+'" class="fig-svg" role="img" aria-hidden="true"><defs>'+
+  '<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" class="ah"/></marker>'+
+  '<marker id="ahk" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" class="ahk"/></marker>'+
+  '</defs>'+inner+'</svg>';}
+function T(x,y,s,cls,anchor){
+  let out='',i=0,rest=false;
+  while(i<s.length){ if(s[i]==='_'&&i+1<s.length){ out+='<tspan dy="4" class="sub">'+s[i+1]+'</tspan>'; i+=2; if(i<s.length){out+='<tspan dy="-4">'+s.slice(i)+'</tspan>'; i=s.length;} } else { out+=s[i]; i++; } }
+  return '<text x="'+x+'" y="'+y+'"'+(cls?' class="'+cls+'"':'')+(anchor?' text-anchor="'+anchor+'"':'')+'>'+out+'</text>';
+}
+function L(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||'ln')+'"/>';}
+function ground(x1,x2,y){let s=L(x1,y,x2,y,'ln');for(let x=x1+6;x<=x2;x+=10)s+=L(x,y,x-7,y+7,'hatch');return s;}
+function ceil(x1,x2,y){let s=L(x1,y,x2,y,'ln');for(let x=x1+6;x<=x2;x+=10)s+=L(x,y,x-7,y-7,'hatch');return s;}
+function wall(x,y1,y2){let s=L(x,y1,x,y2,'ln');for(let y=y1+6;y<=y2;y+=10)s+=L(x,y,x-7,y+7,'hatch');return s;}
+function vec(x1,y1,x2,y2){return L(x1,y1,x2,y2,'vec');}
+function dim(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="dim"/>';}
+function stick(cx,top,arms){
+  let s='<circle cx="'+cx+'" cy="'+(top+9)+'" r="9" class="body"/>'+L(cx,top+18,cx,top+60)+L(cx,top+60,cx-12,top+98)+L(cx,top+60,cx+12,top+98);
+  return s+arms;
+}
+const FIG = {
+'קופסה על מדרון חלק':()=>svg(
+  ground(14,306,160)+'<polygon points="40,160 280,160 40,55" class="body2"/>'+
+  '<g transform="translate(112,86.5) rotate(23.63)"><rect x="-14" y="-22" width="28" height="22" class="body"/></g>'+
+  dim(24,56,24,159)+T(8,113,'h')+
+  '<path d="M240,160 A40,40 0 0 1 243.4,144" class="thin"/>'+T(219,155,'θ')),
+'מטוטלת בליסטית':()=>svg(
+  ceil(170,250,22)+
+  '<g transform="rotate(-35 210 22)">'+L(210,22,210,100,'ghost')+'<rect x="186" y="100" width="48" height="34" class="ghost"/></g>'+
+  L(210,22,210,100,'str')+'<rect x="186" y="100" width="48" height="34" class="body"/>'+T(210,123,'M','', 'middle')+
+  '<rect x="62" y="113" width="18" height="8" rx="2" class="solid"/>'+T(66,106,'m')+vec(90,117,150,117)+T(116,109,'v','v')+
+  L(196,134,306,134,'dash')+L(262,113.7,306,113.7,'dash')+dim(298,114,298,133)+T(304,128,'H')),
+'מחליקה מקרבת ידיים':()=>svg(
+  L(20,166,300,166,'thin')+
+  stick(85,58,L(40,86,130,86))+'<path d="M61,40 A24,8 0 0 0 109,40" class="rot"/>'+T(116,36,'ω_1')+T(85,186,'I_1','','middle')+
+  stick(235,58,L(235,80,226,108)+L(235,80,244,108))+'<path d="M211,40 A24,8 0 0 0 259,40" class="rot"/>'+T(266,36,'ω_2')+T(235,186,'I_2','','middle')+
+  L(145,110,178,110,'thin2')),
+'שתי עגלות נצמדות':()=>{const cart=(x,w,lab)=>'<rect x="'+x+'" y="112" width="'+w+'" height="26" rx="3" class="body"/><circle cx="'+(x+13)+'" cy="144" r="6" class="solid"/><circle cx="'+(x+w-13)+'" cy="144" r="6" class="solid"/>'+T(x+w/2,131,lab,'','middle');
+  return svg(ground(14,306,150)+cart(40,80,'m_1')+cart(200,60,'m_2')+vec(76,98,140,98)+T(102,89,'v_1','v'));},
+'זריקה משופעת':()=>svg(
+  ground(14,306,160)+'<path d="M30,160 Q160,-60 290,160" class="dash"/>'+
+  L(95,77.5,306,77.5,'dash')+dim(298,79,298,159)+T(284,124,'h')+
+  '<circle cx="95" cy="77.5" r="6" class="body"/>'+
+  vec(30,160,70.7,91.1)+T(32,118,'v_0','v')+
+  '<path d="M56,160 A26,26 0 0 0 43.2,137.6" class="thin"/>'+T(60,153,'θ')),
+'תאוצה שתלויה בזמן':()=>svg(
+  L(22,150,300,150,'axis')+T(296,172,'x')+L(50,145,50,155,'thin')+T(50,172,'0','','middle')+
+  '<circle cx="50" cy="150" r="7" class="body"/>'+T(50,132,'t = 0','','middle')+
+  '<circle cx="230" cy="150" r="7" class="ghost"/>'+T(230,132,'t = T','','middle')+
+  L(185,95,296,95,'axis')+L(185,95,185,20,'axis')+T(290,113,'t')+T(170,30,'a')+
+  L(185,95,276,34,'curve')+T(222,46,'a = bt','','middle')),
+'סירה עם מנוע כבוי':()=>svg(
+  '<path d="M0,124 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V190 H0 Z" class="water"/>'+
+  '<path d="M50,100 L172,100 L156,124 L68,124 Z" class="body"/><rect x="88" y="80" width="44" height="20" class="body"/>'+
+  vec(186,92,250,92)+T(212,82,'v_0','v')+
+  L(206,150,160,150,'rot')+T(214,155,'a = −kv')),
+'גוש נבלם בחיכוך':()=>svg(
+  ground(14,306,150)+'<rect x="90" y="108" width="62" height="42" class="body"/>'+
+  vec(162,129,222,129)+T(186,120,'v_0','v')+T(250,178,'μ_k')),
+'מכונת אטווד':()=>svg(
+  ceil(120,200,16)+L(160,16,160,50)+'<circle cx="160" cy="50" r="22" class="body"/><circle cx="160" cy="50" r="3" class="solid"/>'+
+  L(138,50,138,124,'str')+L(182,50,182,86,'str')+
+  '<rect x="116" y="124" width="44" height="46" class="body"/>'+T(138,152,'m_1','','middle')+
+  '<rect x="168" y="86" width="28" height="28" class="body"/>'+T(182,105,'m_2','','middle')),
+'מכונית בעקומה':()=>svg(
+  '<path d="M40,30 A145,145 0 0 1 185,175 L145,175 A105,105 0 0 0 40,70 Z" class="road"/>'+
+  '<path d="M40,30 A145,145 0 0 1 185,175" class="ln"/><path d="M40,70 A105,105 0 0 1 145,175" class="ln"/>'+
+  '<path d="M40,50 A125,125 0 0 1 165,175" class="dash"/>'+
+  '<circle cx="40" cy="175" r="3.5" class="solid"/>'+L(40,175,124,91,'dash')+T(70,124,'R')+
+  '<g transform="translate(128.4,86.6) rotate(45)"><rect x="-15" y="-8" width="30" height="16" rx="3" class="body"/></g>'+
+  vec(146,104,182,140)+T(188,138,'v','v')+T(236,64,'μ_s')),
+'משגר קפיץ':()=>{let p='M40,145';for(let i=0;i<9;i++){const x=46+i*10;p+=' L'+x+','+(i%2?152:138);}p+=' L136,145 L130,145';
+  return svg(ground(40,306,160)+wall(40,70,160)+'<path d="'+p+'" class="ln"/>'+T(84,128,'k','','middle')+
+  '<circle cx="145" cy="145" r="15" class="body"/>'+T(145,150,'m','','middle')+
+  L(130,96,130,124,'dash')+L(190,96,190,150,'dash')+dim(132,104,188,104)+T(160,96,'x','','middle'));},
+'אסטרונאוטית זורקת מפתח':()=>{let st='';[[30,30],[60,160],[150,24],[290,40],[270,170],[190,150],[300,110],[20,120]].forEach(p=>st+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" class="solid"/>');
+  return svg(st+stick(110,48,L(110,74,142,70)+L(110,74,90,96))+T(82,56,'M')+
+  '<g transform="translate(206,72) rotate(-18)"><rect x="-16" y="-3" width="32" height="6" class="body"/><circle cx="-17" cy="0" r="6" class="body"/><circle cx="17" cy="0" r="6" class="body"/></g>'+T(206,100,'m','','middle')+
+  vec(232,72,284,72)+T(252,62,'v','v')+L(104,168,58,168,'rot')+T(80,186,'V','','middle'));},
+'לוויין במסלול אליפטי':()=>svg(
+  '<ellipse cx="175" cy="95" rx="120" ry="84" class="dash"/>'+
+  L(55,95,295,95,'thin')+'<circle cx="90.3" cy="95" r="17" class="earth"/>'+
+  '<circle cx="55" cy="95" r="5" class="solid"/><circle cx="295" cy="95" r="5" class="solid"/>'+
+  vec(55,95,55,40)+T(30,58,'v_1','v')+vec(295,95,295,130)+T(272,128,'v_2','v')+
+  T(48,118,'r_1')+T(190,116,'r_2')),
+'מוט נופל סביב ציר':()=>svg(
+  '<path d="M179.6,41.6 A110,110 0 0 1 79.6,141.6" class="rot"/>'+
+  '<rect x="64" y="38" width="12" height="145" class="ghost"/>'+
+  '<rect x="70" y="26" width="145" height="12" class="body"/>'+
+  '<circle cx="70" cy="32" r="7" class="body"/><circle cx="70" cy="32" r="2.5" class="solid"/>'+
+  T(142,18,'L','','middle')+T(150,150,'ω')),
+'קליע פוגע במוט על ציר':()=>svg(
+  '<rect x="70" y="89" width="180" height="12" class="body"/>'+
+  '<circle cx="160" cy="95" r="7" class="body"/><circle cx="160" cy="95" r="2.5" class="solid"/>'+
+  dim(162,70,248,70)+L(160,64,160,80,'thin')+L(250,64,250,80,'thin')+T(205,60,'L/2','','middle')+
+  '<rect x="246" y="152" width="8" height="16" rx="2" class="solid"/>'+T(262,166,'m')+
+  vec(250,146,250,110)+T(260,134,'v','v')),
+'מטבע על פטיפון':()=>svg(
+  '<path d="M35,112 L35,128 A125,38 0 0 0 285,128 L285,112 Z" class="body2"/>'+
+  '<ellipse cx="160" cy="112" rx="125" ry="38" class="body2"/>'+
+  L(160,112,160,92)+'<circle cx="160" cy="92" r="3" class="solid"/>'+
+  L(160,112,224,112,'dash')+T(192,106,'r','','middle')+
+  '<ellipse cx="236" cy="112" rx="11" ry="4.5" class="coin"/>'+
+  '<path d="M122,64 A40,12 0 0 0 198,64" class="rot"/>'+T(210,62,'ω')+T(258,166,'μ_s')),
+'התנגשות אלסטית':()=>svg(
+  L(14,150,306,150,'ln')+
+  '<circle cx="80" cy="128" r="22" class="body"/>'+T(80,133,'m_1','','middle')+
+  '<circle cx="220" cy="132" r="18" class="body"/>'+T(220,137,'m_2','','middle')+
+  vec(104,96,164,96)+T(128,86,'v_1','v')),
+'מתיחות במטוטלת':()=>svg(
+  ceil(130,190,20)+L(160,20,160,35)+'<circle cx="160" cy="35" r="3" class="solid"/>'+
+  L(160,35,270,35,'ghost')+'<circle cx="270" cy="35" r="10" class="ghost"/>'+T(214,27,'L','','middle')+
+  '<path d="M270,45 A110,110 0 0 1 170,145" class="dash"/>'+
+  L(160,35,160,135,'str')+'<circle cx="160" cy="145" r="10" class="body"/>'+T(178,170,'m')),
+'עגלה בלולאה':()=>svg(
+  ground(30,310,170)+
+  '<path d="M20,45 C70,45 85,170 140,170 L210,170" class="ln"/>'+
+  '<circle cx="210" cy="120" r="50" class="ln"/>'+
+  L(210,120,245.4,84.6,'dash')+'<circle cx="210" cy="120" r="2.5" class="solid"/>'+T(236,114,'R')+
+  '<circle cx="210" cy="70" r="3.5" class="solid"/>'+
+  '<rect x="24" y="32" width="22" height="12" rx="2" class="body"/>'+
+  dim(12,46,12,169)+T(18,112,'h')),
+'עגלה פתוחה בגשם':()=>{let r='';[[40,20],[70,48],[100,14],[130,40],[160,22],[190,52],[220,18],[250,44],[280,24],[115,70],[175,74],[60,84],[235,80],[290,66]].forEach(p=>r+=L(p[0],p[1],p[0],p[1]+10,'drop'));
+  return svg(r+ground(14,306,152)+'<path d="M93,122 L207,122 L204,140 L96,140 Z" class="water"/><path d="M90,100 L96,140 L204,140 L210,100" class="ln"/>'+
+  '<circle cx="118" cy="146" r="6" class="solid"/><circle cx="182" cy="146" r="6" class="solid"/>'+T(150,116,'M','','middle')+vec(222,118,280,118)+T(244,108,'v_0','v'));},
+'פגז מתפוצץ בשיא':()=>{let b='';for(let i=0;i<8;i++){const a=i*Math.PI/4;b+=L(150+8*Math.cos(a),40+8*Math.sin(a),150+15*Math.cos(a),40+15*Math.sin(a),'thin');}
+  return svg(ground(14,306,160)+'<path d="M20,160 Q85,40 150,40" class="dash"/>'+b+
+  L(150,48,150,160,'dash')+'<path d="M150,40 Q225,40 296,160" class="dash"/>'+
+  '<circle cx="150" cy="40" r="4.5" class="solid"/>'+vec(96,22,136,22)+T(108,14,'v','v')+
+  dim(132,42,132,158)+T(116,108,'H'));},
+'אבן מראש צוק':()=>svg(
+  '<rect x="90" y="150" width="230" height="40" class="water"/>'+'<polygon points="0,70 90,70 90,190 0,190" class="body2"/>'+
+  '<path d="M90,70 Q170,26 280,150" class="dash"/>'+L(90,70,128,70,'thin')+
+  vec(90,70,130,48)+T(96,42,'v_0','v')+'<path d="M112,70 A22,22 0 0 0 109.3,59.4" class="thin"/>'+T(116,82,'θ')+
+  '<circle cx="90" cy="70" r="5" class="body"/>'+dim(30,72,30,150)+T(38,116,'H')),
+'שני גושים בחוט':()=>svg(
+  ground(14,306,150)+'<rect x="40" y="110" width="56" height="40" class="body"/>'+T(68,135,'m_1','','middle')+
+  L(96,130,160,130,'str')+'<rect x="160" y="110" width="56" height="40" class="body"/>'+T(188,135,'m_2','','middle')+
+  vec(216,130,280,130)+T(244,120,'F','v')),
+'מאזניים במעלית':()=>svg(
+  L(160,0,160,20,'str')+'<rect x="100" y="20" width="120" height="146" class="ln"/>'+
+  stick(160,56,L(160,82,140,104)+L(160,82,180,104))+'<rect x="136" y="154" width="48" height="10" rx="2" class="body"/>'+
+  T(184,70,'m')+vec(258,130,258,60)+T(266,100,'a','v')),
+'צנחן במהירות סופית':()=>svg(
+  '<path d="M110,64 A50,36 0 0 1 210,64 Z" class="body2"/>'+L(110,64,156,112,'thin')+L(136,64,158,112,'thin')+L(184,64,162,112,'thin')+L(210,64,164,112,'thin')+
+  '<circle cx="160" cy="118" r="6" class="body"/>'+L(160,124,160,148)+L(160,148,152,170)+L(160,148,168,170)+L(160,130,148,118)+L(160,130,172,118)+
+  T(176,150,'m')+vec(250,80,250,140)+T(258,116,'v','v')),
+'מקום כפונקציה של הזמן':()=>{let pts=[];for(let i=0;i<=44;i++){const t=i*0.05,x=t*t*t-3*t;pts.push((40+t*115).toFixed(1)+','+(110-x*20).toFixed(1));}
+  return svg(L(40,110,302,110,'axis')+L(40,178,40,14,'axis')+T(296,128,'t')+T(24,24,'x')+
+  '<polyline points="'+pts.join(' ')+'" class="curve"/>'+T(240,46,'x(t)'));},
+'כוכב מתכווץ':()=>svg(
+  '<circle cx="90" cy="100" r="60" class="body2"/>'+L(90,100,150,100,'dash')+'<circle cx="90" cy="100" r="2.5" class="solid"/>'+T(118,94,'R','','middle')+
+  '<path d="M60,28 A30,8 0 0 0 120,28" class="rot"/>'+T(126,26,'T')+
+  L(170,100,206,100,'thin2')+
+  '<circle cx="250" cy="100" r="14" class="body"/>'+L(250,100,264,100,'dash')+T(257,90,'r','','middle')+
+  '<path d="M236,74 A14,4 0 0 0 264,74" class="rot"/>'+T(268,72,'T′')),
+'שחיין חוצה נהר':()=>svg(
+  '<rect x="14" y="40" width="292" height="120" class="water"/>'+ceil(14,306,40)+ground(14,306,160)+
+  L(30,136,74,136,'rot')+L(210,66,254,66,'rot')+L(230,120,274,120,'rot')+T(46,128,'u')+
+  L(160,156,160,44,'dash')+'<circle cx="160" cy="44" r="3.5" class="solid"/>'+
+  '<circle cx="160" cy="154" r="6" class="body"/>'+vec(160,148,122,92)+T(122,86,'v','v')+
+  dim(292,42,292,158)+T(298,104,'d')),
+'גליל מתגלגל במדרון':()=>svg(
+  ground(14,306,160)+'<polygon points="40,160 280,160 40,55" class="body2"/>'+
+  '<circle cx="138.8" cy="78.6" r="18" class="body"/>'+'<circle cx="138.8" cy="78.6" r="2.5" class="solid"/>'+L(138.8,78.6,138.8,60.6,'thin')+T(162,62,'R')+
+  dim(24,56,24,159)+T(8,113,'h')+'<path d="M240,160 A40,40 0 0 1 243.4,144" class="thin"/>'+T(219,155,'θ')),
+'גלגלת עם מסה תלויה':()=>svg(
+  ceil(120,200,16)+L(160,16,160,60)+'<circle cx="160" cy="60" r="30" class="body"/><circle cx="160" cy="60" r="3" class="solid"/>'+
+  L(160,60,130,60,'dash')+T(144,54,'R','','middle')+T(160,104,'I','','middle')+
+  L(190,60,190,112,'str')+'<rect x="174" y="112" width="32" height="28" class="body"/>'+T(190,131,'m','','middle')+
+  '<rect x="174" y="152" width="32" height="28" class="ghost"/>'+L(208,126,236,126,'dash')+L(208,166,236,166,'dash')+dim(230,128,230,164)+T(238,150,'h')),
+'ילדה קופצת על קרוסלה':()=>svg(
+  '<circle cx="130" cy="104" r="72" class="body2"/>'+'<circle cx="130" cy="104" r="3" class="solid"/>'+
+  L(130,104,130,32,'dash')+T(136,72,'R')+T(110,140,'I','','middle')+
+  L(130,32,236,32,'dash')+'<circle cx="250" cy="32" r="8" class="body"/>'+T(262,56,'m')+vec(240,18,196,18)+T(214,12,'v','v')),
+'מטוטלת קונית':()=>svg(
+  ceil(130,190,16)+'<circle cx="160" cy="16" r="3" class="solid"/>'+L(160,16,160,140,'dash')+
+  '<ellipse cx="160" cy="140" rx="70" ry="16" class="dash"/>'+
+  L(160,16,230,140,'str')+'<circle cx="230" cy="140" r="9" class="body"/>'+T(244,136,'m')+T(206,74,'L')+
+  '<path d="M160,46 A30,30 0 0 0 174.7,42.1" class="thin"/>'+T(162,64,'θ')),
+'חוט דרך חור בשולחן':()=>svg(
+  '<polygon points="60,52 260,52 300,120 20,120" class="body2"/>'+'<rect x="20" y="120" width="280" height="8" class="body2"/>'+
+  '<ellipse cx="160" cy="88" rx="80" ry="22" class="dash"/>'+'<ellipse cx="160" cy="88" rx="5" ry="2.5" class="solid"/>'+
+  L(160,88,240,88,'str')+T(196,82,'r_1')+'<circle cx="240" cy="88" r="7" class="body"/>'+
+  vec(240,88,232,112)+T(244,112,'v_1','v')+L(160,128,160,176,'str')+L(176,138,176,174,'rot')),
+'מהירות מילוט':()=>svg(
+  '<circle cx="160" cy="340" r="180" class="earth"/>'+T(160,182,'M','','middle')+
+  '<polygon points="160,104 168,118 168,148 152,148 152,118" class="body"/>'+
+  vec(160,100,160,46)+T(168,74,'v','v')+L(160,42,160,10,'dash')+T(172,20,'∞')),
+'מסה על קפיץ אנכי':()=>{let p='M160,16 L160,24';for(let i=0;i<8;i++){p+=' L'+(i%2?170:150)+','+(30+i*7);}p+=' L160,86 L160,92';
+  return svg(ceil(120,200,16)+'<path d="'+p+'" class="ln"/>'+T(182,58,'k')+
+  '<rect x="140" y="92" width="40" height="30" class="body"/>'+T(160,112,'m','','middle'));},
+'מתנד הרמוני':()=>{let p='M40,130';for(let i=0;i<13;i++){p+=' L'+(50+i*11)+','+(i%2?137:123);}p+=' L200,130';
+  return svg(ground(40,306,150)+wall(40,90,150)+'<path d="'+p+'" class="ln"/>'+T(100,114,'k','','middle')+
+  '<rect x="200" y="110" width="40" height="40" class="body"/>'+T(220,135,'m','','middle')+
+  L(150,80,150,150,'dash')+L(200,80,200,108,'dash')+dim(152,88,198,88)+T(175,80,'A','','middle'));},
+'התנגשות ביליארד':()=>svg(
+  L(20,100,300,100,'dash')+'<circle cx="56" cy="100" r="11" class="ghost"/>'+vec(72,100,124,100)+T(92,90,'v','v')+
+  '<circle cx="160" cy="100" r="11" class="ghost"/>'+L(160,100,220,57,'dash')+L(160,100,220,143,'dash')+
+  '<circle cx="220" cy="57" r="11" class="body"/><circle cx="220" cy="143" r="11" class="body"/>'+
+  vec(232,48,264,25)+T(268,30,'v_1','v')+L(232,152,264,175,'rot')+T(270,182,'?')+
+  '<path d="M196,100 A36,36 0 0 0 189.3,79.1" class="thin"/>'+T(200,88,'α')),
+'מגלשה ניידת':()=>svg(
+  ground(14,306,160)+'<path d="M40,50 L60,50 Q70,150 190,152 L190,160 L40,160 Z" class="body2"/>'+
+  '<rect x="46" y="37" width="14" height="13" class="body"/>'+T(66,34,'m')+T(64,142,'M','','middle')+
+  dim(24,52,24,150)+T(8,104,'h')),
+'כדור טניס פוגע במחבט':()=>svg(
+  L(40,150,302,150,'axis')+L(40,176,40,14,'axis')+T(296,168,'t')+T(18,24,'F')+
+  '<path d="M90,150 C120,150 130,40 160,40 C190,40 200,150 230,150 Z" class="area"/>'+T(160,118,'J','','middle')+
+  L(90,150,90,170,'thin')+L(230,150,230,170,'thin')+dim(92,164,228,164)+T(160,184,'Δt','','middle')),
+'אדם על סירה':()=>svg(
+  '<rect x="0" y="122" width="320" height="68" class="water"/>'+'<path d="M60,110 L260,110 L240,134 L80,134 Z" class="body"/>'+
+  stick(80,12,L(80,38,70,62)+L(80,38,90,62))+T(96,26,'m')+T(160,128,'M','','middle')+
+  L(104,80,224,80,'rot')+dim(62,152,258,152)+T(160,172,'L','','middle')),
+'רקטה בחלל':()=>{let st='';[[30,30],[60,160],[150,24],[290,40],[270,170],[200,150],[300,120],[20,120],[110,170]].forEach(p=>st+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" class="solid"/>');
+  return svg(st+'<polygon points="110,98 122,86 116,86" class="body"/><polygon points="110,98 98,74 124,86" class="body"/><polygon points="110,112 98,136 124,124" class="body"/>'+
+  '<polygon points="110,86 190,86 216,105 190,124 110,124" class="body"/>'+T(152,111,'M','','middle')+
+  L(104,105,56,105,'rot')+T(74,96,'u')+vec(224,105,276,105)+T(244,95,'v','v'));},
+'קליע וגוש על שולחן':()=>svg(
+  ground(14,306,150)+'<rect x="170" y="110" width="60" height="40" class="body"/>'+T(200,135,'M','','middle')+
+  '<rect x="70" y="126" width="18" height="8" rx="2" class="solid"/>'+T(74,118,'m')+vec(98,130,150,130)+T(118,120,'v','v')+T(250,178,'μ_k')),
+'שני גושים וקפיץ ביניהם':()=>{let p='M110,131';for(let i=0;i<11;i++){p+=' L'+(116+i*7.5)+','+(i%2?138:124);}p+=' L200,131';
+  return svg(ground(14,306,150)+'<rect x="60" y="112" width="50" height="38" class="body"/>'+T(85,136,'m_1','','middle')+
+  '<path d="'+p+'" class="ln"/>'+'<rect x="200" y="112" width="50" height="38" class="body"/>'+T(225,136,'m_2','','middle')+
+  L(85,112,85,96,'str')+L(85,96,225,96,'str')+L(225,96,225,112,'str')+T(155,116,'E','','middle'));},
+'כדור מקפץ':()=>svg(
+  ground(14,306,170)+'<circle cx="100" cy="26" r="9" class="body"/>'+L(100,36,100,160,'dash')+
+  L(140,160,140,82,'dash')+'<circle cx="140" cy="72" r="9" class="ghost"/>'+
+  dim(60,27,60,168)+T(44,102,'H')+L(150,72,190,72,'dash')+dim(182,73,182,168)+T(190,126,'h')),
+'גוש על כיפה':()=>svg(
+  ground(14,306,160)+'<path d="M60,160 A100,100 0 0 1 260,160 Z" class="body2"/>'+
+  '<rect x="151" y="49" width="18" height="11" class="body"/>'+
+  '<g transform="translate(217.4,78.1) rotate(35)"><rect x="-9" y="-11" width="18" height="11" class="ghost"/></g>'+
+  L(160,160,160,60,'dash')+L(160,160,217.4,78.1,'dash')+'<circle cx="160" cy="160" r="2.5" class="solid"/>'+
+  '<path d="M160,128 A32,32 0 0 1 178.4,133.8" class="thin"/>'+T(164,122,'θ')+T(196,128,'R')),
+'מכונית מאיצה':()=>svg(
+  ground(14,306,150)+'<polygon points="115,110 132,90 172,90 188,110" class="body"/>'+'<rect x="88" y="108" width="114" height="26" rx="5" class="body"/>'+
+  '<circle cx="112" cy="140" r="9" class="solid"/><circle cx="178" cy="140" r="9" class="solid"/>'+T(145,127,'P','','middle')+
+  vec(212,118,268,118)+T(234,108,'v','v')),
+'סולם נשען על קיר':()=>{let r='';for(let t=0.12;t<0.95;t+=0.11){const x=110+140*t,y=160-120*t;r+=L(x,y,x-4.6,y-5.3,'ln');}
+  let h='';for(let y=26;y<=160;y+=10)h+=L(250,y,257,y-7,'hatch');
+  return svg(ground(14,306,160)+L(250,20,250,160,'ln')+h+L(110,160,250,40,'ln')+L(105.4,154.7,245.4,34.7,'ln')+r+
+  '<circle cx="178" cy="100" r="3" class="solid"/>'+'<path d="M140,160 A30,30 0 0 0 132.8,140.5" class="thin"/>'+T(146,152,'θ')+T(196,84,'L'));},
+'כדור באולינג':()=>svg(
+  ground(14,306,150)+'<circle cx="120" cy="122" r="28" class="body"/>'+
+  '<circle cx="111" cy="110" r="3" class="solid"/><circle cx="123" cy="107" r="3" class="solid"/><circle cx="118" cy="120" r="3" class="solid"/>'+
+  L(120,122,120,150,'dash')+T(126,144,'R')+vec(156,122,214,122)+T(176,112,'v_0','v')+T(250,176,'μ_k')),
+'שתי דיסקות':()=>svg(
+  L(160,14,160,180,'thin')+
+  '<ellipse cx="160" cy="138" rx="80" ry="16" class="body2"/><ellipse cx="160" cy="130" rx="80" ry="16" class="body2"/>'+
+  '<ellipse cx="160" cy="62" rx="60" ry="12" class="body"/><ellipse cx="160" cy="56" rx="60" ry="12" class="body"/>'+
+  L(160,14,160,44,'thin')+L(250,60,250,104,'rot')+T(226,40,'I_2')+T(48,140,'I_1')+
+  '<path d="M120,166 A40,8 0 0 0 200,166" class="rot"/>'+T(206,176,'ω_0')),
+'כיסא מסתובב וגלגל':()=>svg(
+  '<ellipse cx="160" cy="172" rx="56" ry="9" class="body2"/>'+
+  '<circle cx="160" cy="75" r="9" class="body"/>'+L(160,84,160,126)+L(160,126,148,164)+L(160,126,172,164)+L(160,94,128,44)+L(160,94,192,44)+
+  '<ellipse cx="160" cy="40" rx="34" ry="8" class="body"/>'+vec(214,48,214,12)+T(222,32,'L','v')+T(84,178,'I')),
+'מוט מתנדנד':()=>svg(
+  ceil(120,200,20)+L(160,26,160,184,'dash')+
+  '<g transform="rotate(20 160 26)"><rect x="155" y="26" width="10" height="140" class="body"/></g>'+
+  '<circle cx="160" cy="26" r="4" class="body"/><circle cx="160" cy="26" r="1.5" class="solid"/>'+
+  '<path d="M160,70 A44,44 0 0 1 145,67.3" class="thin"/>'+T(166,84,'θ')+T(102,112,'L')),
+'לוויין עובר מסלול':()=>svg(
+  '<circle cx="160" cy="95" r="45" class="dash"/><circle cx="160" cy="95" r="80" class="dash"/>'+
+  '<circle cx="160" cy="95" r="20" class="earth"/>'+T(160,100,'M','','middle')+
+  L(180,95,205,95,'thin')+'<circle cx="205" cy="95" r="5" class="body"/>'+T(184,86,'r_1')+
+  L(140,95,80,95,'thin')+'<circle cx="80" cy="95" r="5" class="ghost"/>'+T(98,86,'r_2')+T(214,90,'m')),
+'כוח שתלוי במקום':()=>{const Y=u=>160-(60+35*Math.sin(u/35)+0.15*u);let c=[],a=['40,160'];
+  for(let x=40;x<=284;x+=4){const p=x+','+Y(x-40).toFixed(1);c.push(p);if(x<=200)a.push(p);}a.push('200,160');
+  return svg('<polygon points="'+a.join(' ')+'" class="area"/>'+'<polyline points="'+c.join(' ')+'" class="curve"/>'+
+  L(40,160,302,160,'axis')+L(40,176,40,14,'axis')+T(296,178,'x')+T(20,24,'F')+L(200,155,200,165,'thin')+T(200,180,'x_1','','middle')+T(120,140,'A','','middle'));},
+'חוט מתלפף סביב עמוד':()=>svg(
+  '<path d="M250,77 C252,8 60,8 62,100 C64,170 190,160 196,98" class="dash"/>'+
+  '<circle cx="110" cy="95" r="18" class="body2"/>'+L(110,95,128,95,'thin')+T(114,122,'a')+
+  L(110,77,250,77,'str')+T(180,70,'L_0','','middle')+'<circle cx="250" cy="77" r="7" class="body"/>'+
+  vec(250,92,250,130)+T(258,118,'v_0','v')),
+'התנגשות בצומת':()=>svg(
+  '<rect x="0" y="78" width="320" height="44" class="road"/><rect x="138" y="0" width="44" height="190" class="road"/>'+
+  '<rect x="34" y="92" width="36" height="16" rx="3" class="body"/>'+T(52,86,'m_1','','middle')+vec(76,100,118,100)+T(92,94,'v_1','v')+
+  '<rect x="148" y="148" width="24" height="38" rx="3" class="body"/>'+T(186,174,'m_2')+vec(160,144,160,128)+T(130,140,'v_2','v')+
+  L(166,94,222,44,'rot')+T(230,44,'?')),
+'כוכב כפול':()=>svg(
+  '<circle cx="160" cy="95" r="40" class="dash"/><circle cx="160" cy="95" r="80" class="dash"/>'+
+  L(155,90,165,100,'ln')+L(165,90,155,100,'ln')+
+  '<circle cx="120" cy="95" r="13" class="body"/>'+T(120,100,'m_1','','middle')+'<circle cx="240" cy="95" r="8" class="body"/>'+T(254,112,'m_2')+
+  vec(120,112,120,146)+T(128,138,'v_1','v')+vec(240,85,240,40)+T(248,58,'v_2','v')),
+'חבילה על מסוע':()=>svg(
+  '<path d="M60,120 L260,120 A15,15 0 0 1 260,150 L60,150 A15,15 0 0 1 60,120 Z" class="ln"/>'+
+  '<circle cx="60" cy="135" r="11" class="body"/><circle cx="260" cy="135" r="11" class="body"/>'+
+  '<rect x="128" y="96" width="44" height="24" class="body"/>'+L(196,110,246,110,'rot')+T(216,102,'u')+T(84,110,'μ_k')),
+'חיפושית על דיסקה':()=>svg(
+  '<circle cx="150" cy="100" r="72" class="body2"/>'+'<circle cx="150" cy="100" r="3" class="solid"/>'+
+  L(150,100,222,100,'dash')+T(186,94,'R','','middle')+T(126,136,'I')+
+  '<ellipse cx="150" cy="28" rx="7" ry="4.5" class="solid"/>'+T(144,18,'m')+
+  '<path d="M168,30.3 A72,72 0 0 1 203,53" class="arcv"/>'),
+'מסלול עם קטע מחוספס':()=>{let hh='';for(let x=124;x<=200;x+=8)hh+=L(x,141,x-5,147,'thin');
+  return svg('<path d="M24,30 C64,30 80,140 120,140 L200,140 C240,140 262,60 304,60" class="ln"/>'+hh+
+  '<rect x="18" y="18" width="14" height="12" class="body"/>'+dim(8,32,8,138)+T(14,92,'h')+
+  dim(122,160,198,160)+T(160,178,'d','','middle')+T(160,130,'μ_k','','middle'));},
+'מוט חופשי על קרח':()=>svg(
+  '<rect x="0" y="0" width="320" height="190" class="water" opacity=".45"/>'+
+  '<rect x="180" y="24" width="12" height="140" class="body"/>'+T(204,98,'M')+
+  dim(212,26,212,162)+T(222,70,'L')+
+  '<circle cx="74" cy="154" r="9" class="body"/>'+T(70,138,'m')+vec(88,154,166,154)+T(118,144,'v','v'))
+};
+
+const HEB = ['א׳','ב׳','ג׳'];
+let order = S.map((_,i)=>i);
+let qs = [];       // flattened: {s, p}
+let cur = 0;
+let ans = {};      // key -> choice
+const sheet = document.getElementById('sheet');
+
+function build(){ qs=[]; order.forEach(si=>S[si].p.forEach((_,pi)=>qs.push({s:si,p:pi}))); }
+function key(q){return q.s+'-'+q.p}
+function grade(part, c){ return c===part.best?'best':(part.ok&&part.ok[c]?'ok':'bad'); }
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(s){
+  return esc(s).replace(/\$([^$]+)\$/g,(m,inner)=>{
+    const t=inner.replace(/_\{([^}]+)\}/g,'<sub>$1</sub>').replace(/_([0-9a-zA-Zα-ω])/g,'<sub>$1</sub>');
+    return '<span class="m" dir="ltr">'+t+'</span>';
+  });
+}
+function scoreNow(){
+  let sc=0,n=0;
+  qs.forEach(q=>{const a=ans[key(q)]; if(a){n++; const g=grade(S[q.s].p[q.p],a); sc+= g==='best'?1:g==='ok'?.5:0;}});
+  return {sc,n};
+}
+function fmtNum(x){return (Math.round(x*2)/2).toString().replace('.5','½').replace(/^0½$/,'½')}
+
+function progressHTML(){
+  return '<div class="progress" aria-hidden="true">'+qs.map((q,i)=>{
+    const a=ans[key(q)]; let c='';
+    if(a) c='r-'+grade(S[q.s].p[q.p],a); else if(i===cur) c='cur';
+    return '<span class="'+c+'"></span>';
+  }).join('')+'</div>';
+}
+
+function render(){
+  if(cur>=qs.length){ renderSummary(); return; }
+  jumpSel.value=String(order.indexOf(qs[cur].s));
+  const q=qs[cur], sc=S[q.s], part=sc.p[q.p], k=key(q), chosen=ans[k];
+  const scenNo=order.indexOf(q.s)+1;
+  const {sc:pts,n}=scoreNow();
+  let h=progressHTML();
+  h+='<div class="meta"><span>תרחיש '+scenNo+' מתוך '+S.length+'</span><span class="score">'+(n?('ניקוד: '+fmtNum(pts)+' / '+n):'')+'</span></div>';
+  h+='<h2 class="sc-title">'+sc.t+'</h2><div class="scen"><p class="sc-text">'+fmt(sc.x)+'</p>'+(FIG[sc.t]?'<figure class="fig">'+FIG[sc.t]()+'</figure>':'')+'</div>';
+  if(q.p>0){
+    h+='<div class="done-parts">';
+    for(let i=0;i<q.p;i++){ const pp=sc.p[i]; h+='<div class="done-part">חלק '+HEB[i]+': '+fmt(pp.q)+' <b class="c-'+pp.best+'" style="color:var(--c)">'+OPTS[pp.best].nm+'</b></div>'; }
+    h+='</div>';
+  }
+  h+='<div class="prompt">'+(sc.p.length>1?'<span class="part-label">חלק '+HEB[q.p]+' מתוך '+sc.p.length+'</span>':'<span class="part-label">השאלה</span>')+'<p>'+fmt(part.q)+'</p></div>';
+  h+='<div class="opts" role="group" aria-label="בחירת עיקרון">';
+  ORDER.forEach((o,i)=>{
+    let cls='opt c-'+o, mk='';
+    if(chosen){
+      if(o===part.best){cls+=' is-best';mk='הדרך המומלצת';}
+      else if(o===chosen){ const g=grade(part,o); cls+= g==='ok'?' is-ok':' is-bad'; mk= g==='ok'?'עובד, אבל ארוך':'הבחירה שלך'; }
+      else if(part.ok&&part.ok[o]){cls+=' dim';mk='';}
+      else cls+=' dim';
+    }
+    h+='<button type="button" class="'+cls+'" data-o="'+o+'" id="opt-'+o+'" '+(chosen?'disabled':'')+'><span class="k">'+(i+1)+'</span><span class="nm">'+OPTS[o].nm+'<span class="sb">'+OPTS[o].sb+'</span></span><span class="mk">'+mk+'</span></button>';
+  });
+  h+='</div>';
+  if(chosen){
+    const g=grade(part,chosen);
+    const V={best:'בחירה מצוינת',ok:'זה עובד, אבל יש דרך ישירה יותר',bad:'לא הפעם'}[g];
+    h+='<div class="fb '+g+'"><p class="verdict">'+V+'</p>';
+    if(g==='ok') h+='<p>'+fmt(part.ok[chosen])+'</p>';
+    if(g==='bad') h+='<p><span class="lbl">למה לא '+OPTS[chosen].nm+'?</span>'+fmt((part.w&&part.w[chosen])||GENERIC[chosen])+'</p>';
+    h+='<div class="'+(g==='best'?'':'rec')+'"><span class="lbl">'+(g==='best'?'למה זה מתאים':'הדרך המומלצת: ')+(g==='best'?'':'<span class="pill c-'+part.best+'">'+OPTS[part.best].nm+'</span>')+'</span><p>'+fmt(part.why)+'</p></div>';
+    h+='</div>';
+    h+='<div class="nav">'+(cur>0?'<button class="btn" type="button" id="prevBtn">הקודם</button>':'')+'<button class="btn primary" type="button" id="nextBtn">'+(cur===qs.length-1?'לסיכום':'הבא')+'</button></div>';
+  } else {
+    h+='<div class="nav">'+(cur>0?'<button class="btn" type="button" id="prevBtn">הקודם</button>':'')+'</div>';
+  }
+  h+='<p class="hint-keys">קיצורי מקלדת: <kbd>1</kbd>–<kbd>4</kbd> לבחירה, <kbd>Enter</kbd> להמשך.</p>';
+  sheet.innerHTML=h;
+  sheet.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.o)));
+  const nb=document.getElementById('nextBtn'); if(nb){nb.addEventListener('click',next); nb.focus({preventScroll:true});}
+  const pb=document.getElementById('prevBtn'); if(pb) pb.addEventListener('click',()=>{cur--;render();});
+}
+function choose(o){ const q=qs[cur]; if(ans[key(q)]) return; ans[key(q)]=o; render(); }
+function next(){ cur++; render(); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+
+function renderSummary(){
+  const {sc:pts}=scoreNow(); const total=qs.length;
+  const by={}; ORDER.forEach(o=>by[o]={n:0,s:0});
+  const misses=[];
+  qs.forEach(q=>{const part=S[q.s].p[q.p]; const a=ans[key(q)]; const g=a?grade(part,a):'bad'; by[part.best].n++; by[part.best].s+= g==='best'?1:g==='ok'?.5:0; if(g==='bad') misses.push({q,part,a});});
+  let h=progressHTML()+'<div class="sum"><h2>סיכום</h2><div class="big">'+fmtNum(pts)+' <small>/ '+total+'</small></div>';
+  h+='<p style="color:var(--ink-soft);max-width:60ch;margin:10px 0 0">נקודה מלאה על הדרך המומלצת, חצי נקודה על דרך שעובדת אבל ארוכה יותר.</p>';
+  h+='<div class="bars">';
+  ORDER.forEach(o=>{ const b=by[o]; if(!b.n) return; const pc=Math.round(100*b.s/b.n);
+    h+='<div class="bar-row c-'+o+'"><span>'+OPTS[o].nm+'</span><div class="bar"><i style="width:'+pc+'%"></i></div><span class="v">'+fmtNum(b.s)+' / '+b.n+'</span></div>'; });
+  h+='</div>';
+  if(misses.length){
+    h+='<h3 style="font-family:var(--font-display);font-size:1.25rem;margin:8px 0 0">כדאי לחזור על אלה</h3><ul class="review">';
+    misses.forEach(m=>{ const sc=S[m.q.s]; h+='<li><b>'+sc.t+(sc.p.length>1?' · חלק '+HEB[m.q.p]:'')+'</b>'+fmt(m.part.q)+'<br><span style="color:var(--ink-soft)">'+(m.a?'בחרת '+OPTS[m.a].nm+'. ':'')+'הדרך המומלצת: </span><span class="pill c-'+m.part.best+'">'+OPTS[m.part.best].nm+'</span></li>'; });
+    h+='</ul>';
+  } else h+='<p>כל הבחירות היו נכונות. מצוין.</p>';
+  h+='<div class="nav"><button class="btn" type="button" id="againShuf">שוב, בסדר אקראי</button><button class="btn primary" type="button" id="againBtn">שוב מההתחלה</button></div></div>';
+  sheet.innerHTML=h;
+  document.getElementById('againBtn').addEventListener('click',()=>restart(false));
+  document.getElementById('againShuf').addEventListener('click',()=>restart(true));
+}
+function restart(shuf){
+  order=S.map((_,i)=>i);
+  if(shuf){ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }
+  ans={}; cur=0; build(); fillJump(); render(); window.scrollTo({top:0});
+}
+const jumpSel=document.getElementById('jumpSel');
+function fillJump(){ jumpSel.innerHTML=order.map((si,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(S[si].t)+'</option>').join(''); }
+jumpSel.addEventListener('change',()=>{
+  const si=order[+jumpSel.value]; const i=qs.findIndex(q=>q.s===si&&q.p===0);
+  if(i>=0){ cur=i; render(); window.scrollTo({top:0}); }
+});
+document.getElementById('shuffleBtn').addEventListener('click',()=>restart(true));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(cur>=qs.length) return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=ORDER.length&&!ans[key(qs[cur])]){ choose(ORDER[n-1]); e.preventDefault(); }
+  else if(e.key==='Enter'&&ans[key(qs[cur])]&&!(e.target.tagName==='BUTTON'&&e.target.id!=='nextBtn')){ next(); e.preventDefault(); }
+});
+if(matchMedia('(max-width:919px)').matches) document.getElementById('guide').open=false;
+build(); fillJump(); render();
+})();
+</script>
+
+</body></html>
