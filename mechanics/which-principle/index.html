@@ -1085,9 +1085,9 @@ function progressHTML(){
 
 function render(){
   if(cur>=qs.length){ renderSummary(); return; }
-  jumpSel.value=String(order.indexOf(qs[cur].s));
+  jumpSel.value=String(qs[cur].s);
   const q=qs[cur], sc=S[q.s], part=sc.p[q.p], k=key(q), chosen=ans[k];
-  const scenNo=order.indexOf(q.s)+1;
+  const scenNo=q.s+1;
   const {sc:pts,n}=scoreNow();
   let h=progressHTML();
   h+='<div class="meta"><span>תרחיש '+scenNo+' מתוך '+S.length+'</span><span class="score">'+(n?('ניקוד: '+fmtNum(pts)+' / '+n):'')+'</span></div>';
@@ -1158,9 +1158,9 @@ function restart(shuf){
   ans={}; cur=0; build(); fillJump(); render(); window.scrollTo({top:0});
 }
 const jumpSel=document.getElementById('jumpSel');
-function fillJump(){ jumpSel.innerHTML=order.map((si,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(S[si].t)+'</option>').join(''); }
+function fillJump(){ jumpSel.innerHTML=S.map((sc,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(sc.t)+'</option>').join(''); }
 jumpSel.addEventListener('change',()=>{
-  const si=order[+jumpSel.value]; const i=qs.findIndex(q=>q.s===si&&q.p===0);
+  const si=+jumpSel.value; const i=qs.findIndex(q=>q.s===si&&q.p===0);
   if(i>=0){ cur=i; render(); window.scrollTo({top:0}); }
 });
 document.getElementById('shuffleBtn').addEventListener('click',()=>restart(true));
