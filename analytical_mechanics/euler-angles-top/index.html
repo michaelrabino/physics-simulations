@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זוויות אוילר: ספין, פרצסיה ונוטציה</title>
+<meta name="claude:search" content="סימולציה תלת־ממדית אינטראקטיבית בעברית של זוויות אוילר במוסכמת z-x-z ושל סביבון סימטרי כבד. בונים את שלושת הסיבובים צעד אחר צעד, מפעילים ספין, פרצסיה ונוטציה כל אחת לבד או יחד, ואז מריצים סביבון ורואים כיצד קצבי הזוויות הם ספין, פרצסיה ונוטציה, עם מסלול קצה הציר על כדור (גלים, חודים, לולאות) וגרפים של θ(t) ו־φ̇(t). דומה לדף הדגמה של קורס מכניקה אנליטית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: a calm physics-textbook plate, precise and quiet
+   IDEA: the illustrated plate of a gyroscope in a mechanics text, but alive
+   PICTURE: the 3D top itself with its three angles drawn as coloured sectors
+   COLOUR and TYPE: white paper / night ink; phi prussian, theta carmine, psi ochre; Frank Ruhl Libre + Assistant
+   LAYOUT: figure large on the right, controls column on the left, theory below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#596170,#9aa3b2);--line:light-dark(#e2e5eb,#262b35);--soft:light-dark(#f4f6f9,#171b22);--phi:light-dark(#0b4f8a,#5aa2e6);--th:light-dark(#c1121f,#f0616b);--psi:light-dark(#a35f00,#f0a33a);--om:light-dark(#5b2a86,#b88be0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.05em}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--phi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:12px}.top>div{max-width:1240px;margin:auto}
+.top h1{font-size:clamp(30px,4.4vw,48px)}
+.top p{color:var(--mut);margin:.5em 0 0;max-width:68ch}
+.f{font-weight:700}.c1{color:var(--phi)}.c2{color:var(--th)}.c3{color:var(--psi)}.c4{color:var(--om)}
+</style>
+<header class="band top"><div>
+<h1>זוויות אוילר: ספין, פרצסיה ונוטציה</h1>
+<p>שלוש זוויות קובעות את מצבו של גוף קשיח סביב נקודה קבועה. בלשונית הראשונה בונים אותן סיבוב אחר סיבוב; בשנייה מריצים סביבון כבד ורואים שהקצבים <span class="f c1">φ̇</span>, <span class="f c2">θ̇</span>, <span class="f c3">ψ̇</span> הם בדיוק הפרצסיה, הנוטציה והספין.</p>
+</div></header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);max-width:1240px;margin:auto;padding-top:8px}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(340px,64vh,640px);background:var(--soft);border-radius:14px;overflow:hidden;touch-action:none;cursor:grab}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;font:600 14px/1 Assistant,sans-serif;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 0 3px var(--soft),0 0 3px var(--soft)}
+.lab.big{font:700 18px/1 "Frank Ruhl Libre",serif}
+.legend{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.hint{position:absolute;inset-inline-end:12px;top:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:520px){.strips{grid-template-columns:minmax(0,1fr)}}
+.strip{background:var(--soft);border-radius:10px;padding:8px 10px 4px}
+.strip .sl{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.strip .sl span{font-variant-numeric:tabular-nums;color:var(--mut);direction:ltr}
+.strip canvas{width:100%;height:78px;display:block}
+</style>
+<main class="band wrap">
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-selected="false">1 · בניית הזוויות</button>
+  <button role="tab" id="t2" aria-selected="true">2 · שלוש התנועות</button>
+  <button role="tab" id="t3" aria-selected="false">3 · סביבון כבד</button>
+</div>
+<section>
+  <div class="fig" id="fig">
+    <canvas id="c"></canvas>
+    <div id="labs"></div>
+    <div class="hint">גררו כדי לסובב את המבט</div>
+    <div class="legend" id="legend">
+      <span><i style="background:var(--phi)"></i>φ סביב Z</span>
+      <span><i style="background:var(--th)"></i>θ סביב N</span>
+      <span><i style="background:var(--psi)"></i>ψ סביב z′</span>
+      <span id="legOm" hidden><i style="background:var(--ink)"></i>ω = סכום החצים</span>
+    </div>
+  </div>
+  <p class="note" id="m1note" hidden style="margin:10px 0 0">בלשונית הזו הגוף עומד במקום. התנועה עצמה מוצגת בלשוניות 2 ו־3.</p>
+  <div class="strips" id="strips" hidden>
+    <div class="strip"><div class="sl"><b class="c2">θ(t) נוטציה</b><span id="s0"></span></div><canvas></canvas></div>
+    <div class="strip"><div class="sl"><b class="c1">φ̇(t) פרצסיה</b><span id="s1"></span></div><canvas></canvas></div>
+    <div class="strip"><div class="sl"><b class="c3">ψ̇(t) ספין</b><span id="s2"></span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<style>
+.panel{display:flex;flex-direction:column;gap:14px}
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:none;border-radius:9px;min-height:46px;font-weight:600;font-size:16px;cursor:pointer;color:var(--mut);padding:4px 6px;line-height:1.2}
+@media(max-width:520px){.tabs button{font-size:14px}}
+.mv{display:grid;gap:4px}
+.tog{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);cursor:pointer;min-height:44px;font-size:15px;color:var(--mut)}
+.tog b{font-family:"Frank Ruhl Libre",serif;font-size:19px;display:block}
+.tog::after{content:"כבוי";float:inline-end;margin-top:-26px;font-size:14px;color:var(--mut)}
+.tog[aria-pressed=true]{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.tog[aria-pressed=true]::after{content:"פועל ●";font-weight:700;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+.panel p{margin:0}.note{color:var(--mut);font-size:15px}
+.rg{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.2em;align-items:center;gap:8px;font-size:15px}
+.rg input[type=range]{width:100%;height:32px;accent-color:var(--ink);direction:ltr}
+.rg output{font-variant-numeric:tabular-nums;text-align:left;direction:ltr;white-space:nowrap}
+.rg.p1 input{accent-color:var(--phi)}.rg.p2 input{accent-color:var(--th)}.rg.p3 input{accent-color:var(--psi)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:background .25s,border-color .25s}
+.steps li.act{background:var(--soft);border-color:var(--ink)}
+.steps b{font-family:"Frank Ruhl Libre",serif;font-size:18px}
+.steps .rg{margin-top:6px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.chk label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.ro div{display:flex;justify-content:space-between;gap:8px}
+.ro span:last-child{font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.kind{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.kind strong{font-family:"Frank Ruhl Libre",serif;font-size:19px;display:block}
+h2.ph{font-size:22px}
+</style>
+<aside class="panel">
+  <div id="p1" class="panel" hidden>
+    <p class="note">מוסכמת z-x-z: שלושה סיבובים זה אחר זה. כל זווית נמדדת סביב ציר אחר.</p>
+    <ol class="steps" id="steps">
+      <li><b class="c1">1. φ</b> – סיבוב סביב <b>Z</b> הקבוע. ציר x עובר לקו הצמתים <b class="c2">N</b>.
+        <div class="rg p1"><span>φ</span><input type="range" id="a0" min="0" max="360" step="1" value="40"><output id="o0"></output></div></li>
+      <li><b class="c2">2. θ</b> – סיבוב סביב קו הצמתים <b class="c2">N</b>. ציר z נוטה ל־<b>z′</b>; θ היא הזווית בין Z ל־z′.
+        <div class="rg p2"><span>θ</span><input type="range" id="a1" min="0" max="180" step="1" value="35"><output id="o1"></output></div></li>
+      <li><b class="c3">3. ψ</b> – סיבוב סביב <b>z′</b>, ציר הסימטריה של הגוף. N עובר ל־x′.
+        <div class="rg p3"><span>ψ</span><input type="range" id="a2" min="0" max="360" step="1" value="60"><output id="o2"></output></div></li>
+    </ol>
+    <div class="btns"><button class="btn pri" id="demo">הדגמה צעד אחר צעד</button><button class="btn" id="zero">איפוס לאפס</button></div>
+    <p class="note">קו הצמתים N הוא החיתוך של המישור XY הקבוע עם המישור x′y′ של הגוף. הוא מאונך גם ל־Z וגם ל־z′.</p>
+    <div class="ro" id="ro1"></div>
+  </div>
+
+  <div id="p2" class="panel">
+    <p class="note">כאן כל זווית פשוט משתנה בקצב שבוחרים, בלי דינמיקה. הפעילו כל תנועה לבד, ואז את שלושתן יחד. המסלול של קצה הציר מתאפס בכל שינוי.</p>
+    <div class="mv">
+      <button class="tog" id="kS" aria-pressed="false"><b class="c3">ספין · ψ̇</b> הגוף מסתובב סביב ציר הסימטריה שלו z′ (שימו לב לגזרה הכתומה)</button>
+      <div class="rg p3"><span>ψ̇ ‏[rad/s]</span><input type="range" id="kps" min="0" max="12" step="0.1"><output id="kpsv"></output></div>
+    </div>
+    <div class="mv">
+      <button class="tog" id="kP" aria-pressed="false"><b class="c1">פרצסיה · φ̇</b> ציר הגוף מסתובב סביב האנך Z ומשרטט חרוט</button>
+      <div class="rg p1"><span>φ̇ ‏[rad/s]</span><input type="range" id="kph" min="0" max="3" step="0.05"><output id="kphv"></output></div>
+    </div>
+    <div class="mv">
+      <button class="tog" id="kN" aria-pressed="true"><b class="c2">נוטציה · θ̇</b> הזווית θ בין הציר לאנך מתנודדת: הציר "מהנהן"</button>
+      <div class="rg p2"><span>משרעת Δθ</span><input type="range" id="kA" min="0" max="30" step="1"><output id="kAv"></output></div>
+      <div class="rg p2"><span>תדירות ‏[rad/s]</span><input type="range" id="kW" min="0.5" max="8" step="0.1"><output id="kWv"></output></div>
+    </div>
+    <div class="rg p2"><span>θ ממוצעת</span><input type="range" id="kT" min="10" max="80" step="1"><output id="kTv"></output></div>
+    <div class="btns"><button class="btn pri" id="kAll">שלושתן יחד</button><button class="btn" id="kNone">עצירת הכול</button></div>
+    <div class="chk">
+      <label><input type="checkbox" id="kTr" checked>מסלול קצה הציר</label>
+      <label><input type="checkbox" id="kOm" checked>חצי ω</label>
+      <label><input type="checkbox" id="kAn">קשתות הזוויות</label>
+    </div>
+    <div class="ro" id="ro3"></div>
+  </div>
+
+  <div id="p3" class="panel" hidden>
+    <div class="btns"><button class="btn pri" id="run">עצירה</button><button class="btn" id="rst">התחלה מחדש</button></div>
+    <div>
+      <p class="note" style="margin-bottom:6px">מצבי פתיחה (הציר משוחרר עם θ̇₀ = 0):</p>
+      <div class="btns" id="presets">
+        <button class="btn" data-p="steady">פרצסיה אחידה</button>
+        <button class="btn" data-p="waves">גלים</button>
+        <button class="btn on" data-p="cusps">חודים</button>
+        <button class="btn" data-p="loops">לולאות</button>
+        <button class="btn" data-p="free">ללא כבידה</button>
+      </div>
+    </div>
+    <div class="kind" id="kind"></div>
+    <div class="rg p3"><span>ω₃ ספין</span><input type="range" id="w3" min="2" max="20" step="0.1"><output id="w3v"></output></div>
+    <div class="rg p2"><span>θ₀ התחלתי</span><input type="range" id="th0" min="10" max="110" step="1"><output id="th0v"></output></div>
+    <div class="rg p1"><span>φ̇₀ התחלתי</span><input type="range" id="pd0" min="-4" max="4" step="0.01"><output id="pd0v"></output></div>
+    <div class="rg"><span>Mgl כבידה</span><input type="range" id="mgl" min="0" max="3" step="0.05"><output id="mglv"></output></div>
+    <div class="rg"><span>I₃ / I₁</span><input type="range" id="i3" min="0.2" max="1.5" step="0.05"><output id="i3v"></output></div>
+    <div class="rg"><span>מהירות הצגה</span><input type="range" id="spd" min="0.1" max="3" step="0.1"><output id="spdv"></output></div>
+    <div class="chk">
+      <label><input type="checkbox" id="cTr" checked>מסלול קצה הציר</label>
+      <label><input type="checkbox" id="cOm" checked>פירוק ω לשלושה קצבים</label>
+      <label><input type="checkbox" id="cAn">קשתות הזוויות</label>
+    </div>
+    <div class="ro" id="ro2"></div>
+    <p class="note">יחידות חסרות ממד: I₁ = 1, אורך הציר l = 1. החצים מוגדלים פי 0.12 ליחידת rad/s.</p>
+  </div>
+</aside>
+</main>
+
+<style>
+.theory>div{max-width:1240px;margin:auto;border-top:1px solid var(--line);padding-top:clamp(20px,3vw,36px)}
+.theory h2{font-size:clamp(26px,3vw,34px);margin-bottom:.4em}
+.theory h3{font-size:22px;margin:1.4em 0 .4em}
+.theory p{max-width:72ch;margin:.5em 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:1em 0}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border-radius:12px;padding:14px 16px;background:var(--soft);border-top:4px solid}
+.card h3{margin:0 0 .3em;font-size:24px}
+.card p{margin:.3em 0;font-size:15.5px}
+.m{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:6px 0;max-width:100%}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band theory"><div>
+<h2>מה הקצבים של הזוויות אומרים</h2>
+<div class="cards">
+  <div class="card" style="border-color:var(--phi)"><h3 class="c1">φ̇ — פרצסיה</h3><p>φ היא סיבוב סביב האנך הקבוע Z. כש־φ משתנה, ציר הסימטריה של הגוף מסתובב סביב האנך ומשרטט חרוט.</p></div>
+  <div class="card" style="border-color:var(--th)"><h3 class="c2">θ̇ — נוטציה</h3><p>θ היא הזווית בין Z לבין ציר הגוף z′, והסיבוב שלה הוא סביב קו הצמתים N. כש־θ מתנודדת, הציר "מהנהן" למעלה ולמטה תוך כדי הפרצסיה.</p></div>
+  <div class="card" style="border-color:var(--psi)"><h3 class="c3">ψ̇ — ספין</h3><p>ψ היא סיבוב סביב ציר הסימטריה z′ של הגוף עצמו. הקצב שלה הוא הסחרור של הגוף סביב הציר שלו.</p></div>
+</div>
+
+<div class="cols">
+<div>
+<h3>המהירות הזוויתית</h3>
+<p>כל קצב הוא סיבוב סביב הציר של אותה זווית, ולכן:</p>
+<div class="m">$$\vec\omega=\dot\phi\,\hat Z+\dot\theta\,\hat N+\dot\psi\,\hat z'$$</div>
+<p>שלושת הצירים אינם מאונכים זה לזה, ולכן \(\dot\phi,\dot\theta,\dot\psi\) אינם הרכיבים של \(\vec\omega\). ברכיבים לאורך צירי הגוף:</p>
+<div class="m">$$\begin{aligned}\omega_1&=\dot\phi\sin\theta\sin\psi+\dot\theta\cos\psi\\ \omega_2&=\dot\phi\sin\theta\cos\psi-\dot\theta\sin\psi\\ \omega_3&=\dot\psi+\dot\phi\cos\theta\end{aligned}$$</div>
+<p>הסיבוב סביב ציר הסימטריה הוא \(\omega_3=\dot\psi+\dot\phi\cos\theta\), ולא \(\dot\psi\) לבדו: גם הפרצסיה תורמת לו. רואים את זה היטב במצב "ללא כבידה".</p>
+</div>
+<div>
+<h3>הסביבון הסימטרי הכבד</h3>
+<div class="m">$$L=\tfrac12 I_1\left(\dot\theta^2+\dot\phi^2\sin^2\theta\right)+\tfrac12 I_3\left(\dot\psi+\dot\phi\cos\theta\right)^2-Mgl\cos\theta$$</div>
+<p>φ ו־ψ הן קואורדינטות ציקליות, ולכן התנעים הצמודים להן נשמרים:</p>
+<div class="m">$$p_\psi=I_3\omega_3,\qquad p_\phi=I_1\dot\phi\sin^2\theta+p_\psi\cos\theta\;\;\Rightarrow\;\;\dot\phi=\frac{p_\phi-p_\psi\cos\theta}{I_1\sin^2\theta}$$</div>
+<p>כלומר, קצב הפרצסיה נקבע בכל רגע לפי θ. הזווית θ עצמה נעה בפוטנציאל אפקטיבי:</p>
+<div class="m">$$E'=\tfrac12 I_1\dot\theta^2+U_{\rm eff}(\theta),\qquad U_{\rm eff}=\frac{(p_\phi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+Mgl\cos\theta$$</div>
+</div>
+</div>
+
+<h3>נוטציה וצורת המסלול</h3>
+<p>הנוטציה היא התנודה של θ בבור של \(U_{\rm eff}\), בין שתי נקודות החזרה \(\theta_1\) ו־\(\theta_2\). צורת המסלול של קצה הציר נקבעת לפי הסימן של \(\dot\phi\), שמתאפס כאשר \(\cos\theta=p_\phi/p_\psi\): אם \(\dot\phi\) אינו מחליף סימן בתחום, מתקבלים <b>גלים</b>. אם הוא מתאפס בדיוק בנקודת חזרה, מתקבלים <b>חודים</b>, וזה מה שקורה כשמשחררים סביבון מסתובב בלי מהירות פרצסיה התחלתית. אם הוא מחליף סימן בתוך התחום, מתקבלות <b>לולאות</b>.</p>
+<p>בסביבון מהיר (\(I_3\omega_3\) גדול) הנוטציה מהירה וקטנה והפרצסיה איטית:</p>
+<div class="m">$$\dot\phi_{\rm slow}\approx\frac{Mgl}{I_3\omega_3},\qquad \omega_{\rm nut}\approx\frac{I_3\omega_3}{I_1},\qquad \theta_2-\theta_1\approx\frac{2I_1Mgl\sin\theta_0}{(I_3\omega_3)^2}$$</div>
+<p>לכן בסביבון אמיתי שמסתובב מהר רואים כמעט רק פרצסיה. נסו להגדיל את ω₃ במצב "חודים" ולראות איך החודים מצטופפים ומתכווצים.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.theory'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script>
+{
+const $=s=>document.querySelector(s), D=Math.PI/180, sin=Math.sin, cos=Math.cos;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const EX=V(1,0,0),EY=V(0,1,0),EZ=V(0,0,1);
+const fig=$('#fig');
+if(typeof THREE==='undefined'){fig.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:40% 10% auto;text-align:center">ספריית התלת־ממד לא נטענה. נסו לרענן את הדף.</p>');throw new Error('three.js missing')}
+
+/* ---------- scene ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,1,0.05,60);cam.up.set(0,0,1);
+const orb={az:-0.62,el:0.36,r:4.6},tgt=V(0,0,0.22);
+function placeCam(){const ce=cos(orb.el);cam.position.set(tgt.x+orb.r*ce*cos(orb.az),tgt.y+orb.r*ce*sin(orb.az),tgt.z+orb.r*sin(orb.el));cam.lookAt(tgt)}
+scene.add(new THREE.HemisphereLight(0xffffff,0x5d6675,0.95));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(2,-3,5);scene.add(dl);
+
+const COL={phi:0x2f7fd0,th:0xe0394a,psi:0xe39a1d};
+function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.1})}
+function makeArrow(c,r=.022,hl=.13,hr=.055){const g=new THREE.Group(),m=mat(c);const sh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,12),m),hd=new THREE.Mesh(new THREE.ConeGeometry(hr,hl,18),m);g.add(sh,hd);g.userData={sh,hd,hl,m};return g}
+function setArrow(a,dir,L){if(!(L>0.025)){a.visible=false;return}a.visible=true;a.quaternion.setFromUnitVectors(EY,dir.clone().normalize());const u=a.userData,h=Math.min(u.hl,L*.5),s=L-h,k=h/u.hl;u.sh.scale.y=Math.max(s,1e-3);u.sh.position.y=s/2;u.hd.scale.set(k,k,k);u.hd.position.y=s+h/2}
+
+// fixed axes
+const fixedAx=[EX,EY,EZ].map(e=>{const a=makeArrow(0x8a919c,.008,.09,.032);setArrow(a,e,1.32);scene.add(a);return a});
+// stand
+const stand=new THREE.Group();
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.09,.34,32),mat(0x9aa1ab));cone.rotation.x=Math.PI/2;cone.position.z=-.17;
+const base=new THREE.Mesh(new THREE.CylinderGeometry(.32,.34,.04,48),mat(0xb5bbc4));base.rotation.x=Math.PI/2;base.position.z=-.36;
+stand.add(cone,base);scene.add(stand);
+
+// body: the top + body axes
+const body=new THREE.Group();scene.add(body);
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1,16),mat(0x4a5361));rod.rotation.x=Math.PI/2;rod.position.z=.5;body.add(rod);
+const tip=new THREE.Mesh(new THREE.SphereGeometry(.035,20,14),mat(0x4a5361));tip.position.z=1;body.add(tip);
+const NS=10,W=2*Math.PI/NS;
+for(let i=0;i<NS;i++){const g=new THREE.CylinderGeometry(.36,.36,.07,12,1,false,Math.PI/2-W/2+i*W,W);g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,mat(i===0?COL.psi:(i%2?0x3b4452:0xdfe3ea)));m.position.z=.62;body.add(m)}
+const bAx=[EX,EY,EZ].map((e,i)=>{const a=makeArrow(0x3a4250,.012,.1,.04);setArrow(a,e,i===2?1.32:1.05);body.add(a);return a});
+
+// line of nodes
+const nG=new THREE.Group();scene.add(nG);
+const nGeo=new THREE.BufferGeometry().setFromPoints([V(-1.25,0,0),V(1.25,0,0)]);
+const nLine=new THREE.Line(nGeo,new THREE.LineDashedMaterial({color:COL.th,dashSize:.06,gapSize:.04}));nLine.computeLineDistances();nG.add(nLine);
+
+// arcs (line + translucent sector)
+function mkArc(c){const n=65;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const ln=new THREE.Line(lg,new THREE.LineBasicMaterial({color:c}));
+ const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(new Float32Array((n+1)*3),3));const idx=[];for(let i=1;i<n;i++)idx.push(0,i,i+1);fg.setIndex(idx);
+ const fan=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));const g=new THREE.Group();g.add(ln,fan);scene.add(g);return {g,ln,fan,n}}
+function setArc(A,u,v,a,r){const p=A.ln.geometry.attributes.position.array,q=A.fan.geometry.attributes.position.array;for(let i=0;i<A.n;i++){const t=a*i/(A.n-1),cs=cos(t)*r,sn=sin(t)*r;for(let k=0;k<3;k++){const val=u.getComponent(k)*cs+v.getComponent(k)*sn;p[i*3+k]=val;q[(i+1)*3+k]=val}}
+ A.ln.geometry.attributes.position.needsUpdate=true;A.fan.geometry.attributes.position.needsUpdate=true;A.ln.geometry.computeBoundingSphere();A.fan.geometry.computeBoundingSphere()}
+const arcs={phi:mkArc(COL.phi),th:mkArc(COL.th),psi:mkArc(COL.psi)};
+
+// omega arrows
+const om={phi:makeArrow(COL.phi,.026,.14,.06),th:makeArrow(COL.th,.026,.14,.06),psi:makeArrow(COL.psi,.026,.14,.06),w:makeArrow(0x10131a,.034,.17,.075)};
+Object.values(om).forEach(a=>{a.visible=false;scene.add(a)});
+
+// trace + sphere
+const NT=9000,trBuf=new Float32Array(NT*3);let trN=0;
+const trGeo=new THREE.BufferGeometry();trGeo.setAttribute('position',new THREE.BufferAttribute(trBuf,3));trGeo.setDrawRange(0,0);
+const trMat=new THREE.LineBasicMaterial({color:0x7a3fc0});const trace=new THREE.Line(trGeo,trMat);trace.frustumCulled=false;scene.add(trace);
+const sph=new THREE.Mesh(new THREE.SphereGeometry(1,36,18),new THREE.MeshBasicMaterial({color:0x8a919c,wireframe:true,transparent:true,opacity:.09}));scene.add(sph);
+
+// labels
+const labs={};
+function lab(k,txt,color,big){const e=document.createElement('div');e.className='lab'+(big?' big':'');e.textContent=txt;e.style.color=color;$('#labs').appendChild(e);labs[k]=e}
+lab('X','X','var(--mut)');lab('Y','Y','var(--mut)');lab('Z','Z','var(--mut)');
+lab('x','x′','var(--ink)');lab('y','y′','var(--ink)');lab('z','z′','var(--ink)');lab('N','N','var(--th)');
+lab('phi','φ','var(--phi)',1);lab('th','θ','var(--th)',1);lab('psi','ψ','var(--psi)',1);
+lab('wphi','φ̇','var(--phi)',1);lab('wth','θ̇','var(--th)',1);lab('wpsi','ψ̇','var(--psi)',1);lab('ww','ω','var(--ink)',1);
+const pv=new THREE.Vector3();
+function place(k,v){const e=labs[k];if(!v){e.style.display='none';return}pv.copy(v).project(cam);if(pv.z>1){e.style.display='none';return}e.style.display='';e.style.transform=`translate(${(pv.x+1)/2*fig.clientWidth}px,${(1-pv.y)/2*fig.clientHeight}px) translate(-50%,-50%)`}
+
+function theme(){const t=document.documentElement.dataset.theme,dark=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ om.w.userData.m.color.setHex(dark?0xe8eaef:0x10131a);trMat.color.setHex(dark?0xb88be0:0x6a2fb0);bAx.forEach(a=>a.userData.m.color.setHex(dark?0xc8ced8:0x3a4250))}
+theme();const themeObs=new MutationObserver(theme);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',theme);
+
+/* ---------- orbit ---------- */
+const ptr=new Map();let pinch=0;
+fig.addEventListener('pointerdown',e=>{fig.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+fig.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;
+ if(ptr.size===1){orb.az-=(e.clientX-p.x)*.008;orb.el=Math.max(-1.2,Math.min(1.45,orb.el+(e.clientY-p.y)*.008))}
+ p.x=e.clientX;p.y=e.clientY;
+ if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)orb.r=Math.max(2.4,Math.min(9,orb.r*pinch/d));pinch=d}});
+const up=e=>{ptr.delete(e.pointerId);pinch=0};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('wheel',e=>{e.preventDefault();orb.r=Math.max(2.4,Math.min(9,orb.r*Math.exp(e.deltaY*.001)))},{passive:false});
+
+function resize(){const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+ orb.r=Math.max(orb.r,w<480?5.6:4.6);cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(fig);
+
+/* ---------- pose + geometry drawing ---------- */
+const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qc=new THREE.Quaternion();
+const mod=a=>((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+let showAngles=false;
+function pose(phi,th,psi){
+ qa.setFromAxisAngle(EZ,phi);qb.setFromAxisAngle(EX,th);qc.setFromAxisAngle(EZ,psi);
+ body.quaternion.copy(qa).multiply(qb).multiply(qc);nG.rotation.z=phi;
+ const N=V(cos(phi),sin(phi),0),zp=V(sin(th)*sin(phi),-sin(th)*cos(phi),cos(th));
+ const xp=EX.clone().applyQuaternion(body.quaternion),yp=EY.clone().applyQuaternion(body.quaternion);
+ const vis=showAngles;[arcs.phi.g,arcs.th.g,arcs.psi.g,nG].forEach(o=>o.visible=vis);
+ if(vis){const pm=mod(phi),sm=mod(psi);
+  setArc(arcs.phi,EX,EY,pm,.5);setArc(arcs.th,EZ,N.clone().cross(EZ),th,.6);setArc(arcs.psi,N,zp.clone().cross(N),sm,.34);
+  place('phi',EX.clone().multiplyScalar(cos(pm/2)).add(EY.clone().multiplyScalar(sin(pm/2))).multiplyScalar(.62));
+  const v2=N.clone().cross(EZ);place('th',EZ.clone().multiplyScalar(cos(th/2)).add(v2.multiplyScalar(sin(th/2))).multiplyScalar(.74));
+  const v3=zp.clone().cross(N);place('psi',N.clone().multiplyScalar(cos(sm/2)).add(v3.multiplyScalar(sin(sm/2))).multiplyScalar(.46));
+  place('N',N.clone().multiplyScalar(1.36));
+ }else['phi','th','psi','N'].forEach(k=>place(k,null));
+ place('X',V(1.45,0,0));place('Y',V(0,1.45,0));place('Z',V(0,0,1.45));
+ place('x',xp.clone().multiplyScalar(1.17));place('y',yp.clone().multiplyScalar(1.17));place('z',zp.clone().multiplyScalar(1.45));
+ return {N,zp}}
+
+/* ---------- mode 1: building the angles ---------- */
+const ang=[40*D,35*D,60*D];let disp=ang.slice(),demo=null,mode=1;
+const stepsLi=[...document.querySelectorAll('#steps li')];
+function out1(){for(let i=0;i<3;i++){$('#o'+i).textContent=Math.round(ang[i]/D)+'°'}}
+for(let i=0;i<3;i++)$('#a'+i).addEventListener('input',e=>{ang[i]=+e.target.value*D;demo=null;disp=ang.slice();stepsLi.forEach(l=>l.classList.remove('act'));stepsLi[i].classList.add('act');out1()});
+$('#demo').addEventListener('click',()=>{demo={t:0}});
+$('#zero').addEventListener('click',()=>{demo=null;for(let i=0;i<3;i++){ang[i]=0;$('#a'+i).value=0}disp=[0,0,0];out1()});
+function ro1(){const [p,t,s]=disp;$('#ro1').innerHTML=
+ `<div><span>φ</span><span>${(p/D).toFixed(0)}°</span></div><div><span>θ</span><span>${(t/D).toFixed(0)}°</span></div><div><span>ψ</span><span>${(s/D).toFixed(0)}°</span></div>`+
+ `<div><span>z′</span><span>(${(sin(t)*sin(p)).toFixed(2)}, ${(-sin(t)*cos(p)).toFixed(2)}, ${cos(t).toFixed(2)})</span></div>`}
+out1();
+
+/* ---------- mode 3: heavy symmetric top ---------- */
+const P={w3:6,th0:60*D,pd0:0,mgl:1,i3:.5,I1:1,spd:1};
+let C,S,hist=[],running=true,showTr=true,showOm=true;
+const ui={w3:['w3',v=>v.toFixed(1)],th0:['th0',v=>Math.round(v/D)+'°'],pd0:['pd0',v=>v.toFixed(2)],mgl:['mgl',v=>v.toFixed(2)],i3:['i3',v=>v.toFixed(2)],spd:['spd',v=>v.toFixed(1)+'×']};
+function syncUI(){for(const k in ui){const [id,f]=ui[k];$('#'+id).value=k==='th0'?P[k]/D:P[k];$('#'+id+'v').textContent=f(P[k])}}
+function steady(){const pp=P.i3*P.w3,d=pp*pp-4*P.I1*P.mgl*cos(P.th0);return d<0?NaN:2*P.mgl/(pp+Math.sqrt(d))}
+function init(){const pp=P.i3*P.w3;C={pp,pf:P.I1*P.pd0*sin(P.th0)**2+pp*cos(P.th0)};S=[P.th0,0,0,0];simT=0;hist=[];trN=0;trGeo.setDrawRange(0,0);classify()}
+let simT=0;
+function rates(th){const s=sin(th),c=cos(th),phd=(C.pf-C.pp*c)/(P.I1*s*s);return [phd,C.pp/P.i3-phd*c]}
+function der(y){const s=sin(y[0]),c=cos(y[0]),[phd,psd]=rates(y[0]);return [y[1],(P.I1*phd*phd*s*c-C.pp*phd*s+P.mgl*s)/P.I1,phd,psd]}
+function rk4(h){const y=S,k1=der(y),y2=y.map((v,i)=>v+h/2*k1[i]),k2=der(y2),y3=y.map((v,i)=>v+h/2*k2[i]),k3=der(y3),y4=y.map((v,i)=>v+h*k3[i]),k4=der(y4);
+ S=y.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));if(S[0]<1e-3){S[0]=1e-3;S[1]=Math.abs(S[1])}simT+=h}
+function energy(){const [phd]=rates(S[0]);return .5*P.I1*(S[1]**2+phd*phd*sin(S[0])**2)+.5*C.pp*C.pp/P.i3+P.mgl*cos(S[0])}
+function Ueff(t){const s=sin(t);return (C.pf-C.pp*cos(t))**2/(2*P.I1*s*s)+P.mgl*cos(t)}
+function turn(dir){const E=Ueff(P.th0),g=t=>E-Ueff(t);let t=P.th0+1e-4*dir;if(g(t)<0)return P.th0;
+ while(t>.002&&t<Math.PI-.002){const n=t+.002*dir;if(g(n)<0){let lo=t,hi=n;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(g(m)>=0)lo=m;else hi=m}return lo}t=n}return t}
+let T1=0,T2=0;
+function classify(){const a=turn(-1),b=turn(1);T1=Math.min(a,b);T2=Math.max(a,b);let k,d;
+ const u=C.pf/C.pp,c1=cos(T1),c2=cos(T2),st=steady();
+ if(T2-T1<.3*D){k='פרצסיה אחידה';d='θ קבועה: אין נוטציה. φ̇ קבוע, והקצה נע על מעגל.'}
+ else if(Math.abs(u-c1)<2e-3||Math.abs(u-c2)<2e-3){k='חודים';d='φ̇ מתאפס בדיוק בנקודת החזרה העליונה: הקצה נעצר לרגע ונופל.'}
+ else if(u<c1&&u>c2){k='לולאות';d='φ̇ מחליף סימן בתוך תחום הנוטציה: הציר נע לסירוגין קדימה ואחורה.'}
+ else{k='גלים';d='φ̇ שומר על סימנו לאורך כל הנוטציה: הקצה מתנודד בלי לעצור.'}
+ const rng=T2-T1<.3*D?'':`<br>נוטציה בין θ₁ = ${(T1/D).toFixed(1)}° ל־θ₂ = ${(T2/D).toFixed(1)}°`;
+ const warn=P.mgl>0&&isNaN(st)?'<br>הספין איטי מדי: אין פתרון של פרצסיה אחידה בזווית זו.':'';
+ $('#kind').innerHTML=`<strong>${k}</strong>${d}${rng}${warn}`}
+function preset(n){Object.assign(P,{w3:6,th0:60*D,mgl:1,i3:.5});const st=steady();
+ P.pd0={steady:st,waves:.5*st,cusps:0,loops:-st}[n];
+ if(n==='free'){P.mgl=0;P.th0=30*D;P.pd0=P.i3*P.w3/(P.I1*cos(P.th0))}
+ document.querySelectorAll('#presets .btn').forEach(b=>b.classList.toggle('on',b.dataset.p===n));syncUI();init()}
+document.querySelectorAll('#presets .btn').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.p)));
+for(const k in ui){const [id,f]=ui[k];$('#'+id).addEventListener('input',e=>{P[k]=k==='th0'?+e.target.value*D:+e.target.value;$('#'+id+'v').textContent=f(P[k]);
+ if(k!=='spd'){document.querySelectorAll('#presets .btn').forEach(b=>b.classList.remove('on'));init()}})}
+$('#run').addEventListener('click',()=>{running=!running;$('#run').textContent=running?'עצירה':'הפעלה'});
+$('#rst').addEventListener('click',()=>{init();running=true;$('#run').textContent='עצירה'});
+$('#cTr').addEventListener('change',e=>showTr=e.target.checked);
+$('#cOm').addEventListener('change',e=>showOm=e.target.checked);
+$('#cAn').addEventListener('change',e=>{if(mode===3)showAngles=e.target.checked});
+syncUI();init();
+
+/* strips */
+const strips=[...document.querySelectorAll('#strips canvas')];
+const sCol=['--th','--phi','--psi'];
+function drawStrips(){const cs=getComputedStyle(document.documentElement);
+ strips.forEach((cv,j)=>{const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(cv.width!==w*dp){cv.width=w*dp;cv.height=h*dp}
+  const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);if(hist.length<2)return;
+  const vals=hist.map(r=>r[j+1]);let lo=Math.min(...vals),hi=Math.max(...vals);if(j===1){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+  const pad=Math.max((hi-lo)*.15,j===0?1:.05);lo-=pad;hi+=pad;const t0=hist[0][0],span=Math.max(10,hist[hist.length-1][0]-t0);
+  const X=t=>(t-t0)/span*w,Y=v=>h-4-(v-lo)/(hi-lo)*(h-8);
+  x.strokeStyle=cs.getPropertyValue('--line');x.setLineDash([4,4]);x.lineWidth=1;if(lo<0&&hi>0){x.beginPath();x.moveTo(0,Y(0));x.lineTo(w,Y(0));x.stroke()}x.setLineDash([]);
+  x.strokeStyle=cs.getPropertyValue(sCol[j]);x.lineWidth=1.8;x.beginPath();hist.forEach((r,i)=>{const px=X(r[0]),py=Y(r[j+1]);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})}
+
+function ro2(){const [phd,psd]=rates(S[0]);
+ $('#s0').textContent=(S[0]/D).toFixed(1)+'°';$('#s1').textContent=phd.toFixed(2);$('#s2').textContent=psd.toFixed(2);
+ const pp=C.pp,f=v=>v.toFixed(2);
+ $('#ro2').innerHTML=`<div><span class="c2">θ̇ נוטציה</span><span>${f(S[1])}</span></div><div><span class="c1">φ̇ פרצסיה</span><span>${f(phd)}</span></div>`+
+ `<div><span class="c3">ψ̇ ספין</span><span>${f(psd)}</span></div><div><span>ω₃ = ψ̇ + φ̇cosθ</span><span>${f(psd+phd*cos(S[0]))}</span></div>`+
+ `<div><span>Mgl / I₃ω₃</span><span>${P.mgl?f(P.mgl/pp):'—'}</span></div><div><span>I₃ω₃ / I₁</span><span>${f(pp/P.I1)}</span></div>`+
+ `<div><span>אנרגיה E</span><span>${energy().toFixed(4)}</span></div><div><span>זמן t</span><span>${simT.toFixed(1)}</span></div>`}
+
+/* ---------- mode 2: the three motions, one at a time ---------- */
+const K={on:{s:true,p:true,n:true},psd:5,phd:.8,A:12*D,W:3,th0:40*D,phi:0,psi:0,tau:0,tr:true,om:true,an:false};
+const togs={s:$('#kS'),p:$('#kP'),n:$('#kN')};
+function clearTrace(){trN=0;trGeo.setDrawRange(0,0)}
+function pushTrace(v){if(trN>=NT){trBuf.copyWithin(0,3);trN=NT-1}trBuf[trN*3]=v.x;trBuf[trN*3+1]=v.y;trBuf[trN*3+2]=v.z;trN++;trGeo.setDrawRange(0,trN);trGeo.attributes.position.needsUpdate=true}
+function syncTogs(){for(const k in togs)togs[k].setAttribute('aria-pressed',K.on[k])}
+for(const k in togs)togs[k].addEventListener('click',()=>{K.on[k]=!K.on[k];syncTogs();clearTrace()});
+$('#kAll').addEventListener('click',()=>{K.on={s:true,p:true,n:true};syncTogs();clearTrace()});
+$('#kNone').addEventListener('click',()=>{K.on={s:false,p:false,n:false};syncTogs()});
+const kui={psd:['kps',v=>v.toFixed(1),1],phd:['kph',v=>v.toFixed(2),1],A:['kA',v=>Math.round(v/D)+'°',D],W:['kW',v=>v.toFixed(1),1],th0:['kT',v=>Math.round(v/D)+'°',D]};
+for(const k in kui){const [id,f,u]=kui[k],el=$('#'+id);el.value=K[k]/u;$('#'+id+'v').textContent=f(K[k]);
+ el.addEventListener('input',()=>{K[k]=+el.value*u;$('#'+id+'v').textContent=f(K[k]);clearTrace()})}
+$('#kTr').addEventListener('change',e=>K.tr=e.target.checked);
+$('#kOm').addEventListener('change',e=>K.om=e.target.checked);
+$('#kAn').addEventListener('change',e=>{K.an=e.target.checked;if(mode===2)showAngles=K.an});
+syncTogs();
+
+function drawOm(show,N,zp,phd,thd,psd){const k=.12;
+ if(show){const a=EZ.clone().multiplyScalar(phd),b=N.clone().multiplyScalar(thd),c=zp.clone().multiplyScalar(psd),w=a.clone().add(b).add(c);
+  [[om.phi,a,'wphi'],[om.th,b,'wth'],[om.psi,c,'wpsi'],[om.w,w,'ww']].forEach(([ar,v,l])=>{const L=v.length()*k;setArrow(ar,v,L);place(l,L>.08?v.clone().multiplyScalar(k).add(v.clone().normalize().multiplyScalar(.12)):null)})}
+ else{Object.values(om).forEach(a=>a.visible=false);['wphi','wth','wpsi','ww'].forEach(k=>place(k,null))}}
+
+function ro3(th,phd,thd,psd){const f=v=>v.toFixed(2);
+ $('#ro3').innerHTML=`<div><span class="c3">ψ̇ ספין</span><span>${f(psd)}</span></div><div><span class="c1">φ̇ פרצסיה</span><span>${f(phd)}</span></div>`+
+ `<div><span class="c2">θ̇ נוטציה</span><span>${f(thd)}</span></div><div><span class="c2">θ</span><span>${(th/D).toFixed(1)}°</span></div>`+
+ `<div><span>ω₃ = ψ̇ + φ̇cosθ</span><span>${f(psd+phd*cos(th))}</span></div><div><span>|ω|</span><span>${f(Math.sqrt(phd*phd+thd*thd+psd*psd+2*phd*psd*cos(th)))}</span></div>`}
+
+/* ---------- tabs ---------- */
+function setMode(m){mode=m;[1,2,3].forEach(i=>{$('#t'+i).setAttribute('aria-selected',m===i);$('#p'+i).hidden=m!==i});
+ $('#strips').hidden=m!==3;$('#legOm').hidden=m===1;$('#m1note').hidden=m!==1;clearTrace();
+ showAngles=m===1||(m===2?K.an:$('#cAn').checked);if(m===3){init();running=true;$('#run').textContent='עצירה'}}
+[1,2,3].forEach(i=>$('#t'+i).addEventListener('click',()=>setMode(i)));
+
+/* ---------- loop ---------- */
+let last=performance.now(),ui2=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(mode===1){
+  if(demo){demo.t+=dt;const seg=1.6,k=Math.floor(demo.t/seg),f=Math.min(1,(demo.t-k*seg)/1.25),e=f<.5?2*f*f:1-(-2*f+2)**2/2;
+   disp=ang.map((a,i)=>i<k?a:i===k?a*e:0);stepsLi.forEach((l,i)=>l.classList.toggle('act',i===k));if(k>=3){demo=null;disp=ang.slice()}}
+  pose(disp[0],disp[1],disp[2]);ro1();
+  drawOm(false);trace.visible=false;sph.visible=false;
+ }else if(mode===2){
+  if(K.on.p)K.phi+=K.phd*dt;if(K.on.s)K.psi+=K.psd*dt;if(K.on.n)K.tau+=dt;
+  const th=K.th0+K.A*sin(K.W*K.tau),phd=K.on.p?K.phd:0,psd=K.on.s?K.psd:0,thd=K.on.n?K.A*K.W*cos(K.W*K.tau):0;
+  const {N,zp}=pose(K.phi,th,K.psi);
+  if(K.on.p||K.on.n)pushTrace(zp);trace.visible=K.tr;sph.visible=K.tr;
+  drawOm(K.om,N,zp,phd,thd,psd);
+  if((ui2+=dt)>.12){ui2=0;ro3(th,phd,thd,psd)}
+ }else{
+  if(running){const tot=dt*P.spd,n=Math.max(1,Math.ceil(tot/.002)),h=tot/n;for(let i=0;i<n;i++)rk4(h);
+   hist.push([simT,S[0]/D,...rates(S[0])]);while(hist.length&&hist[0][0]<simT-12)hist.shift();}
+  const {N,zp}=pose(S[2],S[0],S[3]);
+  if(running)pushTrace(zp);
+  trace.visible=showTr;sph.visible=showTr;
+  const [phd,psd]=rates(S[0]);drawOm(showOm,N,zp,phd,S[1],psd);
+  if((ui2+=dt)>.12){ui2=0;ro2();drawStrips()}
+ }
+ placeCam();R.render(scene,cam);requestAnimationFrame(frame)}
+setMode(2);
+resize();placeCam();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
