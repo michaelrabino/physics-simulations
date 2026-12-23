@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מהחלקה לגלגול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: short header, scenario tabs, then (track, close-up + v/ωR graph, time bar) beside a side panel; stacks below 900px */
+:root{
+  --paper:#eef1f4; --panel:#fbfcfd; --stage:#fdfeff; --ink:#18232f; --muted:#5a6876; --line:#d3dae1;
+  --grid:#e3e8ee; --axis:#9aa7b4; --accent:#1b4a72; --accent-ink:#ffffff;
+  --c-free:#6f7e8e; --c-lin:#2c5fae; --c-quad:#c56f14; --c-drag:#0f8475; --c-mg:#18232f; --c-vel:#7845a6;
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-math:'STIX Two Text','Cambria Math','Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f141a; --panel:#161d25; --stage:#121920; --ink:#e3e9ef; --muted:#93a0ad; --line:#2a3542;
+    --grid:#1c2630; --axis:#4f5d6b; --accent:#8bb8e0; --accent-ink:#0f141a;
+    --c-free:#9aa8b6; --c-lin:#79a3ee; --c-quad:#efa04e; --c-drag:#3cc6b2; --c-mg:#e3e9ef; --c-vel:#b98ce6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f141a; --panel:#161d25; --stage:#121920; --ink:#e3e9ef; --muted:#93a0ad; --line:#2a3542;
+  --grid:#1c2630; --axis:#4f5d6b; --accent:#8bb8e0; --accent-ink:#0f141a;
+  --c-free:#9aa8b6; --c-lin:#79a3ee; --c-quad:#efa04e; --c-drag:#3cc6b2; --c-mg:#e3e9ef; --c-vel:#b98ce6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-block:22px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+.m{font-family:var(--f-math);font-style:normal;unicode-bidi:isolate;direction:ltr}
+header.top{display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.3rem);margin:0;line-height:1.15;text-wrap:balance}
+.lede{margin:0;max-width:70ch;color:var(--muted)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:3px;border-radius:2px;display:inline-block;flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.viz{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+@media (max-width:700px){.viz{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:8px 10px 6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.cv{height:450px;position:relative}
+@media (max-width:700px){#closeBox{height:340px} #graphBox{height:300px}}
+.cv canvas{display:block;width:100%;height:100%}
+#graphBox{cursor:ew-resize;touch-action:none}
+.timebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.play{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:7px 16px;cursor:pointer;min-width:84px}
+.timebar input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--accent)}
+.tval{font-family:var(--f-body);font-variant-numeric:tabular-nums;min-width:6.5em;direction:ltr;text-align:left}
+select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:1.3rem;margin:0;line-height:1.2}
+.card h3{font-size:.95rem;margin:0;color:var(--muted);font-weight:600}
+.src{font-size:.85rem;color:var(--muted);margin-top:-6px}
+.eq{display:flex;flex-direction:column;gap:4px}
+.eq div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.eq .lbl{font-size:.85rem;color:var(--muted);min-width:4.5em}
+.eq .m{font-size:1.08rem}
+.note{margin:0;font-size:.95rem}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.prow label{font-weight:600}
+.prow .unit{color:var(--muted);font-weight:400;font-size:.85rem}
+.prow output{font-family:var(--f-body);font-variant-numeric:tabular-nums;direction:ltr}
+.prow input{grid-column:1 / -1;width:100%;accent-color:var(--accent)}
+.derived{display:flex;flex-direction:column;gap:2px;font-size:.92rem;border-top:1px solid var(--line);padding-top:8px}
+.derived .m{font-size:1.02rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{font-weight:600;font-size:.82rem;color:var(--muted);text-align:left;padding:0 0 6px;vertical-align:bottom}
+th:first-child{text-align:right}
+th .hd{display:inline-block;border-bottom:3px solid currentColor;padding-bottom:2px;line-height:1.25}
+td{padding:5px 0;border-top:1px solid var(--line);vertical-align:middle}
+tr.sep td{border-top:2px solid var(--line)}
+td.n{font-family:var(--f-body);font-variant-numeric:tabular-nums;direction:ltr;text-align:left;white-space:nowrap;padding-inline-start:8px}
+td .m{font-size:1.04rem}
+.dim{color:var(--muted);font-size:.8rem}
+
+#trackBox{height:150px}
+#closeBox,#graphBox{height:350px}
+.two #trackBox{height:230px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.82rem;border:0;background:var(--panel);color:var(--ink);padding:4px 9px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.prow select,.timebar select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.tval{direction:rtl}
+.ebar{display:flex;height:18px;border-radius:5px;overflow:hidden;border:1px solid var(--line);direction:ltr}
+.ebar i{display:block;height:100%}
+.ekey{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.85rem}
+.ekey span{display:inline-flex;align-items:center;gap:5px}
+.sq{width:11px;height:11px;border-radius:3px;display:inline-block}
+.erow{display:flex;flex-direction:column;gap:3px;font-size:.85rem}
+details summary{cursor:pointer;font-weight:600}
+details p>.m:only-child{white-space:nowrap;display:inline-block}
+details .m{font-size:1.04rem}
+details p{margin:8px 0 0}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="top">
+    <h1>מהחלקה לגלגול</h1>
+    <p class="lede">גוף נזרק על משטח אופקי מחוספס ומתחיל בהחלקה. החיכוך משנה גם את מהירות מרכז המסה וגם את קצב הסיבוב, עד שמתקיים <span class="m">v = ωR</span> ומתחיל גלגול ללא החלקה. שנו את הפרמטרים וגלו מה קובע את המהירות הסופית, ומה לא משפיע עליה.</p>
+    <div class="key">
+      <span><i class="sw" style="background:var(--c-lin)"></i>הזזה: מהירות מרכז המסה <span class="m">v</span></span>
+      <span><i class="sw" style="background:var(--c-quad)"></i>סיבוב: <span class="m">ωR</span></span>
+      <span><i class="sw" style="background:var(--c-vel)"></i>המהירות הכוללת של נקודה בגוף</span>
+      <span><i class="sw" style="background:var(--c-drag)"></i>כוח החיכוך</span>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main class="grid">
+    <section class="col">
+      <div class="panel">
+        <div class="cap"><span id="trackCap"></span></div>
+        <div class="cv" id="trackBox"><canvas id="track" role="img" aria-label="הגוף נע לאורך המשטח"></canvas></div>
+      </div>
+      <div class="viz">
+        <div class="panel">
+          <div class="cap"><span>מבט מקרוב</span><span class="seg" id="seg" role="group" aria-label="אילו מהירויות להציג"></span></div>
+          <div class="cv" id="closeBox"><canvas id="close" role="img" aria-label="חצי המהירות על היקף הגוף"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="cap"><span id="graphCap"></span><span class="legend" id="legend"></span></div>
+          <div class="cv" id="graphBox"><canvas id="graph" role="img" aria-label="גרף של v ושל ωR כפונקציה של הזמן"></canvas></div>
+        </div>
+      </div>
+      <div class="timebar">
+        <button class="play" id="play" type="button">הפעל</button>
+        <input type="range" id="time" dir="ltr" min="0" max="1000" step="1" value="0" aria-label="זמן">
+        <span class="tval" id="tval"></span>
+        <label class="dim" for="speed">מהירות הצגה</label>
+        <select id="speed"><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option></select>
+      </div>
+    </section>
+    <aside class="col">
+      <div class="card">
+        <h2 id="scName"></h2>
+        <p class="note" id="scNote"></p>
+        <details><summary>למה המהירות הסופית לא תלויה בחיכוך?</summary>
+          <p>נחשב תנע זוויתי ביחס לנקודה קבועה על המשטח. קו הפעולה של החיכוך עובר דרכה, והמומנטים של המשקל והנורמל מבטלים זה את זה. לכן התנע הזוויתי נשמר לאורך כל התנועה:</p>
+          <p><span class="m">mvR + Iω = const</span></p>
+          <p>נציב <span class="m">I = βmR²</span>, ובגלגול הטהור <span class="m">ωR = v<sub>f</sub></span>:</p>
+          <p><span class="m">v<sub>f</sub> = (v<sub>0</sub> + βω<sub>0</sub>R) / (1 + β)</span></p>
+          <p>מקדם החיכוך לא מופיע בתוצאה. הוא מופיע רק בזמן ההחלקה:</p>
+          <p><span class="m">t<sub>s</sub> = β|v<sub>0</sub> − ω<sub>0</sub>R| / [(1 + β)μ<sub>k</sub>g]</span></p>
+        </details>
+      </div>
+      <div class="card">
+        <h3>פרמטרים</h3>
+        <div id="params" class="col" style="gap:10px"></div>
+        <div class="derived" id="derived"></div>
+      </div>
+      <div class="card">
+        <h3>ערכים ברגע הנוכחי</h3>
+        <table id="readout"></table>
+      </div>
+      <div class="card">
+        <h3>לאן הולכת האנרגיה?</h3>
+        <div id="energy" class="col" style="gap:8px"></div>
+        <div class="ekey">
+          <span><i class="sq" style="background:var(--c-lin)"></i>הזזה</span>
+          <span><i class="sq" style="background:var(--c-quad)"></i>סיבוב</span>
+          <span><i class="sq" style="background:var(--c-free)"></i>חום</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const g=9.8, R=0.11;                       // m/s², m
+
+/* ---------- model ----------
+   v>0 to the right, ω>0 clockwise (so rolling to the right means v = ωR); w stands for ωR.
+   While slipping, friction opposes the contact-point velocity s = v − ωR. */
+const SHAPES={
+  ball:{name:'כדור מלא',beta:2/5,I:'2/5',vf:'5/7'},
+  shell:{name:'כדור חלול (קליפה דקה)',beta:2/3,I:'2/3',vf:'3/5'},
+  cyl:{name:'גליל מלא',beta:1/2,I:'1/2',vf:'2/3'},
+  hoop:{name:'חישוק',beta:1,I:'1',vf:'1/2'}
+};
+function motion(v0,w0,mu,beta){
+  const s0=v0-w0, sg=Math.sign(s0), a=-sg*mu*g, aw=sg*mu*g/beta;
+  const ts=Math.abs(s0)*beta/((1+beta)*mu*g), vf=(v0+beta*w0)/(1+beta);
+  const xs=v0*ts+a*ts*ts/2, ps=(w0*ts+aw*ts*ts/2)/R;
+  return {v0,w0,mu,beta,ts,vf,xs,sg,
+    slipping:t=>t<ts-1e-9,
+    v:t=>t<ts?v0+a*t:vf, w:t=>t<ts?w0+aw*t:vf,
+    x:t=>t<ts?v0*t+a*t*t/2:xs+vf*(t-ts),
+    phi:t=>t<ts?(w0*t+aw*t*t/2)/R:ps+vf/R*(t-ts),
+    K:t=>{const E0=v0*v0+beta*w0*w0, v=t<ts?v0+a*t:vf, w=t<ts?w0+aw*t:vf;
+      const tr=v*v/E0, ro=beta*w*w/E0; return {tr,ro,q:Math.max(0,1-tr-ro)};}};
+}
+const pV={k:'v0',label:'v₀',unit:"מ'/ש'",min:1,max:6,step:0.1};
+const pMu=(k,l,def)=>({k,label:l,unit:'מקדם חיכוך קינטי',min:0.1,max:0.6,step:0.01,def});
+const MODES={
+  throw:{tab:'זריקה בלי סיבוב',
+    note:'הגוף נזרק ללא סיבוב. החיכוך פועל נגד ההחלקה: הוא מאט את מרכז המסה, והמומנט שלו מגביר את הסיבוב. כשהקווים <span class="m">v</span> ו־<span class="m">ωR</span> נפגשים, נקודת המגע במנוחה רגעית, החיכוך מתאפס והמהירות נשארת קבועה. שנו את <span class="m">μ<sub>k</sub></span> ובדקו מה קורה למהירות הסופית.',
+    params:[{...pV,def:4},pMu('mu','μ_k',0.2)],
+    cases:p=>[[p.v0,0,p.mu]]},
+  two:{tab:'שני משטחים',
+    note:'שני גופים זהים נזרקים באותה מהירות על משטחים שונים. על המשטח המחוספס יותר הגלגול הטהור מתחיל מוקדם יותר, אבל שני הגופים מגיעים לאותה מהירות סופית, ואותו חלק מהאנרגיה הופך לחום.',
+    params:[{...pV,def:4},pMu('mu1','μ₁',0.35),pMu('mu2','μ₂',0.15)],
+    cases:p=>[[p.v0,0,p.mu1],[p.v0,0,p.mu2]]},
+  spin:{tab:'עם סיבוב התחלתי',
+    note:'עכשיו לגוף יש גם סיבוב התחלתי. ערך חיובי של <span class="m">ω<sub>0</sub>R</span> הוא סיבוב בכיוון הגלגול, וערך שלילי הוא סיבוב לאחור. בסיבוב לאחור חזק מספיק הגוף נעצר וחוזר אל הזורק. ואם <span class="m">ω<sub>0</sub>R &gt; v<sub>0</sub></span>, החיכוך פועל קדימה והגוף דווקא מאיץ.',
+    params:[{...pV,def:3},{k:'w0',label:'ω₀R',unit:"מ'/ש'",min:-12,max:12,step:0.1,def:-10},pMu('mu','μ_k',0.3)],
+    cases:p=>[[p.v0,p.w0,p.mu]]}
+};
+const ORDER=['throw','two','spin'];
+const P={}; for(const id of ORDER){P[id]={}; for(const d of MODES[id].params)P[id][d.k]=d.def;}
+const S={mode:'throw',shape:'ball',u:0,playing:false,speed:1,show:'sum'};
+let M=null;
+
+/* ---------- formatting ---------- */
+function fmt(x,d){d=d===undefined?2:d; if(Math.abs(x)<0.5*10**-d)x=0; return x.toFixed(d).replace('-','−');}
+const sub=l=>l.replace(/_(\w+)/,'<sub>$1</sub>');
+const uV=" מ'/ש'";
+
+/* ---------- UI ---------- */
+function buildTabs(){
+  for(const id of ORDER){
+    const b=document.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab-'+id;b.textContent=MODES[id].tab;
+    b.addEventListener('click',()=>{if(location.hash!=='#'+id)location.hash=id;else setMode(id);});
+    $('#tabs').appendChild(b);
+  }
+  for(const [k,t] of [['tr','הזזה'],['ro','סיבוב'],['sum','סכום'],['all','פירוק']]){
+    const b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-pressed',String(k===S.show));
+    b.addEventListener('click',()=>{S.show=k;[...$('#seg').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();});
+    $('#seg').appendChild(b);
+  }
+}
+function buildParams(){
+  const box=$('#params'); box.innerHTML='';
+  const sr=document.createElement('div'); sr.className='prow';
+  sr.innerHTML='<label for="shape">צורת הגוף</label><select id="shape">'+Object.entries(SHAPES).map(([k,s])=>'<option value="'+k+'"'+(k===S.shape?' selected':'')+'>'+s.name+'</option>').join('')+'</select>';
+  sr.querySelector('select').addEventListener('change',e=>{S.shape=e.target.value;keepPhase();});
+  box.appendChild(sr);
+  for(const d of MODES[S.mode].params){
+    const id='p-'+d.k,row=document.createElement('div'); row.className='prow';
+    const show=v=>fmt(v,d.step<0.1?2:1);
+    row.innerHTML='<label for="'+id+'"><span class="m">'+sub(d.label)+'</span> <span class="unit">'+d.unit+'</span></label><output for="'+id+'">'+show(P[S.mode][d.k])+'</output>'+
+      '<input type="range" dir="ltr" id="'+id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+P[S.mode][d.k]+'">';
+    const inp=row.querySelector('input'),out=row.querySelector('output');
+    inp.addEventListener('input',()=>{P[S.mode][d.k]=+inp.value;out.textContent=show(+inp.value);keepPhase();});
+    box.appendChild(row);
+  }
+}
+function keepPhase(){recompute();render();}
+function recompute(){
+  const sh=SHAPES[S.shape];
+  const cs=MODES[S.mode].cases(P[S.mode]).map(c=>motion(c[0],c[1],c[2],sh.beta));
+  const T=Math.max(0.6,1.55*Math.max(...cs.map(c=>c.ts)));
+  let lo=0,hi=0,vlo=0,vhi=0;
+  for(const c of cs)for(let i=0;i<=200;i++){const t=T*i/200;lo=Math.min(lo,c.x(t));hi=Math.max(hi,c.x(t));vlo=Math.min(vlo,c.v(t),c.w(t));vhi=Math.max(vhi,c.v(t),c.w(t));}
+  M={cs,T,lo,hi,vlo:vlo<0?vlo*1.12:0,vhi:vhi*1.15,vref:Math.max(...cs.map(c=>Math.max(Math.abs(c.v0),Math.abs(c.w0)))),sh};
+  const two=S.mode==='two', c=cs[0], names=two?['μ₁','μ₂']:[''];
+  let d='<div><span class="m">I = '+(sh.I==='1'?'':'('+sh.I+')')+'mR²</span>, <span class="m">R = '+R+'</span> מ\'</div>';
+  d+= S.mode==='spin' ? '<div>מהירות סופית: <span class="m">v<sub>f</sub> = '+fmt(c.vf)+'</span>'+uV+'</div>'
+     : '<div>מהירות סופית: <span class="m">v<sub>f</sub> = ('+sh.vf+')v<sub>0</sub> = '+fmt(c.vf)+'</span>'+uV+'</div>';
+  cs.forEach((q,i)=>{d+='<div>'+(two?'<span class="m">'+names[i]+'</span>: ':'')+'ההחלקה נמשכת <span class="m">t<sub>s</sub> = '+fmt(q.ts)+'</span> ש\', '+(S.mode==='spin'?'ובסופה <span class="m">x = ':'לאורך <span class="m">')+fmt(q.xs)+'</span> מ\'</div>';});
+  if(S.mode==='spin'){
+    const s=Math.abs(c.v0-c.w0)<1e-9?'הגוף מתגלגל ללא החלקה מההתחלה, ולכן אין חיכוך.':
+      c.w0>c.v0?'הסיבוב מהיר מדי: החיכוך פועל קדימה והגוף מאיץ.':
+      Math.abs(c.vf)<5e-3?'הגוף נעצר לגמרי: ההזזה והסיבוב מתאפסים יחד.':
+      c.vf<0?'הגוף נעצר, משנה כיוון ומתגלגל חזרה.':'הגוף מאט וממשיך להתגלגל קדימה.';
+    d+='<div><b>'+s+'</b></div>';
+  }
+  $('#derived').innerHTML=d;
+  const hd=two?'<thead><tr><th></th>'+names.map(n=>'<th><span class="m">'+n+'</span></th>').join('')+'</tr></thead>':'';
+  const rows=[['<span class="m">x</span> <span class="dim">(מ\')</span>'],['<span class="m">v</span> <span class="dim">(מ\'/ש\')</span>'],['<span class="m">ωR</span> <span class="dim">(מ\'/ש\')</span>'],['נקודת המגע: <span class="m">v − ωR</span>'],['מצב']];
+  $('#readout').innerHTML=hd+'<tbody>'+rows.map((r,i)=>'<tr><td>'+r[0]+'</td>'+cs.map((_,j)=>'<td class="n" id="o-'+i+'-'+j+'"></td>').join('')+'</tr>').join('')+'</tbody>';
+  $('#energy').innerHTML=cs.map((_,j)=>'<div class="erow">'+(two?'<span class="m">'+names[j]+'</span>':'')+'<div class="ebar"><i id="e-tr-'+j+'" style="background:var(--c-lin)"></i><i id="e-ro-'+j+'" style="background:var(--c-quad)"></i><i id="e-q-'+j+'" style="background:var(--c-free)"></i></div><span id="e-t-'+j+'"></span></div>').join('');
+  $('#legend').innerHTML='<span><i class="sw" style="background:var(--c-lin)"></i><span class="m">v</span></span><span><i class="sw" style="background:var(--c-quad)"></i><span class="m">ωR</span></span>'+(two?'<span>רציף: <span class="m">μ₁</span></span><span>מקווקו: <span class="m">μ₂</span></span>':'');
+  $('#graphCap').innerHTML="מהירות (מ'/ש') לפי הזמן <span class=\"m\">t</span> (ש')";
+  $('#trackCap').innerHTML="המיקום לאורך המשטח (מ') · הפס הכתום מסמן את קטע ההחלקה · הגוף מצויר מוגדל";
+}
+function setMode(id){
+  if(!MODES[id])id='throw';
+  S.mode=id; stop();
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.id==='tab-'+id)));
+  $('#wrap').classList.toggle('two',id==='two');
+  $('#scName').textContent=MODES[id].tab; $('#scNote').innerHTML=MODES[id].note;
+  buildParams(); recompute(); S.u=0.22; resize();
+}
+
+/* ---------- canvas ---------- */
+let C={};
+function readColors(){const cs=getComputedStyle(document.documentElement),q=n=>cs.getPropertyValue(n).trim();
+  C={stage:q('--stage'),panel:q('--panel'),ink:q('--ink'),muted:q('--muted'),grid:q('--grid'),axis:q('--axis'),line:q('--line'),v:q('--c-lin'),w:q('--c-quad'),sum:q('--c-vel'),f:q('--c-drag')};}
+const cv={}; for(const k of ['track','close','graph']){const c=$('#'+k);cv[k]={c,x:c.getContext('2d'),w:0,h:0};}
+function resize(){for(const k in cv){const o=cv[k],r=o.c.getBoundingClientRect(),d=window.devicePixelRatio||1;o.w=r.width;o.h=r.height;o.c.width=Math.max(1,Math.round(r.width*d));o.c.height=Math.max(1,Math.round(r.height*d));o.x.setTransform(d,0,0,d,0,0);}render();}
+const line=(x,a,b,c,d,col,w,dash)=>{x.save();x.strokeStyle=col;x.lineWidth=w||1;x.lineCap=dash?'butt':'round';if(dash)x.setLineDash(dash);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.restore();};
+function arrow(x,x1,y1,x2,y2,col,w){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2.5)return;
+  const ux=dx/L,uy=dy/L,hs=Math.min(5+w*1.7,L*0.6),hw=hs*0.55;
+  line(x,x1,y1,x2-ux*hs*0.8,y2-uy*hs*0.8,col,w);
+  x.fillStyle=col;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-ux*hs-uy*hw,y2-uy*hs+ux*hw);x.lineTo(x2-ux*hs+uy*hw,y2-uy*hs-ux*hw);x.closePath();x.fill();
+}
+function text(x,s,px,py,col,o){
+  o=o||{};const heb=/[֐-׿]/.test(s),z=o.size||13;
+  x.save();x.direction=heb?'rtl':'ltr';x.textAlign=o.align||'center';x.textBaseline='middle';
+  const fam=o.math?"'STIX Two Text','Cambria Math',serif":"system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+  x.lineJoin='round';x.lineWidth=4;x.strokeStyle=C.stage;x.fillStyle=col;
+  const m=o.math&&s.match(/^(.*?)_(\w+)(.*)$/);
+  if(!m){x.font=(o.bold?'600 ':'')+z+'px '+fam;x.strokeText(s,px,py);x.fillText(s,px,py);}
+  else{ const F=[(o.bold?'600 ':'')+z+'px '+fam,(o.bold?'600 ':'')+Math.round(z*.72)+'px '+fam],parts=[[m[1],0],[m[2],1],[m[3],0]];
+    const ws=parts.map(p=>{x.font=F[p[1]];return x.measureText(p[0]).width;}),W=ws[0]+ws[1]+ws[2];
+    let q=o.align==='left'?px:o.align==='right'?px-W:px-W/2; x.textAlign='left';
+    for(const stroke of [1,0]){let qq=q;parts.forEach((p,i)=>{x.font=F[p[1]];const yy=py+(p[1]?z*.3:0);stroke?x.strokeText(p[0],qq,yy):x.fillText(p[0],qq,yy);qq+=ws[i];});} }
+  x.restore();
+}
+function step(span,n){const r=span/n,e=10**Math.floor(Math.log10(r)),f=r/e;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*e;}
+function body(x,cx,cy,r,phi,alpha){
+  x.save();x.globalAlpha=alpha===undefined?1:alpha;x.translate(cx,cy);x.rotate(phi);
+  const ring=S.shape==='hoop'||S.shape==='shell';
+  x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=C.stage;x.fill();
+  if(!ring||S.shape==='shell'){x.fillStyle=C.axis;x.globalAlpha*=S.shape==='shell'?0.16:0.34;for(const a of [0,Math.PI]){x.beginPath();x.moveTo(0,0);x.arc(0,0,r,a,a+Math.PI/2);x.closePath();x.fill();}x.globalAlpha=alpha===undefined?1:alpha;}
+  x.strokeStyle=C.ink;x.lineWidth=ring?Math.max(2.5,r*0.09):Math.max(1.2,r*0.02);x.beginPath();x.arc(0,0,r-(ring?x.lineWidth/2:0),0,7);x.stroke();
+  if(S.shape==='hoop'){x.globalAlpha*=0.35;x.lineWidth=1;for(let i=0;i<3;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.stroke();}x.globalAlpha=alpha===undefined?1:alpha;}
+  x.fillStyle=C.ink;x.beginPath();x.arc(0,-r*0.72,Math.max(2,r*0.07),0,7);x.fill();
+  x.restore();
+}
+function drawTrack(t){
+  const {x,w,h}=cv.track;x.clearRect(0,0,w,h);
+  const n=M.cs.length,r=n>1?19:23,pad=r+14,span=Math.max(0.5,M.hi-M.lo),X=q=>pad+(q-M.lo)/span*(w-2*pad),lane=(h-22)/n;
+  M.cs.forEach((c,i)=>{
+    const yg=lane*(i+1)-10;
+    line(x,6,yg,w-6,yg,C.axis,1.5);
+    const te=Math.min(t,c.ts);
+    // skid path: from the start, out to the turning point if there is one
+    let a=0,b=0;for(let k=0;k<=60;k++){const q=c.x(te*k/60);a=Math.min(a,q);b=Math.max(b,q);}
+    if(te>0)line(x,X(a),yg+3,X(b),yg+3,C.w,4);
+    const dt=M.T/14;for(let k=0;k*dt<t-1e-6;k++)body(x,X(c.x(k*dt)),yg-r,r,c.phi(k*dt),0.2);
+    if(c.ts>0){line(x,X(c.xs),yg,X(c.xs),yg-2*r-9,C.muted,1,[3,3]);const xx=X(c.xs),lab='תחילת הגלגול הטהור';text(x,lab,Math.max(66,Math.min(w-66,xx)),yg-2*r-17,C.muted,{size:12});}
+    body(x,X(c.x(t)),yg-r,r,c.phi(t));
+    if(n>1)text(x,i?'μ₂':'μ₁',12,yg-2*r-14,C.ink,{math:1,bold:1,size:16,align:'left'});
+  });
+  const st=step(span,w<500?5:9);for(let q=Math.ceil(M.lo/st)*st;q<=M.hi+1e-9;q+=st){line(x,X(q),h-22,X(q),h-18,C.axis,1);text(x,fmt(q,st<1?1:0),X(q),h-9,C.muted,{size:11.5});}
+}
+function drawClose(t){
+  const {x,w,h}=cv.close;x.clearRect(0,0,w,h);
+  const n=M.cs.length,H=h/n,cur=Math.max(1e-3*M.vref,...M.cs.map(c=>Math.max(Math.abs(c.v(t)),Math.abs(c.w(t)))));   // shared by both bodies
+  M.cs.forEach((c,i)=>{
+    const r=Math.min(w*(n>1?.18:.25),H*(n>1?.29:.255)),cx=w/2,yg=H*i+H*(n>1?.8:.76),cy=yg-r,v=c.v(t),wr=c.w(t),k=r*0.85/Math.sqrt(M.vref*cur),sl=c.slipping(t),px=c.x(t)/R*r;
+    // k: arrow scale grows gently as speeds drop, so slow rolling stays readable; ratios within a frame are exact
+    // ground scrolls at true scale with the body
+    line(x,0,yg,w,yg,C.axis,2);
+    const s=2*r;for(let q=((cx-px)%s+s)%s-s;q<w+s;q+=s)line(x,q,yg,q-8,yg+8,C.axis,1.5);
+    body(x,cx,cy,r,c.phi(t));
+    const all=S.show==='all',N=all?4:8;
+    for(let j=0;j<N;j++){
+      const a=j*2*Math.PI/N,dx=Math.cos(a)*r,dy=Math.sin(a)*r,ox=cx+dx,oy=cy+dy,tx=v*k,rx=-Math.sin(a)*wr*k,ry=Math.cos(a)*wr*k;
+      if(S.show==='tr')arrow(x,ox,oy,ox+tx,oy,C.v,2.2);
+      else if(S.show==='ro')arrow(x,ox,oy,ox+rx,oy+ry,C.w,2.2);
+      else{ const flat=Math.abs(ry)<1,off=flat?(dy<0?-7:7):0;   // top/bottom: components are collinear, so draw them just beside the total
+        if(all){arrow(x,ox,oy+off,ox+tx,oy+off,C.v,1.7);const o2=flat?off*2:0;flat?arrow(x,ox,oy+o2,ox+rx,oy+o2,C.w,1.7):arrow(x,ox+tx,oy,ox+tx+rx,oy+ry,C.w,1.7);}
+        arrow(x,ox,oy,ox+tx+rx,oy+ry,C.sum,2.4); }
+      x.fillStyle=C.ink;x.beginPath();x.arc(ox,oy,2.2,0,7);x.fill();
+    }
+    if(S.show!=='ro')arrow(x,cx,cy,cx+v*k,cy,C.v,2.6);
+    x.fillStyle=C.ink;x.beginPath();x.arc(cx,cy,3,0,7);x.fill();
+    // contact point
+    x.save();x.strokeStyle=sl?C.w:C.f;x.lineWidth=2;x.beginPath();x.arc(cx,yg,6.5,0,7);x.stroke();x.restore();
+    const yf=yg+(n>1?15:24);
+    if(sl){const L=n>1?34:46;arrow(x,cx,yf,cx-c.sg*L,yf,C.f,3);text(x,'f_k',cx-c.sg*(L+14),yf,C.f,{math:1,bold:1,size:16});}
+    text(x,sl?'מחליק':'מתגלגל ללא החלקה',cx,H*i+(n>1?12:16),sl?C.w:C.f,{bold:1,size:n>1?14:16});
+    if(n>1)text(x,i?'μ₂':'μ₁',10,H*i+13,C.ink,{math:1,bold:1,size:16,align:'left'});
+    else text(x,sl?'נקודת המגע נעה ביחס למשטח':'נקודת המגע במנוחה רגעית, החיכוך אפס',cx,h-14,C.muted,{size:12.5});
+  });
+  if(n>1)line(x,0,H,w,H,C.line,1);
+}
+function geo(){const {w,h}=cv.graph;return {l:40,tp:16,w:w-40-14,h:h-16-30};}
+function drawGraph(t){
+  const {x,w,h}=cv.graph;x.clearRect(0,0,w,h);
+  const G=geo(),X=q=>G.l+q/M.T*G.w,Y=q=>G.tp+(M.vhi-q)/(M.vhi-M.vlo)*G.h;
+  const sy=step(M.vhi-M.vlo,6);for(let q=Math.ceil(M.vlo/sy)*sy;q<=M.vhi;q+=sy){line(x,G.l,Y(q),G.l+G.w,Y(q),C.grid,1);text(x,fmt(q,sy<1?1:0),G.l-7,Y(q),C.muted,{size:11.5,align:'right'});}
+  const sx=step(M.T,6);for(let q=0;q<=M.T;q+=sx){line(x,X(q),G.tp,X(q),G.tp+G.h,C.grid,1);text(x,fmt(q,sx<0.1?2:1),X(q),G.tp+G.h+12,C.muted,{size:11.5});}
+  line(x,G.l,Y(0),G.l+G.w,Y(0),C.axis,1.3);line(x,G.l,G.tp,G.l,G.tp+G.h,C.axis,1.3);
+  const vf=M.cs[0].vf;
+  line(x,G.l,Y(vf),G.l+G.w,Y(vf),C.f,1.2,[6,5]);
+  M.cs.forEach((c,i)=>{
+    const dash=i?[8,5]:null;
+    line(x,X(c.ts),Y(0),X(c.ts),Y(c.vf),C.muted,1,[2,4]);
+    for(const [f,col] of [['w',C.w],['v',C.v]]){line(x,X(0),Y(c[f](0)),X(c.ts),Y(c.vf),col,2.5,dash);}
+    line(x,X(c.ts),Y(c.vf),X(M.T),Y(c.vf),C.v,2.5,i?[8,5]:null);
+    x.fillStyle=C.f;x.beginPath();x.arc(X(c.ts),Y(c.vf),4.5,0,7);x.fill();
+    text(x,M.cs.length>1?(i?'t_s2':'t_s1'):'t_s',X(c.ts)+4,Y(0)-11,C.muted,{math:1,size:15,align:'left'});
+  });
+  const lab=S.mode==='spin'?'v_f':'v_f = '+M.sh.vf+' v₀';
+  text(x,lab,G.l+G.w-4,Y(vf)+(vf<0?14:-14),C.f,{math:1,bold:1,size:16,align:'right'});
+  line(x,X(t),G.tp,X(t),G.tp+G.h,C.ink,1,[3,3]);
+  for(const c of M.cs)for(const [f,col] of [['w',C.w],['v',C.v]]){x.beginPath();x.arc(X(t),Y(c[f](t)),4.5,0,7);x.fillStyle=col;x.fill();x.lineWidth=1.5;x.strokeStyle=C.stage;x.stroke();}
+}
+function render(){
+  if(!M||!cv.track.w)return;
+  const t=S.u*M.T;drawTrack(t);drawClose(t);drawGraph(t);
+  $('#time').value=Math.round(S.u*1000);
+  $('#tval').innerHTML='<span class="m">t = '+fmt(t)+'</span> ש\'';
+  $('#play').textContent=S.playing?'עצור':S.u>=1?'שוב':'הפעל';
+  M.cs.forEach((c,j)=>{
+    const sl=c.slipping(t);
+    [fmt(c.x(t)),fmt(c.v(t)),fmt(c.w(t)),fmt(c.v(t)-c.w(t)),sl?'החלקה':'גלגול טהור'].forEach((s,i)=>{$('#o-'+i+'-'+j).textContent=s;});
+    const e=c.K(t),pt=Math.round(e.tr*100),pr=Math.round(e.ro*100);$('#e-tr-'+j).style.width=e.tr*100+'%';$('#e-ro-'+j).style.width=e.ro*100+'%';$('#e-q-'+j).style.width=e.q*100+'%';
+    $('#e-t-'+j).textContent='הזזה '+pt+'% · סיבוב '+pr+'% · חום '+(100-pt-pr)+'%';
+  });
+}
+
+/* ---------- playback ---------- */
+let last=0,raf=0;
+function stop(){S.playing=false;cancelAnimationFrame(raf);}
+function tick(ts){if(!S.playing)return;const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;S.u+=dt*S.speed/12;if(S.u>=1){S.u=1;S.playing=false;}render();if(S.playing)raf=requestAnimationFrame(tick);}
+let started=false;
+$('#play').addEventListener('click',()=>{if(S.playing){stop();render();return;}if(S.u>=1||!started)S.u=0;started=true;S.playing=true;last=0;render();raf=requestAnimationFrame(tick);});
+$('#time').addEventListener('input',e=>{started=true;stop();S.u=+e.target.value/1000;render();});
+$('#speed').addEventListener('change',e=>{S.speed=+e.target.value;});
+const gb=$('#graphBox');
+function pick(e){const r=cv.graph.c.getBoundingClientRect(),G=geo();started=true;S.u=Math.max(0,Math.min(1,(e.clientX-r.left-G.l)/G.w));stop();render();}
+gb.addEventListener('pointerdown',e=>{gb.setPointerCapture(e.pointerId);pick(e);});
+gb.addEventListener('pointermove',e=>{if(e.buttons)pick(e);});
+
+readColors();
+const mq=matchMedia('(prefers-color-scheme: dark)'),onTheme=()=>{readColors();render();};
+mq.addEventListener?mq.addEventListener('change',onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(()=>resize()).observe($('#wrap'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
+buildTabs();
+const fromHash=()=>{const h=location.hash.slice(1);started=false;setMode(MODES[h]?h:'throw');};
+window.addEventListener('hashchange',fromHash);
+fromHash();
+})();
+</script>
+</body>
+</html>
